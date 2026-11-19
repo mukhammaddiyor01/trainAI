@@ -5,6 +5,7 @@ import math
 
 from backend.services.catalogs import ExerciseDetails, FoodDetails, InvalidCatalog
 from backend.services.exercise_prescriptions import exercise_prescription_gaps
+from backend.services.plank_capability import PlankCapabilityDetails, plank_capability_blockers
 from backend.services.food_preferences import FoodPreferencesDetails, validate_food_preferences
 from backend.services.allergens import resolve_allergy_names
 from backend.services.movement_limitations import MovementLimitationsDetails, validate_movement_limitations
@@ -36,6 +37,7 @@ def exercise_selection_blockers(
     exercise_id: str,
     preferences: TrainingPreferencesDetails | None,
     limitations: MovementLimitationsDetails | None,
+    plank_capability: PlankCapabilityDetails | None = None,
 ) -> tuple[str, ...]:
     """Explain unresolved prerequisites without treating source metadata as a prescription."""
     exercise = exercise_by_id(exercises, exercise_id)
@@ -61,6 +63,8 @@ def exercise_selection_blockers(
             blockers.append("movement_answer_unsure")
         elif status == "needs_adaptation":
             blockers.append("adaptation_review_required")
+    if exercise.id == "exercise-plank":
+        blockers.extend(plank_capability_blockers(plank_capability))
     if exercise_prescription_gaps(exercise):
         blockers.append("exercise_prescription_unreviewed")
     return tuple(blockers)
@@ -71,8 +75,9 @@ def require_exercise_selection_review(
     exercise_id: str,
     preferences: TrainingPreferencesDetails | None,
     limitations: MovementLimitationsDetails | None,
+    plank_capability: PlankCapabilityDetails | None = None,
 ) -> None:
-    if exercise_selection_blockers(exercises, exercise_id, preferences, limitations):
+    if exercise_selection_blockers(exercises, exercise_id, preferences, limitations, plank_capability):
         raise ExerciseSelectionUnavailable("Exercise selection requires a reviewed prescription and complete inputs.")
 
 

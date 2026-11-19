@@ -11,6 +11,9 @@ from backend.services.catalog_use import (
 from backend.services.movement_limitations import InvalidMovementLimitations, validate_movement_limitations
 from backend.services.training_preferences import InvalidTrainingPreferences, validate_training_preferences
 from backend.services.exercise_prescriptions import exercise_prescription_gaps, reviewed_exercise_dose
+from backend.services.plank_capability import (
+    InvalidPlankCapability, plank_capability_blockers, validate_plank_capability,
+)
 
 
 class ExerciseReadinessTests(unittest.TestCase):
@@ -34,10 +37,38 @@ class ExerciseReadinessTests(unittest.TestCase):
         answer = validate_movement_limitations("none_reported")
         for exercise in self.exercises:
             with self.subTest(exercise=exercise.id):
+                expected = (("plank_capability_missing",) if exercise.id == "exercise-plank" else ())
                 self.assertEqual(exercise_selection_blockers(self.exercises, exercise.id, preferences, answer),
-                                 ("exercise_prescription_unreviewed",))
+                                 (*expected, "exercise_prescription_unreviewed"))
                 with self.assertRaises(ExerciseSelectionUnavailable):
                     require_exercise_selection_review(self.exercises, exercise.id, preferences, answer)
+
+    def test_plank_capability_is_explicit_and_does_not_clear_prescription_review(self):
+        answer = validate_movement_limitations("none_reported")
+        self.assertEqual(plank_capability_blockers(None), ("plank_capability_missing",))
+        for value in ("cannot_hold", "pain_or_discomfort", "unsure"):
+            with self.subTest(value=value):
+                capability = validate_plank_capability(value)
+                self.assertEqual(plank_capability_blockers(capability), (f"plank_capability_{value}",))
+                self.assertIn(f"plank_capability_{value}", exercise_selection_blockers(
+                    self.exercises, "exercise-plank", self.preferences(), answer, capability,
+                ))
+        capable = validate_plank_capability("can_hold_with_control")
+        self.assertEqual(plank_capability_blockers(capable), ())
+        self.assertEqual(exercise_selection_blockers(
+            self.exercises, "exercise-plank", self.preferences(), answer, capable,
+        ), ("exercise_prescription_unreviewed",))
+        with self.assertRaises(ExerciseSelectionUnavailable):
+            require_exercise_selection_review(self.exercises, "exercise-plank", self.preferences(), answer, capable)
+
+    def test_plank_capability_rejects_coercion_and_forged_values(self):
+        for value in (None, True, 1, "yes", "CAN_HOLD_WITH_CONTROL", "can_hold_with_control "):
+            with self.subTest(value=value), self.assertRaises(InvalidPlankCapability):
+                validate_plank_capability(value)
+        with self.assertRaises(InvalidPlankCapability):
+            plank_capability_blockers("can_hold_with_control")
+        with self.assertRaises(InvalidPlankCapability):
+            plank_capability_blockers(replace(validate_plank_capability("unsure"), answer="yes"))
 
     def test_review_gaps_cover_every_exact_catalog_identity(self):
         expected_special = {
