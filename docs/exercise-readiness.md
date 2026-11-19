@@ -90,6 +90,27 @@ symptoms or needed adaptation, and an exact-ID alternative remain unresolved.
 The plank stays blocked from automatic selection; a `none_reported` limitations
 answer alone does not establish ability to hold the position.
 
+## Knee-supported alternative and ability boundary — 2026-11-19
+
+An [ACE plank description](https://www.acefitness.org/resources/everyone/blog/6087/how-to-create-a-home-gym-on-a-tight-budget/)
+explicitly distinguishes forearm-and-knee support as an easier variant from
+forearm-and-toe support. Its 20–60-second hold range is for that article's
+plank hold and does not transfer to the existing toe-plank dose candidate.
+The [ACE Front Plank library](https://www.acefitness.org/resources/everyone/exercise-library/32/front-plank/)
+also instructs stopping if low-back pain occurs. The knee-supported variant
+is a valid *candidate* alternative, but no exact TrainAI catalog ID or pinned
+source record exists for it. It cannot yet satisfy the plan's alternative-ID
+requirement.
+
+Before considering a toe-plank plan, the app needs an explicit functional
+self-report about holding that position for 15 seconds with control and without
+pain. Supported answers are `can_hold_with_control`, `cannot_hold`,
+`pain_or_discomfort`, and `unsure`. Missing and non-affirmative answers block
+selection. An affirmative answer is still only a self-report, not medical
+clearance or proof of observed form. The separate movement-limitations answer
+and remaining prescription review continue to apply. No answer is inferred
+from catalog `source_level`, equipment, experience, or other profile data.
+
 ## Fail-closed application rule
 
 The plain `exercise_prescription_gaps` service checks each of the six reviewed
