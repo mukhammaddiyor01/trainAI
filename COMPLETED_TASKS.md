@@ -1,8 +1,27 @@
 # TrainAI — Completed Tasks and Session Handoff
 
-Last updated: 2026-11-14 (Asia/Seoul).
+Last updated: 2026-11-19 (Asia/Seoul).
 The last implementation continuation read all 25 existing project-owned Markdown files
 before changing application code.
+
+## Current Checkpoint — Plank Capability Gate and Alternative Review
+
+- Continued from clean, synchronized `develop` after reading all 25 project-owned
+  Markdown files. Reviewed ACE's easier forearm-and-knee support against the
+  existing forearm-and-toe plank. It remains a separate candidate variant with
+  no exact local catalog ID, so it cannot yet fulfill the plan alternative rule.
+  Recorded this and the four-answer capability boundary (5ae64d8).
+- Added a plain validated 15-second capability self-report and a distinct
+  front-plank selection blocker (b8ccf39). Missing, unable, pain/discomfort,
+  and unsure answers stay distinct. A positive answer only clears this input;
+  the prescription review remains blocked. No answer is inferred from training
+  preferences or the general movement-limitation self-report.
+- Ten focused tests and all 259 disposable PostgreSQL tests passed. No migration,
+  API, UI, configured user row, dependency, or workout plan changed.
+- Next: define and add an exact-ID knee-supported plank alternative with
+  independently reviewed provenance, then collect the capability answer through
+  an owner-scoped, bounded API and private form. Keep the prescription gate closed
+  until suitability and alternative rules are fully reviewed.
 
 ## Current Checkpoint — Source-Matched Front Plank Dose Candidate
 

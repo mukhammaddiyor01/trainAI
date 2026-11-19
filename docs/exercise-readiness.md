@@ -110,6 +110,12 @@ selection. An affirmative answer is still only a self-report, not medical
 clearance or proof of observed form. The separate movement-limitations answer
 and remaining prescription review continue to apply. No answer is inferred
 from catalog `source_level`, equipment, experience, or other profile data.
+The plain `plank_capability` service now validates those four exact answers.
+The selection gate reports a separate missing/non-affirmative capability
+blocker for the front-plank ID. Even an affirmative answer leaves
+`exercise_prescription_unreviewed` in place. There is no collection endpoint,
+saved answer, or user-visible form yet; this is an offline business-rule
+increment only.
 
 ## Fail-closed application rule
 
@@ -165,3 +171,9 @@ The front-plank candidate and source-identity checks passed eight focused tests
 and all 257 disposable PostgreSQL tests on 2026-11-14. Automatic exercise
 selection still refuses the plank and the other five records. No schema,
 private API, browser surface, or configured user data changed.
+
+On 2026-11-19, ten focused exercise-readiness tests and all 259 disposable
+PostgreSQL tests passed after adding the capability validator and gate. Tests
+cover unknown, coercible, and forged answers, all non-affirmative choices, and
+the continuing prescription block after an affirmative self-report. No schema,
+API, browser, configured user data, or workout plan changed.
