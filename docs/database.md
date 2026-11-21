@@ -166,5 +166,6 @@ metadata only. No real user rows were read.
 
 Migration 0012 creates `plank_capabilities` with one four-choice, SQL-constrained
 self-report per profile and a cascading owner foreign key. It has no default or
-backfill and changes no existing row. The API and private form are separate
-increments. No claim of observed form or medical clearance is stored.
+backfill and changes no existing row. The row is exposed only through the
+authenticated owner's strict API. No claim of observed form or medical
+clearance is stored. The private form is a separate increment.

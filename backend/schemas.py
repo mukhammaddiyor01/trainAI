@@ -158,6 +158,16 @@ class MovementLimitationsResponse(MovementLimitationsInput):
     """Only the explicit self-report; no owner or health-history fields."""
 
 
+class PlankCapabilityInput(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
+
+    answer: Literal["can_hold_with_control", "cannot_hold", "pain_or_discomfort", "unsure"]
+
+
+class PlankCapabilityResponse(PlankCapabilityInput):
+    """Only the explicit functional self-report; not observed form or clearance."""
+
+
 class FoodPreferencesInput(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
 
