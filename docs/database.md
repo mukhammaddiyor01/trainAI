@@ -161,3 +161,10 @@ PostgreSQL tests passed with metadata parity and migration round trips. The
 configured database was at 0010 with no conflicting table before the additive
 upgrade; revision 0011 and the five new columns were verified through schema
 metadata only. No real user rows were read.
+
+## Plank-capability migration — 2026-11-21
+
+Migration 0012 creates `plank_capabilities` with one four-choice, SQL-constrained
+self-report per profile and a cascading owner foreign key. It has no default or
+backfill and changes no existing row. The API and private form are separate
+increments. No claim of observed form or medical clearance is stored.

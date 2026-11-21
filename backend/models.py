@@ -125,6 +125,19 @@ class MovementLimitations(Base):
     status: Mapped[str] = mapped_column(String(20))
 
 
+class PlankCapability(Base):
+    __tablename__ = "plank_capabilities"
+    __table_args__ = (
+        CheckConstraint(
+            "answer IN ('can_hold_with_control', 'cannot_hold', 'pain_or_discomfort', 'unsure')",
+            name="ck_plank_capabilities_answer",
+        ),
+    )
+
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("profiles.user_id", ondelete="CASCADE"), primary_key=True)
+    answer: Mapped[str] = mapped_column(String(24))
+
+
 class FoodPreferences(Base):
     __tablename__ = "food_preferences"
     __table_args__ = (
