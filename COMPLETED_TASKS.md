@@ -1,8 +1,26 @@
 # TrainAI — Completed Tasks and Session Handoff
 
-Last updated: 2026-11-19 (Asia/Seoul).
+Last updated: 2026-11-21 (Asia/Seoul).
 The last implementation continuation read all 25 existing project-owned Markdown files
 before changing application code.
+
+## Current Checkpoint — Private Plank Capability API
+
+- Continued from clean, synchronized `develop` after reading all 25 project-owned
+  Markdown files. Added migration 0012 and a one-answer-per-profile table with
+  a four-choice SQL constraint and cascading ownership (4ebc815). No default,
+  backfill, or configured-database migration was applied.
+- Added strict owner-scoped GET/PUT `/api/plank-capability` endpoints (8278f05).
+  PUT requires same-origin, a 2048-byte bounded JSON body with exactly one
+  allowlisted answer, and a saved profile. Responses contain only the answer.
+  The self-report is not medical clearance or a movement assessment.
+- The private form is still pending, so users cannot yet submit this answer in
+  the browser. The offline selector remains fail-closed and still requires the
+  prescription review and exact-ID alternative. Automated tests were not run in
+  this continuation. No configured user data was read or changed.
+- Next: add the private accessible form and owner-scoped saved state, then verify
+  the migration round trip, anonymous/profile-first access, two-user isolation,
+  strict body/origin limits, response allowlisting, and selector behavior.
 
 ## Current Checkpoint — Plank Capability Gate and Alternative Review
 
