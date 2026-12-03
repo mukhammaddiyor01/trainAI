@@ -114,7 +114,9 @@ The plain `plank_capability` service validates those four exact answers. The
 selection gate reports a separate missing/non-affirmative capability blocker
 for the front-plank ID. Even an affirmative answer leaves
 `exercise_prescription_unreviewed` in place. The answer now has an owner-scoped
-row and strict GET/PUT API; a user-visible form is still pending.
+row, strict GET/PUT API, and private `/plank-capability` form linked from workout
+readiness. The page labels the answer as a self-report and does not imply that a
+workout will be selected.
 
 ## Fail-closed application rule
 

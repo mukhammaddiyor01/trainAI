@@ -1,8 +1,25 @@
 # TrainAI — Completed Tasks and Session Handoff
 
-Last updated: 2026-11-21 (Asia/Seoul).
+Last updated: 2026-12-03 (Asia/Seoul).
 The last implementation continuation read all 25 existing project-owned Markdown files
 before changing application code.
+
+## Current Checkpoint — Private Plank Capability Form
+
+- Continued from clean, synchronized `develop` after reading all 25 project-owned
+  Markdown files and the required frontend-design skill. Added the authenticated,
+  profile-first `/plank-capability` page with four explicit answers, saved-state
+  reload, bounded PUT submission, visible request status, and a link from workout
+  readiness.
+- The form describes a user's self-report only. It does not infer observed form,
+  medical clearance, or create a workout. Existing API owns the answer and validates
+  its strict four-value contract. Migration 0012 must be applied before this page
+  can read or write the new table; the configured database was not accessed.
+- No automated tests or browser checks were run in this continuation. No model,
+  dependency, or schema changes beyond previously committed migration 0012.
+- Next: verify migration 0012 and full owner-isolated browser/API flow in a
+  disposable PostgreSQL database; only then consider reviewing and adding a
+  separate exact-ID knee-supported plank catalog variant.
 
 ## Current Checkpoint — Private Plank Capability API
 
