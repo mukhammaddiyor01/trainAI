@@ -13,6 +13,7 @@ from backend.sleep_entries import list_recent_sleep_entries
 from backend.goals import read_goal
 from backend.training_preferences import read_training_preferences
 from backend.movement_limitations import read_movement_limitations
+from backend.plank_capabilities import read_plank_capability
 from backend.food_preferences import read_food_preferences
 from backend.energy_preferences import read_energy_inputs
 from backend.calorie_previews import read_calorie_preview_inputs
@@ -214,6 +215,25 @@ async def workout_readiness_page(request: Request):
         "preferences": preferences, "limitations": limitations, "rows": rows,
         "day_pairs": day_pairs,
         "weekday_names": ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"),
+    })
+
+
+@router.get("/plank-capability", response_class=HTMLResponse)
+async def plank_capability_page(request: Request):
+    try:
+        identity = await optional_account(request)
+        if identity is None:
+            return RedirectResponse("/login", status_code=303)
+        profile = await run_in_threadpool(read_profile, identity.user_id)
+        if profile is None:
+            return RedirectResponse("/profile", status_code=303)
+        capability = await run_in_threadpool(read_plank_capability, identity.user_id)
+    except (DatabaseConfigurationError, SQLAlchemyError):
+        return templates.TemplateResponse(request=request, name="account.html", status_code=503,
+                                          context={"identity": None})
+    return templates.TemplateResponse(request=request, name="plank-capability.html", context={
+        "capability": capability,
+        "saved": capability is not None and request.query_params.get("saved") == "1",
     })
 
 

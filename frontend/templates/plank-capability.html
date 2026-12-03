@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Front plank — TrainAI</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css').path }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/auth.css').path }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/profile.css').path }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/movement-limitations.css').path }}">
+  <script defer src="{{ url_for('static', path='/js/plank-capability.js').path }}"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap"><a class="wordmark" href="/">Train<span>AI</span><i aria-hidden="true"></i></a><nav aria-label="Front-plank navigation"><a href="/workout-readiness">Workout readiness</a><a href="/account">Your account</a></nav></header>
+  <main id="main" class="wrap profile-page movement-page">
+    <h1>How does a short front plank feel?</h1>
+    <p class="lead">Think about holding your forearms and toes on the floor for 15 seconds while keeping control. Choose the answer that fits you today.</p>
+    <section class="auth-panel" aria-labelledby="plank-title">
+      <h2 id="plank-title">Your current answer</h2>
+      {% if saved %}<p id="plank-saved-notice" class="success-message" role="status">Front-plank answer saved.</p>{% endif %}
+      <form id="plank-form" action="/api/plank-capability" method="post" aria-describedby="plank-message plank-scope">
+        <fieldset id="plank-fields">
+          <legend class="movement-legend">Choose one answer</legend>
+          <label class="movement-choice"><input type="radio" name="answer" value="can_hold_with_control" {% if capability and capability.answer == 'can_hold_with_control' %}checked{% endif %}><span><strong>I can hold it with control</strong><small>For about 15 seconds, without pain or discomfort.</small></span></label>
+          <label class="movement-choice"><input type="radio" name="answer" value="cannot_hold" {% if capability and capability.answer == 'cannot_hold' %}checked{% endif %}><span><strong>I cannot hold it yet</strong><small>Keep this exercise out of consideration for now.</small></span></label>
+          <label class="movement-choice"><input type="radio" name="answer" value="pain_or_discomfort" {% if capability and capability.answer == 'pain_or_discomfort' %}checked{% endif %}><span><strong>I feel pain or discomfort</strong><small>Stop this movement and seek suitable guidance if needed.</small></span></label>
+          <label class="movement-choice"><input type="radio" name="answer" value="unsure" {% if capability and capability.answer == 'unsure' %}checked{% endif %}><span><strong>I'm not sure</strong><small>Leave this unknown until you can answer confidently.</small></span></label>
+          <button class="button" type="submit">Save answer</button>
+        </fieldset>
+        <p id="plank-message" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+      <noscript><p>Enable JavaScript to save your answer.</p></noscript>
+    </section>
+    <p id="plank-scope" class="profile-scope">This is your self-report, not an observed form check or medical clearance. Saving “I can hold it with control” does not create or select a workout.</p>
+  </main>
+</body>
+</html>
