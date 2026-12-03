@@ -41,6 +41,9 @@ An [exercise readiness gate](docs/exercise-readiness.md) keeps all six metadata
 records out of automatic selection until suitability and dosage are reviewed.
 The private `/workout-readiness` page shows saved-input status and catalog
 equipment checks and expands recovery-spaced day options without creating a workout.
+The private `/plank-capability` page stores an explicit four-choice report about
+a short front plank. It is a self-report only; it does not assess medical fitness
+or create a workout. Migration 0012 must be applied before using this page.
 The private [daily weight log](docs/weight-logging.md) records an explicit date
 and kg value in the saved profile time zone, with correction by date and a
 bounded 30-entry history. It does not update the profile or calorie target.
@@ -84,7 +87,8 @@ weight observations. Use `/sleep-log` to record sleep duration by date. Use
 `/training-preferences` to save experience, activity,
 available equipment, weekdays, and session duration. Use
 `/movement-limitations` to report whether activity needs adaptation. Open
-`/workout-readiness` to review what is saved and what still blocks a workout.
+`/workout-readiness` to review what is saved and what still blocks a workout;
+follow its front-plank link to save that separate capability answer.
 Use `/food-preferences` for diet, reported allergies, spending style,
 preparation time, and meal times in your profile zone. Open `/energy-preferences`
 to save the three explicit calculation choices and view an eligible daily energy estimate.
@@ -96,7 +100,7 @@ activate it. `/calorie-targets` shows the latest 20 approved versions. A preview
 or saved pending proposal does not activate a target. Passwords
 must be 8–128 characters. Registration does not automatically sign in. No real user data belongs in test fixtures.
 
-For all 254 checks, including PostgreSQL integration, use the disposable runner:
+For the full disposable suite, including PostgreSQL integration, use the runner:
 
 ```bash
 .venv/bin/python scripts/test_postgres.py

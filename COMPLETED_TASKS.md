@@ -15,6 +15,9 @@ before changing application code.
   medical clearance, or create a workout. Existing API owns the answer and validates
   its strict four-value contract. Migration 0012 must be applied before this page
   can read or write the new table; the configured database was not accessed.
+- README.md now documents the page, migration requirement, and navigation path.
+  The commits are pushed to synchronized `develop` after preserving the remote
+  README update (4d37d03).
 - No automated tests or browser checks were run in this continuation. No model,
   dependency, or schema changes beyond previously committed migration 0012.
 - Next: verify migration 0012 and full owner-isolated browser/API flow in a
