@@ -118,6 +118,28 @@ row, strict GET/PUT API, and private `/plank-capability` form linked from workou
 readiness. The page labels the answer as a self-report and does not imply that a
 workout will be selected.
 
+## Knee-supported variant source review — 2026-12-04
+
+The [ACE plank hold description](https://www.acefitness.org/resources/everyone/blog/6087/how-to-create-a-home-gym-on-a-tight-budget/)
+confirms that forearms-and-knees is an easier support variant than forearms-and-toes.
+Its 20–60-second interval does not match the already reviewed TrainAI candidate
+or establish an individual starting point. A [Wrightington, Wigan and Leigh NHS
+Trust leaflet](https://www.wwl.nhs.uk/media/.leaflets/6214d764c33001.70284992.pdf)
+describes a knee-supported forearm plank capped at 30 seconds for five repeats,
+then progresses to hands-and-toes. A separate [NHS ACL reconstruction support
+programme](https://www.myplannedcare.nhs.uk/wp-content/uploads/2024/01/ACLR-Targeted-Support-Offer-Template-v2.pdf)
+describes 10–30-second knee-plank holds in a rehabilitation context. Those
+different doses and populations do not establish one general-fitness dose for
+TrainAI users.
+
+Decision: keep the knee-supported plank as a distinct, lower-intensity candidate,
+but do not add it to the catalog or use it as an alternative ID yet. The current
+six-record catalog pins provenance to Free Exercise DB; none of its locally
+retained records identifies the knee-supported variant. A future addition needs
+its own stable ID, a retained source with documented reuse rights, exact technique
+mapping, and a separately reviewed dose/recovery and suitability policy. Until
+then, `alternative_unreviewed` remains a valid blocker for `exercise-plank`.
+
 ## Fail-closed application rule
 
 The plain `exercise_prescription_gaps` service checks each of the six reviewed
@@ -178,3 +200,8 @@ PostgreSQL tests passed after adding the capability validator and gate. Tests
 cover unknown, coercible, and forged answers, all non-affirmative choices, and
 the continuing prescription block after an affirmative self-report. No schema,
 API, browser, configured user data, or workout plan changed.
+
+The 2026-12-04 source review reconfirmed the knee-supported plank as a different
+and easier variant but found no local pinned record with suitable reusable
+provenance. No candidate dose was transferred from the general or rehabilitation
+sources. No code, catalog, schema, API, or private data changed.

@@ -1,8 +1,24 @@
 # TrainAI — Completed Tasks and Session Handoff
 
-Last updated: 2026-12-03 (Asia/Seoul).
+Last updated: 2026-12-04 (Asia/Seoul).
 The last implementation continuation read all 25 existing project-owned Markdown files
 before changing application code.
+
+## Current Checkpoint — Knee-supported Plank Source Review
+
+- Resumed from clean, synchronized `develop` after reading all 25 project-owned
+  Markdown files. ACE confirms the forearm-and-knee plank is a distinct easier
+  variant. NHS exercise leaflets describe different hold limits and repeat counts;
+  one source is explicitly rehabilitation guidance. Recorded why those values
+  cannot set one general TrainAI dose in docs/exercise-readiness.md.
+- No retained Free Exercise DB record maps to the knee-supported variant. Kept
+  `alternative_unreviewed` active instead of reusing the toe-plank ID or creating
+  an unsupported catalog record. No source/catalog, code, schema, or user data
+  changed. Automated and browser checks were not run; no disposable migration flow
+  was exercised in this documentation-only increment.
+- Next: verify migration 0012 and the private owner-isolated API/page flow in a
+  disposable PostgreSQL environment. After that, choose an exact knee-supported
+  source with compatible reuse rights before considering its catalog ID or dose.
 
 ## Current Checkpoint — Private Plank Capability Form
 
