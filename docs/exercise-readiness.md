@@ -152,6 +152,15 @@ declares an Unlicense/public-domain dedication for that repository. Its retained
 TrainAI snapshot still has no exact knee-supported plank record, so that broad
 license does not provide the missing source identity or technique record.
 
+The [RepDB free-tier dataset license](https://github.com/RepDB/exercise-dataset/blob/main/LICENSE-DATA.md)
+allows commercial in-app use with visible attribution, but forbids republishing
+the dataset or a derivative as a dataset, repository, or API. Its exact `plank`
+record instructs users to extend the legs and rise onto the toes; lowering the
+knees is only the exit step. This does not document a knee-supported hold. Since
+TrainAI retains source records in its public repository, importing that record
+or treating its license as blanket permission for the local catalog is
+inappropriate.
+
 wger states that exercise and ingredient data can have per-item Creative Commons
 licenses; its project-wide statement is not enough to establish the rights for
 one exercise or its media. The candidate exercise ID and item-level attribution

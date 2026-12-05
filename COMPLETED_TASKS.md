@@ -21,6 +21,9 @@ before changing application code.
   per-record reuse evidence, and general-fitness dose/suitability together.
   Recorded the limits in docs/exercise-readiness.md; no catalog record, dose,
   or license was inferred. `alternative_unreviewed` remains active.
+- Also reviewed RepDB's free-tier license and exact plank record. Its commercial
+  in-app grant does not permit dataset/repository redistribution, and the record
+  is forearm-and-toes with knees used only to exit the hold.
 - Next: locate a compatible exact technique source with suitable general-fitness
   evidence, or keep the plank unavailable as an automatic selection alternative.
 
