@@ -58,6 +58,10 @@ uses DATABASE_URL from the application configuration. Requires installed initdb,
 pg_ctl, and createdb. Direct integration test discovery is skipped unless an
 explicit TRAINAI_TEST_DATABASE_URL ending in _test matches DATABASE_URL.
 
+Migration 0012 and the private plank-capability API/page flow were verified with
+the isolated runner on 2026-12-05. The full suite passed 262 tests with no skips;
+the configured database was not accessed and remains at revision 0011.
+
 ## Operation budgets
 
 The runtime pool is capped at 5 pooled plus 5 overflow connections, with a

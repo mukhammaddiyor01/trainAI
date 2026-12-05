@@ -1,8 +1,24 @@
 # TrainAI — Completed Tasks and Session Handoff
 
-Last updated: 2026-12-04 (Asia/Seoul).
+Last updated: 2026-12-05 (Asia/Seoul).
 The last implementation continuation read all 25 existing project-owned Markdown files
 before changing application code.
+
+## Current Checkpoint — Plank Capability Flow Verification
+
+- Reviewed the current project guidance and handoff before resuming. Migration
+  0012 successfully upgraded and downgraded in the disposable PostgreSQL runner;
+  model metadata matched the migrated schema. The configured database was not
+  accessed and remains at its previously documented revision 0011.
+- Added `tests/test_plank_capability_flow.py` to cover anonymous/origin guards,
+  profile-first behavior, all four strict answers, owner isolation, query/body
+  spoofing, duplicate and oversized JSON, invalid-input preservation, logout,
+  and the saved browser-page state.
+- The targeted flow passed all 3 tests. The complete disposable PostgreSQL suite
+  passed all 262 tests, none skipped, including migration downgrade/upgrade and
+  cleanup of the temporary cluster. No browser session or real user data was used.
+- Next: review an exact knee-supported plank source and reuse terms before adding
+  any new exercise catalog record; retain `alternative_unreviewed` until then.
 
 ## Current Checkpoint — Knee-supported Plank Source Review
 
