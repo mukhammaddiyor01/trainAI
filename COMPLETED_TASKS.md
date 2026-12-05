@@ -17,8 +17,12 @@ before changing application code.
 - The targeted flow passed all 3 tests. The complete disposable PostgreSQL suite
   passed all 262 tests, none skipped, including migration downgrade/upgrade and
   cleanup of the temporary cluster. No browser session or real user data was used.
-- Next: review an exact knee-supported plank source and reuse terms before adding
-  any new exercise catalog record; retain `alternative_unreviewed` until then.
+- The follow-up source review found no source satisfying exact technique,
+  per-record reuse evidence, and general-fitness dose/suitability together.
+  Recorded the limits in docs/exercise-readiness.md; no catalog record, dose,
+  or license was inferred. `alternative_unreviewed` remains active.
+- Next: locate a compatible exact technique source with suitable general-fitness
+  evidence, or keep the plank unavailable as an automatic selection alternative.
 
 ## Current Checkpoint — Knee-supported Plank Source Review
 
