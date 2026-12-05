@@ -143,8 +143,11 @@ then, `alternative_unreviewed` remains a valid blocker for `exercise-plank`.
 ## Reuse-rights follow-up — 2026-12-05
 
 The [ACE description](https://www.acefitness.org/resources/everyone/blog/6087/how-to-create-a-home-gym-on-a-tight-budget/)
-supports the movement distinction, but the page is not an explicitly reusable
-catalog record. The [Free Exercise DB license](https://github.com/yuhonas/free-exercise-db/blob/main/LICENSE.md)
+supports the movement distinction and gives a broad 20–60-second hold range in
+a general home-workout context. That range is a relevant dose reference, but it
+does not establish TrainAI's bounded starting dose, rest/recovery rule, or
+suitability policy. The page is not an explicitly reusable catalog record. The
+[Free Exercise DB license](https://github.com/yuhonas/free-exercise-db/blob/main/LICENSE.md)
 declares an Unlicense/public-domain dedication for that repository. Its retained
 TrainAI snapshot still has no exact knee-supported plank record, so that broad
 license does not provide the missing source identity or technique record.
@@ -157,10 +160,11 @@ NHS leaflet describes a matching knee-supported forearm position, but its
 prescription is shoulder rehabilitation guidance and cannot establish TrainAI's
 general-fitness suitability or dose. Its reuse terms were not established here.
 
-Decision: no source currently satisfies all three requirements—an exact
-knee-supported technique record, verified reusable rights for that record, and
-a general-fitness dose/suitability review. No catalog entry or license was
-inferred from a dataset-level license. Keep `alternative_unreviewed` active.
+Decision: the evidence has an exact technique description and a broad
+general-fitness hold range, but no exact record with verified reusable rights
+and a complete TrainAI dose/recovery/suitability review. No catalog entry or
+license was inferred from a dataset-level license. Keep
+`alternative_unreviewed` active.
 
 ## Fail-closed application rule
 
