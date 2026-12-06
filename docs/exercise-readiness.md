@@ -169,6 +169,12 @@ NHS leaflet describes a matching knee-supported forearm position, but its
 prescription is shoulder rehabilitation guidance and cannot establish TrainAI's
 general-fitness suitability or dose. Its reuse terms were not established here.
 
+The [Army P3T at-home guide](https://www.fitness.marines.mil/Portals/211/Docs/P3T%2012%20Week%20Workout%20Guide.pdf)
+also names a knee-based modified plank and describes a gradual hold progression.
+However, it is explicitly a 12-week maternity-leave/postpartum exercise program.
+Its population and program context are outside TrainAI's general adult fitness
+scope, so its progression cannot be transferred as the general user dose.
+
 Decision: the evidence has an exact technique description and a broad
 general-fitness hold range, but no exact record with verified reusable rights
 and a complete TrainAI dose/recovery/suitability review. No catalog entry or

@@ -1,6 +1,6 @@
 # TrainAI — Completed Tasks and Session Handoff
 
-Last updated: 2026-12-05 (Asia/Seoul).
+Last updated: 2026-12-06 (Asia/Seoul).
 The last implementation continuation read all 25 existing project-owned Markdown files
 before changing application code.
 
@@ -24,8 +24,13 @@ before changing application code.
 - Also reviewed RepDB's free-tier license and exact plank record. Its commercial
   in-app grant does not permit dataset/repository redistribution, and the record
   is forearm-and-toes with knees used only to exit the hold.
-- Next: locate a compatible exact technique source with suitable general-fitness
-  evidence, or keep the plank unavailable as an automatic selection alternative.
+- The Army P3T source has a knee-based modified plank and progression, but is
+  specifically for an at-home maternity-leave/postpartum program; its dosage is
+  outside TrainAI's general-adult scope. Recorded this exclusion in
+  docs/exercise-readiness.md.
+- No inspected source currently clears the exact technique, reuse, and general
+  suitability gates. Keep `alternative_unreviewed` active; next, review one
+  other exact catalog exercise for a sourced alternative and prescription.
 
 ## Current Checkpoint — Knee-supported Plank Source Review
 
