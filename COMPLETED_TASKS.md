@@ -4,6 +4,24 @@ Last updated: 2026-12-06 (Asia/Seoul).
 The last implementation continuation read all 25 existing project-owned Markdown files
 before changing application code.
 
+## Current Checkpoint — Push-up Evidence Review
+
+- Resumed from clean, synchronized `develop` after reviewing the Markdown
+  handoff and exact catalog review rules. Compared the `exercise-pushups` record
+  with NHS wall press-up guidance, ACE floor push-up technique, an ACE
+  professional knee-push-up progression, and population-level NHS/ACSM guidance.
+- Wall and knee push-ups are distinct supported variants. ACE's full push-up
+  technique uses shoulder-width hands rather than the retained record's roughly
+  36-inch spacing. The possible alternatives lack a retained catalog ID with
+  verified reuse terms; general guidance does not settle suitability and
+  recovery for the exact catalog movement.
+- Recorded the review in `docs/exercise-readiness.md`; kept
+  `exercise-pushups` blocked. No catalog, application code, schema, or configured
+  database changed. Automated tests/browser checks were not run for this
+  documentation-only increment.
+- Next: review one other exact catalog exercise for a source-matched alternative
+  and prescription, preserving the per-ID evidence and fail-closed gates.
+
 ## Current Checkpoint — Bodyweight Squat Evidence Review
 
 - Resumed from clean, synchronized `develop` after reading the project Markdown

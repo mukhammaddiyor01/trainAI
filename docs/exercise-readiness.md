@@ -90,6 +90,35 @@ Do not transfer the chair-supported example's repetitions or equipment to the
 unsupported squat, and do not create a new alternative ID from a variant name
 alone. Suitability, exact-ID alternative, dose, and rest/recovery remain open.
 
+## Push-up alternative and dose review — 2026-12-06
+
+The retained `Pushups` record is a floor push-up from the toes with hands about
+36 inches apart. The [NHS wall press-up](https://www.nhs.uk/live-well/exercise/strength-exercises/)
+uses a wall and a more upright body angle; it suggests three sets of five to ten
+repetitions. This is a distinct supported variation, and that page does not state
+a reuse license for adopting its instructions as a TrainAI catalog record.
+
+The [ACE push-up library](https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/)
+describes a floor push-up with shoulder-width hands and labels it intermediate,
+so its hand position does not match the retained wide-hand record. An [ACE
+professional article on push-up progressions](https://www.acefitness.org/resources/pros/expert-articles/7265/perfecting-the-push-up-for-all-levels/)
+describes knee push-ups as a reduced-lever alternative and gives two sets of six
+to eight repetitions with one minute rest as an initial client progression. It
+does not establish suitability or recovery for TrainAI users, and the article
+does not provide a reusable catalog-data license. The pinned six-record
+Free Exercise DB snapshot contains no knee-push-up alternative ID.
+
+The [NHS general strength guidance](https://www.nhs.uk/live-well/exercise/how-to-improve-strength-flexibility/)
+gives population-level repetition and set ranges, while the [ACSM 2026
+recommendations](https://acsm.org/resistance-training-guidelines-update-2026/)
+emphasize individual goals and safety. Neither resolves exact-variant suitability
+or between-set rest/recovery for the retained wide-hand push-up.
+
+Decision: keep `exercise-pushups` blocked from automatic selection. Treat the
+wall and knee versions as research candidates only; do not create an alternative
+ID without a retained source with verified reuse terms and a reviewed exercise
+identity. Suitability, exact-ID alternative, dose, and rest/recovery remain open.
+
 ## Front-plank dose review — 2026-11-14
 
 The retained `Plank` record describes a prone, straight-body hold supported by
