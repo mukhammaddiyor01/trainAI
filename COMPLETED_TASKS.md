@@ -4,6 +4,24 @@ Last updated: 2026-12-06 (Asia/Seoul).
 The last implementation continuation read all 25 existing project-owned Markdown files
 before changing application code.
 
+## Current Checkpoint — Dumbbell Bench Press Evidence Review
+
+- Resumed from clean, synchronized `develop` after reviewing the Markdown
+  handoff and exact catalog evidence rules. Compared the pinned
+  `Dumbbell_Bench_Press` record with the ACE flat-bench Chest Press technique,
+  NHS population-level strength guidance, and the ACSM 2026 resistance-training
+  summary.
+- ACE technique is close to the catalog movement but is labeled intermediate
+  while the catalog says beginner; neither label establishes individual
+  suitability. The sources do not set a safe starting dumbbell load for this
+  record. No exact-ID alternative with verified reuse terms was established.
+- Recorded the limitations in `docs/exercise-readiness.md`; kept
+  `exercise-dumbbell-bench-press` blocked. No catalog, application code, schema,
+  or configured database changed. Tests/browser checks were not run for this
+  documentation-only increment.
+- Next: review one other exact catalog exercise for a source-matched alternative
+  and prescription, preserving the per-ID evidence and fail-closed gates.
+
 ## Current Checkpoint — Push-up Evidence Review
 
 - Resumed from clean, synchronized `develop` after reviewing the Markdown

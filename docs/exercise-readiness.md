@@ -119,6 +119,34 @@ wall and knee versions as research candidates only; do not create an alternative
 ID without a retained source with verified reuse terms and a reviewed exercise
 identity. Suitability, exact-ID alternative, dose, and rest/recovery remain open.
 
+## Dumbbell bench press load and alternative review — 2026-12-06
+
+The retained `Dumbbell_Bench_Press` record requires a flat bench and two
+dumbbells. The [ACE Chest Press library](https://www.acefitness.org/resources/everyone/exercise-library/19/chest-press/)
+describes a closely matching flat-bench dumbbell press, controlled lowering,
+and spotter-assisted setup. ACE labels it **intermediate**, while the retained
+Free Exercise DB record is labeled **beginner**. These labels do not determine
+an individual user's ability, and the difference prevents treating the ACE
+entry as a direct suitability confirmation. The ACE page does not prescribe a
+starting dumbbell load or sets/repetitions.
+
+The [NHS general strength guidance](https://www.nhs.uk/live-well/exercise/how-to-improve-strength-flexibility/)
+offers population-level repetition and set ranges and gradual progression. The
+[ACSM 2026 resistance-training update](https://acsm.org/resistance-training-guidelines-update-2026/)
+likewise says that load and volume depend on goals and safety; its heavier-load
+example for strength is not a TrainAI starting load or a personalized dose.
+Neither source resolves how to select a safe initial weight for this exact
+catalog record or establishes its suitability and recovery needs.
+
+No alternative with an exact retained catalog ID and independently reviewed
+reuse terms was identified in this review. A floor press changes the support
+surface and range; a push-up is also a separate movement and remains blocked by
+its own review. Do not use either as an implicit substitution.
+
+Decision: keep `exercise-dumbbell-bench-press` blocked from automatic
+selection. Starting load, dose, rest/recovery, suitability, and an exact-ID
+alternative remain open.
+
 ## Front-plank dose review — 2026-11-14
 
 The retained `Plank` record describes a prone, straight-body hold supported by
