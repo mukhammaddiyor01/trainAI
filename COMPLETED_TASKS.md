@@ -4,6 +4,23 @@ Last updated: 2026-12-06 (Asia/Seoul).
 The last implementation continuation read all 25 existing project-owned Markdown files
 before changing application code.
 
+## Current Checkpoint — Bodyweight Squat Evidence Review
+
+- Resumed from clean, synchronized `develop` after reading the project Markdown
+  handoff and exercise-readiness rules. Reviewed NHS chair-supported mini-squat
+  and sit-to-stand guidance against the exact retained `Bodyweight_Squat` ID,
+  and checked the ACSM 2026 general resistance-training summary.
+- The NHS examples use support or a chair and do not match the catalog's
+  unsupported squat. Their five repetitions cannot be transferred; the source
+  gives no between-set rest. ACSM's population guidance does not complete the
+  movement-specific dose, recovery, suitability, and exact alternative review.
+- Recorded the source mapping and kept `exercise-bodyweight-squat` blocked in
+  `docs/exercise-readiness.md`. No catalog, code, schema, or configured database
+  data changed. Automated tests and browser checks were not run; this was a
+  documentation-only source review.
+- Next: review one other exact catalog exercise for a source-matched alternative
+  and prescription, preserving the per-ID evidence and fail-closed gates.
+
 ## Current Checkpoint — Plank Capability Flow Verification
 
 - Reviewed the current project guidance and handoff before resuming. Migration

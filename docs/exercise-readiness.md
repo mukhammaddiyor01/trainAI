@@ -66,6 +66,30 @@ gaps above. The next implementation step is an explicit per-ID review gate tied
 to the pinned source identity. All six records stay ineligible for automatic
 selection until each required field has supported evidence and a tested rule.
 
+## Bodyweight squat alternative and dose review — 2026-12-06
+
+The [NHS strength-exercise guidance](https://www.nhs.uk/live-well/exercise/strength-exercises/)
+describes both chair-supported mini-squats and sit-to-stand. It advises five
+repetitions for each example, gradual increases, and doing the page's exercises
+at least twice a week. The mini-squat uses a chair for balance and a comfortable
+partial bend; sit-to-stand starts from a chair. Neither matches the retained
+`Bodyweight_Squat` record, which is unsupported and asks the user to descend to
+full depth if able. The five repetitions therefore cannot be assigned to that
+catalog ID, and the page does not give a between-set rest interval.
+
+The [ACSM 2026 resistance-training summary](https://acsm.org/resistance-training-guidelines-update-2026/)
+supports bodyweight exercise for healthy adults and says training should be
+matched to individual goals. Its general recommendations do not establish an
+exact dose, rest interval, recovery schedule, or suitability rule for this
+catalog movement. The NHS alternatives may inform a separate supported-movement
+review, but this review did not verify an exact, reusable source record and
+catalog identity for adding one as TrainAI's alternative.
+
+Decision: keep `exercise-bodyweight-squat` blocked from automatic selection.
+Do not transfer the chair-supported example's repetitions or equipment to the
+unsupported squat, and do not create a new alternative ID from a variant name
+alone. Suitability, exact-ID alternative, dose, and rest/recovery remain open.
+
 ## Front-plank dose review — 2026-11-14
 
 The retained `Plank` record describes a prone, straight-body hold supported by
