@@ -177,6 +177,36 @@ selection. Do not assign the broad NHS range as its dose or infer a dumbbell
 load from equipment access or the source-level label. Suitability, exact-ID
 alternative, load/dose, and rest/recovery remain open.
 
+## Pull-up ability, alternative, and dose review — 2026-12-07
+
+The retained `Pullups` source describes an overhand bar hang, a selected grip
+width, and pulling until the upper chest reaches the bar. The [ACE exercise
+library](https://www.acefitness.org/resources/everyone/exercise-library/equipment/pull-up-bar/)
+classifies pull-ups as intermediate, while the pinned Free Exercise DB record
+labels them beginner. These source levels are inconsistent and neither tells us
+whether an individual can safely complete a controlled repetition. The catalog
+record also needs a pull-up bar even though its upstream equipment label says
+body only; TrainAI's reviewed equipment metadata already adds that requirement.
+
+An [ACE professional chin-up article](https://www.acefitness.org/continuing-education/certified/february-2025/8800/the-ace-do-it-better-series-chin-ups/)
+describes band assistance to reduce the bodyweight lifted, but it is a chin-up
+progression with a different grip, not an exact overhand pull-up record. The
+band-assisted method still uses a bar and has no matching ID in TrainAI's pinned
+six-record catalog. Its client examples do not establish a reusable catalog-data
+license or one suitable starting assistance level for TrainAI users.
+
+The [NHS general strength guidance](https://www.nhs.uk/live-well/exercise/how-to-improve-strength-flexibility/)
+and [ACSM 2026 recommendations](https://acsm.org/resistance-training-guidelines-update-2026/)
+provide population-level strength guidance, but not a starting assistance/load,
+rep target, rest interval, or suitability rule for this exact pull-up. The
+current saved movement-limitation answer does not establish pull-up capacity.
+
+Decision: keep `exercise-pullups` blocked from automatic selection. Do not
+interpret the source-level label or equipment access as evidence of ability, and
+do not reuse a chin-up ID for an overhand pull-up. A functional suitability rule,
+source-matched alternative with verified reuse terms, dose, and rest/recovery
+remain open.
+
 ## Front-plank dose review — 2026-11-14
 
 The retained `Plank` record describes a prone, straight-body hold supported by

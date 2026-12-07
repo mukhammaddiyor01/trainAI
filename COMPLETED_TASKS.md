@@ -4,6 +4,25 @@ Last updated: 2026-12-07 (Asia/Seoul).
 The last implementation continuation read all 25 existing project-owned Markdown files
 before changing application code.
 
+## Current Checkpoint — Pull-up Evidence Review
+
+- Resumed from clean, synchronized `develop` after checking the Markdown
+  inventory, current handoff, exact source record, and readiness rule. Compared
+  the retained `Pullups` instructions with ACE pull-up classification, ACE's
+  band-assisted chin-up progression, and NHS/ACSM population guidance.
+- The pinned source labels this pull-up beginner while ACE labels it intermediate;
+  neither establishes a user's ability. The assisted chin-up uses another grip
+  and has no ID in the six-record catalog. General recommendations do not set
+  pull-up assistance, an exact dose, rest/recovery, or individual suitability.
+- Recorded the findings in `docs/exercise-readiness.md`; kept
+  `exercise-pullups` blocked. All six retained exercise IDs now have an explicit
+  source-review entry, but none is eligible for automatic selection. No catalog,
+  application code, schema, or configured database changed. Tests/browser checks
+  were not run for this documentation-only increment.
+- Next: inspect the pinned Free Exercise DB revision for distinct, reusable
+  alternative records that could be added with exact IDs and equipment mapping;
+  keep dosage and suitability as separate gates.
+
 ## Current Checkpoint — One-arm Dumbbell Row Evidence Review
 
 - Resumed from clean, synchronized `develop` after reading the project Markdown
