@@ -147,6 +147,36 @@ Decision: keep `exercise-dumbbell-bench-press` blocked from automatic
 selection. Starting load, dose, rest/recovery, suitability, and an exact-ID
 alternative remain open.
 
+## One-arm dumbbell row alternative and dose review — 2026-12-07
+
+The retained `One-Arm_Dumbbell_Row` uses one hand and the same-side leg on a
+flat bench, with the opposite hand holding a dumbbell. The [ACE Single-arm Row
+library](https://www.acefitness.org/resources/everyone/exercise-library/126/single-arm-row/)
+describes a close bench-supported dumbbell row, but uses the opposite knee and
+hand as supports and labels the exercise **intermediate**. The retained Free
+Exercise DB record is labeled **beginner**. Neither source label determines
+individual suitability, and the support-position difference means the ACE
+description is not a verbatim identity match. ACE supplies technique cues but
+no starting load or exercise-specific set/repetition prescription on that page.
+
+The [NHS general strength guidance](https://www.nhs.uk/live-well/exercise/how-to-improve-strength-flexibility/)
+offers a population-level range of eight to twelve repetitions per set, two to
+three sets, and gradual progression across major muscle groups. It does not
+define a load, rest interval, or recovery schedule for this exact supported row.
+The [ACSM 2026 update](https://acsm.org/resistance-training-guidelines-update-2026/)
+likewise emphasizes matching load and volume to individual goals and safety;
+its strength example does not establish a beginner starting weight or a
+personalized TrainAI prescription.
+
+ACE also lists seated-row variations using bands/cables or a weight machine.
+Those require different equipment and have no exact ID in TrainAI's pinned
+six-record catalog. They are not substitutes for this bench-supported row.
+
+Decision: keep `exercise-one-arm-dumbbell-row` blocked from automatic
+selection. Do not assign the broad NHS range as its dose or infer a dumbbell
+load from equipment access or the source-level label. Suitability, exact-ID
+alternative, load/dose, and rest/recovery remain open.
+
 ## Front-plank dose review — 2026-11-14
 
 The retained `Plank` record describes a prone, straight-body hold supported by

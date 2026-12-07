@@ -1,8 +1,26 @@
 # TrainAI — Completed Tasks and Session Handoff
 
-Last updated: 2026-12-06 (Asia/Seoul).
+Last updated: 2026-12-07 (Asia/Seoul).
 The last implementation continuation read all 25 existing project-owned Markdown files
 before changing application code.
+
+## Current Checkpoint — One-arm Dumbbell Row Evidence Review
+
+- Resumed from clean, synchronized `develop` after reading the project Markdown
+  inventory and handoff. Compared the pinned `One-Arm_Dumbbell_Row` technique
+  with ACE's bench-supported Single-arm Row and current general NHS/ACSM strength
+  guidance.
+- ACE's support setup is close but differs from the retained record and carries
+  an intermediate label versus the catalog's beginner label; neither proves
+  personal suitability. General repetition ranges do not establish an exact
+  dose, a safe dumbbell load, or rest/recovery for this movement. Seated-row
+  variants need different equipment and have no exact ID in the pinned catalog.
+- Recorded the findings in `docs/exercise-readiness.md`; kept
+  `exercise-one-arm-dumbbell-row` blocked. No catalog, application code, schema,
+  or configured database changed. Tests/browser checks were not run for this
+  documentation-only increment.
+- Next: review the final remaining exact catalog movement,
+  `exercise-pullups`, for a source-matched alternative and prescription.
 
 ## Current Checkpoint — Dumbbell Bench Press Evidence Review
 
