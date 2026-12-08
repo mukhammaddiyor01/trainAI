@@ -207,6 +207,31 @@ do not reuse a chin-up ID for an overhand pull-up. A functional suitability rule
 source-matched alternative with verified reuse terms, dose, and rest/recovery
 remain open.
 
+## Pinned alternative record screen — 2026-12-08
+
+Screened the full pinned [Free Exercise DB revision](https://github.com/yuhonas/free-exercise-db/tree/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5)
+for distinct source records that might support the current blocked movements.
+The pinned [license](https://github.com/yuhonas/free-exercise-db/blob/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/LICENSE)
+is Unlicense. This establishes reuse terms for the dataset, but not exercise
+suitability, dose, or permission for the project's own material.
+
+| Current movement | Exact source record | Screen result |
+| --- | --- | --- |
+| `exercise-pullups` | [`Band_Assisted_Pull-Up`](https://github.com/yuhonas/free-exercise-db/blob/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Band_Assisted_Pull-Up.json) | A distinct band-assisted pull-up using a bar and one bent knee in the band. The source has `force: null` and `equipment: other`, which the current strict catalog validator rejects. Do not normalize those source fields implicitly; preserve the movement as a research candidate until the schema can represent the source faithfully. The record's chin-over-bar instruction also does not establish user ability, assistance level, or dose. |
+| `exercise-pushups` | [`Incline_Push-Up_Wide`](https://github.com/yuhonas/free-exercise-db/blob/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Incline_Push-Up_Wide.json) | Beginner, chest-primary, and wide-hand, but it uses a Smith-machine bar or stable elevated platform. This is a separate raised-support variation; equipment mapping and a suitability/dose review are still required. |
+| `exercise-one-arm-dumbbell-row` | [`Dumbbell_Incline_Row`](https://github.com/yuhonas/free-exercise-db/blob/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Incline_Row.json) | Beginner and middle-back-primary, but it rows two dumbbells while leaning into an incline bench. It is not the retained one-arm flat-bench technique; bench/dumbbell mapping and separate suitability/dose review remain open. |
+| `exercise-dumbbell-bench-press` | [`Dumbbell_Bench_Press_with_Neutral_Grip`](https://github.com/yuhonas/free-exercise-db/blob/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Dumbbell_Bench_Press_with_Neutral_Grip.json) | Beginner, chest-primary, flat-bench dumbbell press with palms facing each other. It is a grip variant, not evidence of pain relief, easier execution, or individual suitability; load and dose still need review. |
+| `exercise-bodyweight-squat` | [`Chair_Squat`](https://github.com/yuhonas/free-exercise-db/blob/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Chair_Squat.json); [`Box_Squat`](https://github.com/yuhonas/free-exercise-db/blob/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Box_Squat.json) | Excluded as misleading alternatives: Chair Squat describes a Smith-machine bar squat, and Box Squat is an intermediate barbell movement using a rack and box. Neither is the retained bodyweight squat or a clearly supported bodyweight progression. |
+| `exercise-plank` | No exact forearm-and-knee record identified in targeted name/instruction searches. | Keep the separate knee-supported plank alternative unresolved; do not reuse the toe-supported plank identity. |
+
+No candidate is added to the six-record catalog in this increment. The strict
+catalog contract accepts only supported `force` and equipment enums; a source
+record's beginner label is not a user capability check. Candidate identity,
+equipment mapping, suitability, dose, and recovery remain separate review gates.
+All source records above are linked at the same pinned revision; no images were
+copied. Keep all existing selector blocks in place until their required evidence
+is reviewed.
+
 ## Front-plank dose review — 2026-11-14
 
 The retained `Plank` record describes a prone, straight-body hold supported by
