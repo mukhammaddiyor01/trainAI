@@ -6,6 +6,9 @@ before changing application code.
 
 ## Current Checkpoint — Assisted Pull-up Prior-Experience Flow
 
+- Feature and verification increments are committed and pushed to `origin/develop`:
+  `8fa085d` and `3c8eaea`. The checkout was clean and synchronized at
+  `3c8eaea` when this handoff was updated.
 - Resumed from clean, synchronized `develop` at `0a9940e` after reviewing the
   project handoff and Markdown inventory. Screened exact records in pinned Free
   Exercise DB revision
@@ -54,6 +57,9 @@ before changing application code.
 - Next: continue the exact-ID evidence gate for the blocked assisted pull-up
   while leaving it unavailable to automatic selection. Do not apply migration
   0013 to the configured database without a separate explicit request.
+- Credential note: this milestone uses local validation and PostgreSQL only;
+  it does not need a third-party API key. Keep OAuth and AI-provider credentials
+  deferred until a specific integration is selected and separately reviewed.
 
 ## Current Checkpoint — Pull-up Evidence Review
 

@@ -75,6 +75,8 @@ configuration; registering or signing in requires PostgreSQL.
 
 Create a local ignored `.env` with DATABASE_URL, using the empty `.env.example`
 as a reference. Do not overwrite an existing `.env` or put credentials in Git.
+The current local features do not call hosted APIs, so no third-party API key is
+needed; `DATABASE_URL` is used only for private PostgreSQL flows.
 See [database setup](docs/database.md) before running explicit migrations:
 
 ```bash

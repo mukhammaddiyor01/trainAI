@@ -47,6 +47,15 @@ PyTorch, Transformers, tokenizers, datasets, PEFT, TRL, and OpenCV are deliberat
 not installed yet. No TrainAI ML inference or training has been verified. CUDA-only
 training settings must not be assumed to work on Apple Silicon.
 
+## External API credentials — 2026-12-09
+
+The implemented local fitness, catalog, and assisted-pull-up self-report flows
+do not call a hosted AI or third-party API. They do not require a provider API
+key. Private PostgreSQL operations use `DATABASE_URL` from the ignored local
+`.env`; that database connection is separate from any future AI-provider key.
+No AI inference, training, or camera integration is active. Do not add provider
+credentials until a concrete provider and data flow are selected and reviewed.
+
 The PostgreSQL client was 16.15 during initial inspection; 127.0.0.1:5432 returned
 no response. That observation does not establish server absence. PostgreSQL
 connection credentials and a dedicated database will be configured explicitly in
