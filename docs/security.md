@@ -27,6 +27,7 @@ Plain business services remain independent of these HTTP controls.
 | Calorie-proposal bodies | 2048 bytes, strict single adjustment field, owner/Origin guards, pending-only write |
 | Movement-limitation bodies | 2048 bytes, strict single self-report field, owner/Origin guards, no inferred answer |
 | Plank-capability bodies | 2048 bytes, strict four-choice self-report, owner/Origin guards, no clearance inference |
+| Assisted pull-up capability bodies | 2048 bytes, strict three-choice prior-experience self-report, owner/Origin guards, no test instruction or clearance inference |
 | Energy-preference bodies | 2048 bytes, strict three-field input, authenticated owner only |
 | Food-preference bodies | 8192 bytes, strict six-field input, authenticated owner only |
 | Training-preference bodies | 4096 bytes, strict five-field input, authenticated owner only |

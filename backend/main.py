@@ -28,6 +28,7 @@ from backend.services.sleep_entries import InvalidSleepEntry
 from backend.services.food_preferences import InvalidFoodPreferences
 from backend.services.energy_preferences import InvalidEnergyPreferences
 from backend.services.plank_capability import InvalidPlankCapability
+from backend.services.assisted_pullup_capability import InvalidAssistedPullupCapability
 from backend.energy_preference_routes import router as energy_preference_router
 from backend.energy_estimate_routes import router as energy_estimate_router
 from backend.calorie_preview_routes import router as calorie_preview_router
@@ -42,6 +43,7 @@ from backend.weight_entries import WeightProfileRequired
 from backend.sleep_entries import SleepProfileRequired
 from backend.sleep_entry_routes import router as sleep_entry_router
 from backend.plank_capability_routes import router as plank_capability_router
+from backend.assisted_pullup_capability_routes import router as assisted_pullup_capability_router
 from backend.goals import GoalProfileRequired
 from backend.goal_routes import router as goal_router
 from backend.rate_limits import AttemptLimiter
@@ -74,7 +76,7 @@ def create_app() -> FastAPI:
             status = 409
         return JSONResponse({"detail": str(error)}, status_code=status)
 
-    for error_type in [InvalidAccountInput, InvalidCredentials, UsernameUnavailable, InvalidProfile, InvalidGoal, GoalProfileRequired, WeightProfileRequired, SleepProfileRequired, InvalidTrainingPreferences, InvalidMovementLimitations, InvalidWeightEntry, InvalidSleepEntry, InvalidFoodPreferences, InvalidEnergyPreferences, InvalidPlankCapability]:
+    for error_type in [InvalidAccountInput, InvalidCredentials, UsernameUnavailable, InvalidProfile, InvalidGoal, GoalProfileRequired, WeightProfileRequired, SleepProfileRequired, InvalidTrainingPreferences, InvalidMovementLimitations, InvalidWeightEntry, InvalidSleepEntry, InvalidFoodPreferences, InvalidEnergyPreferences, InvalidPlankCapability, InvalidAssistedPullupCapability]:
         app.add_exception_handler(error_type, account_error)
 
     async def persistence_error(request, error):
@@ -126,6 +128,7 @@ def create_app() -> FastAPI:
     app.include_router(weight_entry_router)
     app.include_router(sleep_entry_router)
     app.include_router(plank_capability_router)
+    app.include_router(assisted_pullup_capability_router)
     app.include_router(weight_review_router)
     app.include_router(food_preference_router)
     app.include_router(energy_preference_router)

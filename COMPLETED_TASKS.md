@@ -4,9 +4,9 @@ Last updated: 2026-12-09 (Asia/Seoul).
 The last implementation continuation read all 25 existing project-owned Markdown files
 before changing application code.
 
-## Current Checkpoint — Assisted Pull-up Evidence Review
+## Current Checkpoint — Assisted Pull-up Prior-Experience Flow
 
-- Resumed from clean, synchronized `develop` at `2e7a0b2` after reviewing the
+- Resumed from clean, synchronized `develop` at `0a9940e` after reviewing the
   project handoff and Markdown inventory. Screened exact records in pinned Free
   Exercise DB revision
   `f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5`.
@@ -26,9 +26,27 @@ before changing application code.
 - Updated `docs/exercise-readiness.md`. No selector, exercise data, schema, or
   user records changed. No tests were run; this was a documentation-only source
   review.
-- Next: define a private, explicit assisted-pull-up capability report that only
-  records prior user experience and never acts as medical clearance or permission
-  to attempt a test. Keep suitability and dose/rest/recovery blockers active.
+- Defined the private capability-report question, three strict answer values,
+  storage/API/privacy constraints, and the rule that it cannot clear selector
+  blockers. No physical test or medical-clearance claim is involved.
+- Implemented strict plain validation, one-row-per-profile PostgreSQL storage,
+  and migration 0013 without defaults or backfill. The configured database was
+  not accessed or migrated.
+- Added strict owner-scoped GET/PUT `/api/assisted-pullup-capability` with the
+  shared authenticated-account and exact-Origin guards, 2048-byte JSON bound,
+  profile-first write, and answer-only response. Added the private
+  `/assisted-pullup-capability` page with no default selection and prior-use-only
+  wording, plus a link from workout readiness.
+- Kept this self-report independent from `exercise_prescription_gaps` and every
+  selector blocker. It does not test capability, choose band resistance, or
+  establish suitability or medical clearance.
+- Updated README, security, database, exercise-readiness, and ER-diagram
+  documentation. Python AST parsing, JavaScript syntax, Alembic history, SVG
+  generation, and `git diff --check` passed. Automated tests were not run.
+- Next: continue the exact-ID evidence gate for the blocked assisted pull-up
+  while leaving it unavailable to automatic selection. Then verify migration
+  0013 and the owner-isolated API/page flow in disposable PostgreSQL before
+  considering any explicit configured-database upgrade.
 
 ## Current Checkpoint — Pull-up Evidence Review
 

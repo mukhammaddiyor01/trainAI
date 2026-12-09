@@ -22,6 +22,8 @@ POSITIONS = {
     "profiles": (745, 240),
     "goals": (745, 620),
     "movement_limitations": (745, 885),
+    "plank_capabilities": (745, 1160),
+    "assisted_pullup_capabilities": (745, 1415),
     "training_preferences": (1400, 240),
     "food_preferences": (1400, 650),
     "energy_preferences": (1400, 1110),
@@ -34,6 +36,7 @@ ACCENTS = {
     "sleep_entries": "#7bdfa9",
     "profiles": "#7bdfa9", "goals": "#7bdfa9",
     "movement_limitations": "#7bdfa9",
+    "plank_capabilities": "#7bdfa9", "assisted_pullup_capabilities": "#7bdfa9",
     "training_preferences": "#77d8ad", "food_preferences": "#77d8ad",
     "energy_preferences": "#77d8ad",
     "calorie_proposals": "#d8e98c", "calorie_target_versions": "#d8e98c",
@@ -89,6 +92,8 @@ def render() -> str:
         connector("M745 500 H700 V1460 H630", "1 : many", 650, 1438),
         connector("M1020 487 V620", "1 : 0..1", 1039, 562),
         connector("M935 487 V855 H950 V885", "1 : 0..1", 954, 835),
+        connector("M745 460 H715 V1260 H745", "1 : 0..1", 720, 1245),
+        connector("M745 460 H690 V1515 H745", "1 : 0..1", 695, 1500),
         connector("M1295 337 H1400", "1 : 0..1", 1307, 324),
         connector("M1295 393 H1350 V725 H1400", "1 : 0..1", 1307, 709),
         connector("M1295 447 H1327 V1183 H1400", "1 : 0..1", 1340, 1166),
@@ -98,7 +103,7 @@ def render() -> str:
     ]
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="title desc">
 <title id="title">TrainAI PostgreSQL entity relationship model</title>
-<desc id="desc">Twelve current PostgreSQL tables: users, login sessions, profiles, weight and sleep entries, goals, movement limitations, training, food, and energy preferences, calorie proposals, and calorie target versions. Lines show foreign-key relationships.</desc>
+<desc id="desc">Fourteen PostgreSQL tables: users, login sessions, profiles, weight and sleep entries, goals, movement limitations, plank and assisted pull-up capability self-reports, training, food, and energy preferences, calorie proposals, and calorie target versions. Lines show foreign-key relationships.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#80dbaa" stroke-width="1.6"/></marker></defs>
 <style>
 text{{font-family:Inter,Arial,sans-serif}}
@@ -116,7 +121,7 @@ text{{font-family:Inter,Arial,sans-serif}}
 <circle cx="2580" cy="-120" r="580" fill="#102419" opacity=".42"/>
 <text x="80" y="88" class="eyebrow">TRAINAI  /  DATA ARCHITECTURE</text>
 <text x="80" y="166" class="headline">PostgreSQL ER model</text>
-<text x="80" y="207" class="subtitle">Current schema · revision 0011 · 12 tables · owner-scoped fitness data</text>
+<text x="80" y="207" class="subtitle">Current schema · revision 0013 · 14 tables · owner-scoped fitness data</text>
 <g>{''.join(edges)}</g>
 <g>{cards}</g>
 <line x1="80" x2="2690" y1="1710" y2="1710" stroke="#30443a"/>

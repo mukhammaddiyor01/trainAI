@@ -272,6 +272,44 @@ Keep `exercise-assisted-pullups` blocked. Suitability input, appropriate
 assistance, a bounded dose, inter-set rest, recovery, and an exact-ID alternative
 remain unresolved.
 
+## Prior-experience capability report boundary — 2026-12-09
+
+The only capability fact currently suitable for collection is the user's report
+of prior performance, not an assessment or a request to attempt the movement.
+Use one required answer to this question:
+
+> Based only on your experience before today, have you completed at least one
+> controlled band-assisted pull-up using a pull-up bar and a band under your knee?
+
+Allowed answers:
+
+- `prior_controlled_rep_reported` — the user reports completing at least one
+  controlled repetition with that setup before today.
+- `no_prior_controlled_rep_reported` — the user reports no known controlled
+  repetition with that setup. This does not predict what they can do later.
+- `unsure` — the user cannot make either report.
+
+The form must start with no selected answer and say to use prior experience only;
+it must not instruct, encourage, or link the user to a physical test. The answer
+is a self-report, not observed movement quality, proof of current ability, a
+band-strength selection, a diagnosis, or medical clearance. Do not collect free
+text, injuries, diagnoses, or guessed ability. The existing general
+movement-limitation answer remains an independent gate.
+
+The private `/assisted-pullup-capability` flow stores one owner-keyed row per
+profile with no default or backfill. Its GET/PUT API uses the authenticated
+owner, strict one-field validation, exact-Origin writes, a 2048-byte JSON bound,
+and the existing response/rate limits. The private page is profile-first and
+reloads only the saved owner's answer. Do not log or export it.
+
+This answer must not alter `exercise_prescription_gaps` or clear any selector
+blocker by itself. Even `prior_controlled_rep_reported` leaves exercise
+suitability, assistance choice, dose, rest/recovery, and alternative review
+unresolved. Keep the candidate unavailable to automatic workout selection.
+The self-report is not connected to `plank_capability_blockers`,
+`exercise_prescription_gaps`, or selector eligibility. It records only what the
+owner reports having done before today; no movement is demonstrated or requested.
+
 ## Front-plank dose review — 2026-11-14
 
 The retained `Plank` record describes a prone, straight-body hold supported by

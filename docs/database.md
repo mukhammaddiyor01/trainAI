@@ -173,3 +173,14 @@ self-report per profile and a cascading owner foreign key. It has no default or
 backfill and changes no existing row. The row is exposed only through the
 authenticated owner's strict API. No claim of observed form or medical
 clearance is stored. The private form is a separate increment.
+
+## Assisted pull-up capability migration — 2026-12-09
+
+Migration 0013 creates `assisted_pullup_capabilities` with one strict
+three-choice prior-experience self-report per profile and a cascading owner
+foreign key. It has no default or backfill and changes no existing row. The
+value is not an observed test, current ability assessment, medical clearance,
+or exercise eligibility. The guarded API returns only the answer; profile-first
+private form behavior and existing request/response/rate limits apply. Applying
+the migration to the configured database remains a separate explicit operator
+step; no configured-database upgrade or user-row access is part of this feature.

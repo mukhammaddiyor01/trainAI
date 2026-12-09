@@ -138,6 +138,19 @@ class PlankCapability(Base):
     answer: Mapped[str] = mapped_column(String(24))
 
 
+class AssistedPullupCapability(Base):
+    __tablename__ = "assisted_pullup_capabilities"
+    __table_args__ = (
+        CheckConstraint(
+            "answer IN ('prior_controlled_rep_reported', 'no_prior_controlled_rep_reported', 'unsure')",
+            name="ck_assisted_pullup_capabilities_answer",
+        ),
+    )
+
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("profiles.user_id", ondelete="CASCADE"), primary_key=True)
+    answer: Mapped[str] = mapped_column(String(40))
+
+
 class FoodPreferences(Base):
     __tablename__ = "food_preferences"
     __table_args__ = (

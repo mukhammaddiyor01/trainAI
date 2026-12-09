@@ -168,6 +168,20 @@ class PlankCapabilityResponse(PlankCapabilityInput):
     """Only the explicit functional self-report; not observed form or clearance."""
 
 
+class AssistedPullupCapabilityInput(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
+
+    answer: Literal[
+        "prior_controlled_rep_reported",
+        "no_prior_controlled_rep_reported",
+        "unsure",
+    ]
+
+
+class AssistedPullupCapabilityResponse(AssistedPullupCapabilityInput):
+    """Only the owner's prior-experience self-report."""
+
+
 class FoodPreferencesInput(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
 

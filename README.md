@@ -44,6 +44,9 @@ equipment checks and expands recovery-spaced day options without creating a work
 The private `/plank-capability` page stores an explicit four-choice report about
 a short front plank. It is a self-report only; it does not assess medical fitness
 or create a workout. Migration 0012 must be applied before using this page.
+The private `/assisted-pullup-capability` page stores a three-choice report of
+prior band-assisted pull-up experience only. It does not ask users to test the
+movement and does not clear exercise-selection blockers; migration 0013 is required.
 The private [daily weight log](docs/weight-logging.md) records an explicit date
 and kg value in the saved profile time zone, with correction by date and a
 bounded 30-entry history. It does not update the profile or calorie target.
@@ -88,7 +91,8 @@ weight observations. Use `/sleep-log` to record sleep duration by date. Use
 available equipment, weekdays, and session duration. Use
 `/movement-limitations` to report whether activity needs adaptation. Open
 `/workout-readiness` to review what is saved and what still blocks a workout;
-follow its front-plank link to save that separate capability answer.
+follow its capability links to save separate self-reports. The assisted pull-up
+answer must reflect experience before today; the page does not invite a movement test.
 Use `/food-preferences` for diet, reported allergies, spending style,
 preparation time, and meal times in your profile zone. Open `/energy-preferences`
 to save the three explicit calculation choices and view an eligible daily energy estimate.
