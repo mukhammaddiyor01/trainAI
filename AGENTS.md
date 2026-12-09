@@ -55,7 +55,7 @@ experience, activity, equipment, available weekdays, and session duration with
 owner-scoped storage, strict API limits, and responsive UI. See
 docs/training-preferences.md. Food preferences now record explicit allergy status,
 reported names, diet, spending style, preparation allowance, and local meal times;
-see docs/food-preferences.md. Six pinned exercise metadata records and four USDA
+see docs/food-preferences.md. Seven pinned exercise metadata records and four USDA
 SR Legacy nutrient seeds are available through explicit offline catalog loading;
 see docs/catalogs.md. Complete equipment filtering, exact-ID lookup, and gram
 scaling preserve unknowns and raw/cooked identity. Food composition/diet/allergen

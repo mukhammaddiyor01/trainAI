@@ -4,9 +4,9 @@ Last updated: 2026-12-09 (Asia/Seoul).
 The last implementation continuation read all 25 existing project-owned Markdown files
 before changing application code.
 
-## Current Checkpoint — Band-Assisted Pull-up Catalog Candidate
+## Current Checkpoint — Assisted Pull-up Evidence Review
 
-- Resumed from clean, synchronized `develop` at `c0d2a76` after reviewing the
+- Resumed from clean, synchronized `develop` at `2e7a0b2` after reviewing the
   project handoff and Markdown inventory. Screened exact records in pinned Free
   Exercise DB revision
   `f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5`.
@@ -19,9 +19,16 @@ before changing application code.
 - Updated the existing catalog-count assertions and current catalog/readiness
   documentation. No database, migration, user data, or UI changed. Tests were
   not run in this increment.
-- Next: review what explicit self-report can support pull-up suitability without
-  treating experience, equipment access, or source level as ability; independently
-  source a bounded dose and recovery rule. Keep the selector blocked.
+- Reviewed NASM's exact band-assisted pull-up entry, the current ACSM resistance
+  training position stand, and NHS general strength guidance. Recorded why their
+  labels and broad ranges do not set TrainAI's assistance, rest, or recovery rule,
+  and what prior-experience self-report can and cannot establish.
+- Updated `docs/exercise-readiness.md`. No selector, exercise data, schema, or
+  user records changed. No tests were run; this was a documentation-only source
+  review.
+- Next: define a private, explicit assisted-pull-up capability report that only
+  records prior user experience and never acts as medical clearance or permission
+  to attempt a test. Keep suitability and dose/rest/recovery blockers active.
 
 ## Current Checkpoint — Pull-up Evidence Review
 

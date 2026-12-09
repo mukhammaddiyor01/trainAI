@@ -233,6 +233,45 @@ beginner experience do not establish the ability to complete an assisted
 repetition or choose a band strength. All source records are linked at the same
 pinned revision; no images were copied. Keep selector eligibility blocked.
 
+## Band-assisted pull-up suitability and dose evidence — 2026-12-09
+
+The pinned [`Band_Assisted_Pull-Up` source record](https://github.com/yuhonas/free-exercise-db/blob/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Band_Assisted_Pull-Up.json)
+describes assistance from a band looped around a pull-up bar and placed under
+one bent knee. It does not specify a band resistance, repetition/set target, rest,
+weekly frequency, or user-readiness rule.
+
+The [NASM exercise-library entry](https://www.nasm.org/resource-center/exercise-library/band-assisted-pull-up)
+labels its band-assisted pull-up **intermediate** and says its training examples
+should be adjusted to band strength and individual capability. It offers 3–5
+sets of 5–10 repetitions, but gives no inter-set rest or weekly recovery interval.
+That range is an external example, not TrainAI's prescription: it is not reconciled
+with the pinned source's beginner label, does not specify an assistance level, and
+does not establish a user's ability.
+
+The [2026 ACSM resistance-training position stand](https://doi.org/10.1249/MSS.0000000000003897)
+and its [official summary](https://acsm.org/resistance-training-guidelines-update-2026/)
+emphasize individual goals and safety for healthy adults. Its strength example
+uses 2–3 sets at loads of at least 80% 1RM; that load measure cannot be mapped to
+an unmeasured elastic-band assistance level. Its evidence summary does not supply
+a single required inter-set rest interval for this exercise. The [NHS general
+strength guidance](https://www.nhs.uk/live-well/exercise/how-to-improve-strength-flexibility/)
+offers a broad 8–12-repetition range and gradual progression, not a band-assisted
+pull-up-specific readiness, assistance, or recovery rule.
+
+A future self-report may record only capability the user already knows from
+prior experience, such as whether they have completed a controlled band-assisted
+repetition with a known setup. It must not tell a user to test the movement, turn
+the answer into medical clearance, choose band resistance, or substitute for
+review of pain, adaptation needs, setup, and other safety limits. The current
+`none_reported` movement-limitation answer and saved `beginner` experience do not
+clear any of those gaps.
+
+Decision: do not adopt the NASM or general NHS ranges as an automatic dose, and
+do not infer a rest/recovery interval from general training frequency guidance.
+Keep `exercise-assisted-pullups` blocked. Suitability input, appropriate
+assistance, a bounded dose, inter-set rest, recovery, and an exact-ID alternative
+remain unresolved.
+
 ## Front-plank dose review — 2026-11-14
 
 The retained `Plank` record describes a prone, straight-body hold supported by
