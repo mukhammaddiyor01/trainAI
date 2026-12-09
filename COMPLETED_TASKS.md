@@ -1,30 +1,26 @@
 # TrainAI — Completed Tasks and Session Handoff
 
-Last updated: 2026-12-08 (Asia/Seoul).
+Last updated: 2026-12-09 (Asia/Seoul).
 The last implementation continuation read all 25 existing project-owned Markdown files
 before changing application code.
 
-## Current Checkpoint — Pinned Alternative Record Screen
+## Current Checkpoint — Preserve Unclassified Source Force
 
-- Resumed from clean, synchronized `develop` at `e261d8b` and reviewed the
-  exercise readiness handoff and strict catalog source contract. Screened exact
-  records in pinned Free Exercise DB revision
+- Resumed from clean, synchronized `develop` at `a05614e` after reviewing the
+  project handoff and Markdown inventory. Screened exact records in pinned Free
+  Exercise DB revision
   `f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5`.
-- Documented potential records for assisted pull-ups, incline wide push-ups,
-  incline dumbbell rows, and neutral-grip bench press, including their technique
-  differences and outstanding suitability/dose gates. The assisted pull-up
-  source has `force: null` and `equipment: other`, so it cannot pass the current
-  catalog validator without an explicit schema decision. Rejected Chair Squat
-  and Box Squat as bodyweight-squat alternatives; no exact forearm-and-knee
-  plank record was identified by targeted searches.
-- Updated `docs/exercise-readiness.md`. No exercise was added; no application
-  code, schema, or configured database changed. No tests were run for this
-  documentation-only increment.
-- Next: review which candidate, if any, meets the separate technique,
-  equipment, user-suitability, and dose/recovery requirements. For the assisted
-  pull-up, decide whether the source contract should explicitly preserve null
-  classifications before importing its exact record. Keep selector blocks in
-  place until evidence is complete.
+- Updated the plain catalog value contract to preserve a literal null force
+  classification and documented that required equipment is a separate reviewed
+  mapping. Unsupported non-null force values and equipment values remain
+  rejected. No exercise record was added, and the assisted pull-up remains
+  blocked pending suitability, dose, and recovery evidence.
+- Updated `docs/catalogs.md` and `docs/exercise-readiness.md`. No database,
+  catalog data, or UI changed. Tests were not run in this increment.
+- Next: review whether `Band_Assisted_Pull-Up` can be added as a blocked catalog
+  candidate with exact source evidence and reviewed bar/band equipment. Continue
+  its independent suitability and dose/recovery review before any selector
+  eligibility change.
 
 ## Current Checkpoint — Pull-up Evidence Review
 

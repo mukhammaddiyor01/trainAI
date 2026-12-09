@@ -31,9 +31,14 @@ Bodyweight squat, pushups, and plank require no named equipment in this seed.
 ## Validation boundary
 
 Stable internal/source IDs, full commit revisions, pinned source URLs, reviewed
-license, bounded fields, unique supported equipment, and primary muscles are
-required. Unknown fields, missing requirements, duplicate IDs, ambiguous JSON,
-non-finite numbers, oversized files, and unsupported schema versions fail closed.
+license, bounded fields, unique supported required-equipment values, and primary
+muscles are required. The upstream `force` classification is preserved exactly
+when it is `push`, `pull`, `static`, or `null`; null means the source did not
+classify it and must not be inferred from the exercise name. User-facing required
+equipment remains a separate reviewed mapping, since an upstream `other` label
+is not one of TrainAI's equipment choices. Unknown fields, missing requirements,
+duplicate IDs, ambiguous JSON, non-finite numbers, oversized files, and
+unsupported schema versions fail closed.
 An equipment query requires all items for a movement; a gym label grants nothing.
 It returns candidates only, not a scheduled or prescribed workout.
 

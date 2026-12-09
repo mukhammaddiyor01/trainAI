@@ -36,7 +36,7 @@ class ExerciseDetails:
     id: str
     name: str
     required_equipment: tuple[str, ...]
-    force: str
+    force: str | None
     source_level: str
     primary_muscles: tuple[str, ...]
     source_id: str
@@ -58,7 +58,8 @@ def validate_exercise(record: dict) -> ExerciseDetails:
     expected_url = f"https://github.com/yuhonas/free-exercise-db/blob/{revision}/exercises/{source_id}.json"
     if record["source_url"] != expected_url or record["license"] != "Unlicense":
         raise InvalidCatalog("Exercise source URL or reviewed license is unsupported.")
-    if record["force"] not in ("push", "pull", "static") or record["source_level"] not in ("beginner", "intermediate", "expert"):
+    force = record["force"]
+    if (force is not None and force not in ("push", "pull", "static")) or record["source_level"] not in ("beginner", "intermediate", "expert"):
         raise InvalidCatalog("Exercise source classifications are unsupported.")
     muscles = strings(record["primary_muscles"], 8)
     if not muscles:
