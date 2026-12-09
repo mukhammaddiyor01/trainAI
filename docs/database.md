@@ -184,3 +184,7 @@ or exercise eligibility. The guarded API returns only the answer; profile-first
 private form behavior and existing request/response/rate limits apply. Applying
 the migration to the configured database remains a separate explicit operator
 step; no configured-database upgrade or user-row access is part of this feature.
+On 2026-12-09, the disposable runner upgraded through 0013, matched the migrated
+schema to SQLAlchemy metadata, ran the full 265-test suite, and completed its
+downgrade-to-base/upgrade-to-head round trip. Its temporary cluster was removed;
+the configured database was not accessed.

@@ -17,7 +17,7 @@ class CatalogCheckTests(unittest.TestCase):
                 patch("socket.socket",side_effect=AssertionError("Network access is not allowed")), \
                 redirect_stdout(output):
             self.assertEqual(main(),0)
-        self.assertIn("Exercise metadata records: 6",output.getvalue())
+        self.assertIn("Exercise metadata records: 7",output.getvalue())
         self.assertIn("Food nutrient records: 4",output.getvalue())
         self.assertIn("Food selection: unavailable",output.getvalue())
         self.assertIn("Reviewed allergy-name groups: 9",output.getvalue())

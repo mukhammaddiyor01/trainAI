@@ -579,3 +579,19 @@ to 0011, and checked through revision/column metadata only. No real user rows or
 secrets were inspected. The ER diagram was regenerated to 12 tables and validated
 as XML. Manual browser interaction was not repeated; TestClient verified the
 private page and local assets.
+
+## Assisted pull-up prior-experience report — 2026-12-09
+
+The owner-scoped private report uses a strict three-value answer, profile-first
+access, same-origin writes, a 2048-byte body bound, and answer-only responses.
+Focused checks covered anonymous access, cross-origin writes, profile-first page
+and API behavior, two-user isolation, all answers, query spoofing, strict and
+ambiguous JSON, oversized input, invalid-update preservation, saved-page wording,
+and logout. All three focused checks passed.
+
+The full disposable PostgreSQL runner passed all 265 tests, including
+migration/model parity and downgrade/upgrade through migration 0013. Its
+temporary cluster was removed. The configured database was neither read nor
+migrated. No browser automation was performed. The answer is a private
+prior-experience self-report; it does not establish current ability, medical
+clearance, or exercise-selection eligibility.

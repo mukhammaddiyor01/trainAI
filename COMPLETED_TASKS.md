@@ -42,11 +42,18 @@ before changing application code.
   establish suitability or medical clearance.
 - Updated README, security, database, exercise-readiness, and ER-diagram
   documentation. Python AST parsing, JavaScript syntax, Alembic history, SVG
-  generation, and `git diff --check` passed. Automated tests were not run.
+  generation, and `git diff --check` passed.
+- Added focused regressions for anonymous and cross-origin guards, profile-first
+  access, all three answers, two-owner isolation, strict/duplicate/oversized
+  input, query spoofing, invalid-update preservation, saved page copy, and logout.
+  All 3 focused tests passed in a disposable PostgreSQL cluster.
+- The first full-suite run exposed one stale catalog-count assertion expecting
+  six records. Updated it to seven; the next full disposable PostgreSQL run passed
+  all 265 tests, including model/migration parity and migration downgrade/upgrade.
+  The temporary cluster was removed; the configured database was not accessed.
 - Next: continue the exact-ID evidence gate for the blocked assisted pull-up
-  while leaving it unavailable to automatic selection. Then verify migration
-  0013 and the owner-isolated API/page flow in disposable PostgreSQL before
-  considering any explicit configured-database upgrade.
+  while leaving it unavailable to automatic selection. Do not apply migration
+  0013 to the configured database without a separate explicit request.
 
 ## Current Checkpoint — Pull-up Evidence Review
 
