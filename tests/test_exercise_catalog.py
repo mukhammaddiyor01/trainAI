@@ -13,9 +13,9 @@ class ExerciseCatalogTests(unittest.TestCase):
     def setUp(self):
         self.records = json.loads((CATALOG_ROOT / "exercises.json").read_text())["records"]
 
-    def test_six_records_match_the_pinned_source_and_preserve_classifications(self):
+    def test_seven_records_match_the_pinned_source_and_preserve_classifications(self):
         exercises = load_exercises()
-        self.assertEqual(len(exercises), 6)
+        self.assertEqual(len(exercises), 7)
         evidence = json.loads((CATALOG_ROOT / "sources" / "free-exercise-db.json").read_text())
         sources = {record["id"]: record for record in evidence["records"]}
         for exercise in exercises:

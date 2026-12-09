@@ -13,7 +13,7 @@ and private account identity. PostgreSQL schema changes use explicit Alembic
 migrations. A private basic profile stores age, height, weight, and time zone.
 Owner-scoped gain, loss, and maintenance goals and training preferences are available.
 Food preferences and custom local meal times are also available. A small offline
-catalog contains six sourced exercise metadata records and four USDA nutrient
+catalog contains seven sourced exercise metadata records and four USDA nutrient
 records with explicit raw/cooked identity and source evidence. A bounded English
 allergy-name resolver preserves unknown terms and reports unresolved readiness;
 recognized names do not establish ingredient or allergy safety. Plain services
@@ -37,7 +37,7 @@ none reported, or needs adaptation. It does not assess medical fitness or create
 a workout; see [movement limitation boundary](docs/movement-limitations.md).
 Plain scheduling logic can enumerate recovery-spaced pairs from saved available
 weekdays without choosing a schedule; see [scheduling boundary](docs/workout-scheduling.md).
-An [exercise readiness gate](docs/exercise-readiness.md) keeps all six metadata
+An [exercise readiness gate](docs/exercise-readiness.md) keeps all seven metadata
 records out of automatic selection until suitability and dosage are reviewed.
 The private `/workout-readiness` page shows saved-input status and catalog
 equipment checks and expands recovery-spaced day options without creating a workout.

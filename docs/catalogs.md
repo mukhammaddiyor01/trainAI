@@ -6,7 +6,7 @@ nutrition plan. Business values and equipment filtering use plain Python.
 
 ## Exercise source and rights
 
-Six metadata records were selected from yuhonas/free-exercise-db at commit
+Seven metadata records were selected from yuhonas/free-exercise-db at commit
 f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5. The upstream repository declares the
 Unlicense/public-domain dedication. The exact selected upstream records and
 license notice are retained under data/catalogs/sources. No images were imported.
@@ -25,8 +25,11 @@ it is not presented as coaching or converted into sets, repetitions, or intensit
 The source's single equipment label is incomplete for some movements. A manual
 review of the selected instructions adds bench for dumbbell bench press and the
 bench-supported one-arm row, and pull_up_bar for pullups even though its upstream
-label is body only. These reviewed requirements are explicit in every record.
-Bodyweight squat, pushups, and plank require no named equipment in this seed.
+label is body only. The band-assisted pull-up source uses `other`, but its
+instructions explicitly require both a pull-up bar and an assistance band; the
+reviewed mapping records `pull_up_bar` and `resistance_bands`. These reviewed
+requirements are explicit in every record. Bodyweight squat, pushups, and plank
+require no named equipment in this seed.
 
 ## Validation boundary
 
@@ -113,7 +116,7 @@ Run `.venv/bin/python -m backend.check_catalogs`. It validates both local catalo
 compares exercise source IDs/revisions and preserved metadata with selected source
 evidence, and checks food snapshot hashes plus imported identity/nutrient/unit
 parity. Exit 0 means the bundled contracts and evidence pass; it does not mean food selection or planning is available. Failure
-returns exit 1 with a generic diagnostic. The command reports 6 exercise records,
+returns exit 1 with a generic diagnostic. The command reports 7 exercise records,
 4 nutrient records, and unavailable food selection. It does not read DATABASE_URL,
 connect to a database, fetch URLs, alter a schema, or run automatically at startup.
 Two operator-check tests passed, including socket denial and safe failure output.

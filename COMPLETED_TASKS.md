@@ -4,23 +4,24 @@ Last updated: 2026-12-09 (Asia/Seoul).
 The last implementation continuation read all 25 existing project-owned Markdown files
 before changing application code.
 
-## Current Checkpoint — Preserve Unclassified Source Force
+## Current Checkpoint — Band-Assisted Pull-up Catalog Candidate
 
-- Resumed from clean, synchronized `develop` at `a05614e` after reviewing the
+- Resumed from clean, synchronized `develop` at `c0d2a76` after reviewing the
   project handoff and Markdown inventory. Screened exact records in pinned Free
   Exercise DB revision
   `f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5`.
-- Updated the plain catalog value contract to preserve a literal null force
-  classification and documented that required equipment is a separate reviewed
-  mapping. Unsupported non-null force values and equipment values remain
-  rejected. No exercise record was added, and the assisted pull-up remains
-  blocked pending suitability, dose, and recovery evidence.
-- Updated `docs/catalogs.md` and `docs/exercise-readiness.md`. No database,
-  catalog data, or UI changed. Tests were not run in this increment.
-- Next: review whether `Band_Assisted_Pull-Up` can be added as a blocked catalog
-  candidate with exact source evidence and reviewed bar/band equipment. Continue
-  its independent suitability and dose/recovery review before any selector
-  eligibility change.
+- Added `exercise-assisted-pullups` as the seventh metadata candidate with its
+  exact pinned source record, Unlicense provenance, literal null force value,
+  and reviewed `pull_up_bar` plus `resistance_bands` requirements. Added its
+  exact identity to the prescription-gap registry with suitability, dose,
+  rest/recovery, and alternative gates still unresolved. The selector remains
+  fail-closed; this does not generate or recommend a workout.
+- Updated the existing catalog-count assertions and current catalog/readiness
+  documentation. No database, migration, user data, or UI changed. Tests were
+  not run in this increment.
+- Next: review what explicit self-report can support pull-up suitability without
+  treating experience, equipment access, or source level as ability; independently
+  source a bounded dose and recovery rule. Keep the selector blocked.
 
 ## Current Checkpoint — Pull-up Evidence Review
 

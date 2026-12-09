@@ -20,6 +20,9 @@ REVIEWED_IDENTITIES = {
     "exercise-one-arm-dumbbell-row": ("One-Arm_Dumbbell_Row", "One-Arm Dumbbell Row", "pull", ("middle back",),
                                      ("bench", "dumbbells"), ()),
     "exercise-pullups": ("Pullups", "Pullups", "pull", ("lats",), ("pull_up_bar",), ()),
+    "exercise-assisted-pullups": ("Band_Assisted_Pull-Up", "Band Assisted Pull-Up", None,
+                                   ("lats",), ("pull_up_bar", "resistance_bands"),
+                                   ("assisted_pullup_suitability_unreviewed",)),
 }
 
 MISSING_PRESCRIPTION_FIELDS = (

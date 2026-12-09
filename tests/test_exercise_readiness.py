@@ -32,8 +32,8 @@ class ExerciseReadinessTests(unittest.TestCase):
         with self.assertRaises(ExerciseSelectionUnavailable):
             require_exercise_selection_review(self.exercises, "exercise-pushups", None, None)
 
-    def test_all_six_records_stay_blocked_even_with_none_reported(self):
-        preferences = self.preferences(("dumbbells", "bench", "pull_up_bar"))
+    def test_all_seven_records_stay_blocked_even_with_none_reported(self):
+        preferences = self.preferences(("dumbbells", "bench", "pull_up_bar", "resistance_bands"))
         answer = validate_movement_limitations("none_reported")
         for exercise in self.exercises:
             with self.subTest(exercise=exercise.id):
@@ -75,7 +75,7 @@ class ExerciseReadinessTests(unittest.TestCase):
             "exercise-bodyweight-squat": "chair_squat_variant_mismatch",
             "exercise-pushups": "wall_and_hand_position_variant_mismatch",
         }
-        self.assertEqual(len(self.exercises), 6)
+        self.assertEqual(len(self.exercises), 7)
         for exercise in self.exercises:
             with self.subTest(exercise=exercise.id):
                 gaps = exercise_prescription_gaps(exercise)

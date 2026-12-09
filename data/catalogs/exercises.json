@@ -98,6 +98,24 @@
       "source_url": "https://github.com/yuhonas/free-exercise-db/blob/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Pullups.json",
       "license": "Unlicense",
       "equipment_review": "Source labels equipment as body only; instructions explicitly require a pull-up bar."
+    },
+    {
+      "id": "exercise-assisted-pullups",
+      "name": "Band Assisted Pull-Up",
+      "required_equipment": [
+        "pull_up_bar",
+        "resistance_bands"
+      ],
+      "force": null,
+      "source_level": "beginner",
+      "primary_muscles": [
+        "lats"
+      ],
+      "source_id": "Band_Assisted_Pull-Up",
+      "source_revision": "f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5",
+      "source_url": "https://github.com/yuhonas/free-exercise-db/blob/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Band_Assisted_Pull-Up.json",
+      "license": "Unlicense",
+      "equipment_review": "Upstream labels equipment as other; instructions require a pull-up bar and assistance band. Both are explicit requirements in TrainAI."
     }
   ]
 }
