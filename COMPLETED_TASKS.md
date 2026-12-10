@@ -1,8 +1,35 @@
 # TrainAI — Completed Tasks and Session Handoff
 
-Last updated: 2026-12-09 (Asia/Seoul).
+Last updated: 2026-12-10 (Asia/Seoul).
 The last implementation continuation read all 25 existing project-owned Markdown files
 before changing application code.
+
+## Current Checkpoint — Assisted Pull-up Exact-ID Evidence Review
+
+- Resumed from clean, synchronized `develop` at `a30c6d1` after checking the
+  project handoff and current readiness notes.
+- Rechecked the exact NASM band-assisted pull-up instructions and ACSM 2026
+  position stand against TrainAI's pinned knee-under-band Free Exercise DB
+  identity and the saved prior-experience self-report.
+- NASM labels its variation intermediate, permits band placement under feet or
+  knees, emphasizes controlled movement, and gives 3–5 sets of 5–10 adjusted by
+  band strength and capability. It does not give rest/recovery, identify a
+  measurable band assistance, or resolve the pinned source's beginner label.
+  ACSM's group-level healthy-adult guidance likewise does not prescribe this
+  specific variant or a user's assistance level.
+- Updated `docs/exercise-readiness.md` with the source details and exact identity
+  boundary. Kept the self-report informational and `exercise-assisted-pullups`
+  unavailable to automatic selection. No application code, catalog, schema,
+  configured database, or user data changed. Tests were not run for this
+  documentation-only increment.
+- Next: seek an exact-identity, rights-reviewed source that resolves assistance,
+  suitability, bounded dose and recovery together, or document that this
+  candidate stays excluded until such evidence exists. Keep the exact-ID
+  alternative gate separate. Do not apply migration 0013 to the configured
+  database without a separate explicit request.
+- Credential note: local flows still need no third-party API key; OAuth and
+  AI-provider credentials remain deferred until a specific integration is
+  selected and reviewed.
 
 ## Current Checkpoint — Assisted Pull-up Prior-Experience Flow
 
