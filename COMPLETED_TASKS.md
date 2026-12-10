@@ -4,30 +4,33 @@ Last updated: 2026-12-10 (Asia/Seoul).
 The last implementation continuation read all 25 existing project-owned Markdown files
 before changing application code.
 
-## Current Checkpoint — Assisted Pull-up Study Evidence Review
+## Current Checkpoint — Pull-up Alternative Record Screen
 
-- Resumed from clean, synchronized `develop` at `a90ac3b` after checking the
-  project Markdown inventory, handoff, and current exercise-readiness rules.
-- Reviewed the Springfield College 2018 thesis protocol alongside the pinned
-  Free Exercise DB identity, NASM instructions, and ACSM 2026 guidance. The
-  thesis studied 22 moderately trained Division III female athletes under CSCS
-  supervision, used foot-under-band assistance, and prescribed two sessions per
-  week 48–96 hours apart. It reports 3×4 and 4×8 across the weekly sessions but
-  no inter-set rest; neither protocol significantly improved the test after
-  four weeks. It is copyrighted and has no stated reuse license.
-- Recorded the study's scope and limits in `docs/exercise-readiness.md`. The
-  study cannot be generalized into TrainAI's adult prescription or copied into
-  the catalog; its setup differs from the pinned knee-under-band technique.
-  Kept the candidate blocked and the prior-experience answer informational.
-  No application code, catalog, schema, database, or user data changed. Tests
-  were not run for this documentation-only source review.
-- Next: review pinned, rights-cleared catalog records for a distinct
-  pull-up-equipment alternative and map its exact technique/equipment as a
-  separate alternative gate. Do not transfer the assisted-pull-up dose. Keep
-  automatic selection blocked and do not apply migration 0013 to the configured
-  database without a separate explicit request.
-- Credential note: local flows still need no third-party API key; OAuth and
-  AI-provider credentials remain deferred until a specific integration is
+- Resumed from clean, synchronized `develop` at `5ad3554` after reviewing the
+  required project Markdown guidance, current handoff, catalog provenance, and
+  exercise-readiness rules.
+- Checked exact records at pinned Free Exercise DB revision
+  `f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5`: `Chin-Up`, `Inverted_Row`, and
+  `Wide-Grip_Lat_Pulldown`. The repository's Unlicense covers retained metadata.
+- `Chin-Up` explicitly requires the pull-up bar but uses a narrow supinated grip
+  and still requires a bodyweight hang; its beginner label does not make it an
+  easier fallback. `Inverted_Row` calls for a rack bar or Smith machine and a
+  horizontal row, while current equipment choices cannot represent that setup
+  exactly. `Wide-Grip_Lat_Pulldown` is a distinct vertical pull, but needs a
+  seated station, high pulley, wide bar, and knee pad; the generic `cable_machine`
+  choice does not prove those exact requirements or an appropriate starting load.
+- Updated `docs/exercise-readiness.md` with source IDs, technique/equipment
+  mapping limits, and a decision to keep all three as unapproved candidates.
+  `exercise-pullups` and `exercise-assisted-pullups` remain blocked. No application
+  code, catalog data, schema, database, or user data changed. Tests were not run
+  for this documentation-only source review.
+- Next: define a precise equipment representation and exact-ID relationship for
+  pull-up alternatives before adding candidate records to the catalog. Preserve
+  the independent suitability, dose, rest/recovery, and ability gates; do not
+  use migration 0013 on the configured database without a separate explicit
+  request.
+- Credential note: current local flows still need no third-party API key; OAuth
+  and AI-provider credentials remain deferred until a specific integration is
   selected and reviewed.
 
 ## Current Checkpoint — Assisted Pull-up Prior-Experience Flow

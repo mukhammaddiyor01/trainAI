@@ -305,6 +305,26 @@ placement, missing inter-set rest, and copyright status mean it cannot close the
 identity, rights, assistance, suitability, dose, or recovery gates. Keep
 `exercise-assisted-pullups` blocked.
 
+## Pull-up alternative exact-ID screen — 2026-12-10
+
+The pinned Free Exercise DB revision contains several related pulling records.
+Their [Unlicense provenance](catalogs.md#exercise-source-and-rights)
+allows the project to retain their source metadata, but does not establish that
+they are suitable alternatives for a particular user or provide a prescription.
+
+| Exact source record | Technique and equipment evidence | Alternative decision |
+| --- | --- | --- |
+| [`Chin-Up`](https://github.com/yuhonas/free-exercise-db/blob/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Chin-Up.json) | Source level beginner, `force: pull`, and `equipment: null`; instructions explicitly require a pull-up bar, narrow grip, palms toward the torso, and a bodyweight hang. | Related vertical-pull variation with a mappable `pull_up_bar` requirement, but not shown to reduce load or help someone unable to perform a pull-up. Do not use it as an automatic fallback or infer suitability from its source level. |
+| [`Inverted_Row`](https://github.com/yuhonas/free-exercise-db/blob/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Inverted_Row.json) | Source level beginner, `force: pull`, and `equipment: null`; instructions require a waist-height rack bar or Smith machine and describe a horizontal row with heels on the floor. | Different movement plane and setup. The current preference choices do not distinguish a rack bar from a Smith machine, so an exact equipment filter cannot be represented. Do not map it to `pull_up_bar` or a generic barbell choice. |
+| [`Wide-Grip_Lat_Pulldown`](https://github.com/yuhonas/free-exercise-db/blob/f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5/exercises/Wide-Grip_Lat_Pulldown.json) | Source level beginner, `force: pull`, and `equipment: cable`; instructions require a seated pull-down machine, a high pulley with a wide bar, and a fitted knee pad. | A distinct vertical-pull candidate. The current `cable_machine` preference does not confirm the specific pull-down station, attachment, and knee pad, and no starting load, dose, rest, or suitability rule is reviewed. Keep it as a research candidate, not an approved fallback. |
+
+Decision: none of these records clears the pull-up alternative gate today. The
+chin-up retains a bodyweight hang, the inverted row has an unrepresentable exact
+equipment setup, and the lat pulldown lacks equipment specificity and prescription
+evidence. Do not add or select them as automatic substitutes. Keep
+`exercise-pullups` and `exercise-assisted-pullups` blocked until an exact-ID
+alternative and its own suitability and prescription rules are reviewed.
+
 ## Prior-experience capability report boundary — 2026-12-09
 
 The only capability fact currently suitable for collection is the user's report
