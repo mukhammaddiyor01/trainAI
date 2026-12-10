@@ -280,6 +280,31 @@ remain unresolved.
 The NASM technique details improve source comparison but do not close these
 TrainAI-specific gates or authorize automatic selection.
 
+## Band-assisted pull-up training-study scope — 2026-12-10
+
+The [Springfield College thesis by Cormier (2018)](https://cdm16122.contentdm.oclc.org/digital/api/collection/p16122coll1/id/260672/download#page=3)
+reports a four-week band-assisted protocol for 22 Division III female student
+athletes aged 18–24. Participants were moderately trained, medically cleared for
+sport, familiarized with the movement, and trained under a Certified Strength
+and Conditioning Specialist. Participants performing more than two pull-ups at
+baseline were excluded. The study attached the band to the bar and placed it
+under the foot, which differs from the pinned catalog record's bent-knee setup.
+
+The study used two sessions per week, 48–96 hours apart. Its first and second
+weekly sessions used 3×4 and 4×8 repetitions, respectively, with the band
+adjusted to complete the prescribed repetitions and reduced when all repetitions
+were completed at the required cadence. The method does not specify rest between
+sets. After four weeks, neither training protocol significantly improved the
+maximum-repetition pull-up test. These values describe one supervised athletic
+study protocol; they are not a general-adult recommendation or a TrainAI dose.
+
+The thesis states copyright © 2018 Andrew S. Cormier and provides no reuse
+license. Keep it as a linked research reference only; do not copy its exercise
+content into TrainAI's catalog. Its population, supervision, different band
+placement, missing inter-set rest, and copyright status mean it cannot close the
+identity, rights, assistance, suitability, dose, or recovery gates. Keep
+`exercise-assisted-pullups` blocked.
+
 ## Prior-experience capability report boundary — 2026-12-09
 
 The only capability fact currently suitable for collection is the user's report
