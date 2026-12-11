@@ -4,29 +4,31 @@ Last updated: 2026-12-11 (Asia/Seoul).
 The last implementation continuation read all 25 existing project-owned Markdown files
 before changing application code.
 
-## Current Checkpoint — Alternative Relationship and Equipment Contract
+## Current Checkpoint — Plan-Request Equipment Context Decision
 
-- Resumed from clean, synchronized `develop` at `7263f21`. Re-read the current
-  handoff, project rules, catalog/equipment contracts, and exercise-readiness
-  decisions before making this documentation update.
-- Defined the boundary for future source-ID alternative relationships: pin the
-  source revision and both exercise IDs; express required equipment as groups
-  with all-of inside a group and any-of between groups; keep suitability,
-  ability, dose, and recovery as independent gates.
-- Recorded that current equipment preferences are broad user-reported categories,
-  stored as seven fixed bits with a 0–127 SQL bound. They cannot be silently
-  reinterpreted as rack-bar, Smith-machine, or lat-pulldown-station access. Any
-  narrower choices require append-only bit positions, an additive migration,
-  and corresponding validation/API/UI updates.
-- Updated `docs/exercise-readiness.md` and `docs/training-preferences.md`.
+- Resumed from clean, synchronized `develop` at `6042702`. Reviewed the current
+  handoff, project rules, training-preference contract, workout-scheduling
+  boundary, and exercise-readiness state.
+- Decided to keep the seven broad equipment categories as durable profile
+  preferences and collect exact station/support capabilities in a future
+  authenticated plan request, only when an otherwise eligible candidate needs
+  them. Availability may vary by requested day; missing or contradictory details
+  exclude that candidate. Validated per-day details must be snapshotted with the
+  pending proposal and immutable plan version.
+- This avoids expanding the profile vocabulary and the current seven-bit/0–127
+  equipment storage before a workout-plan request exists. Exact alternative
+  relationships remain pinned to source revision and both exercise IDs, with
+  all-of equipment requirements grouped under any-of alternatives. Suitability,
+  ability, dose, and recovery stay separate gates.
+- Updated `docs/training-preferences.md` and `docs/exercise-readiness.md`.
   No code, catalog, schema, configured database, or user data changed. The three
   pull-up-related records remain unapproved candidates; both pull-up exercise
   IDs remain blocked. Tests were not run for this documentation-only increment.
-- Next: at the workout-selector milestone, assess whether precise equipment
-  capabilities are needed in onboarding or should be collected per plan request;
-  then implement the smallest backward-compatible equipment/alternative model
-  before adding any candidate relationship. Do not apply migration 0013 to the
-  configured database without a separate explicit request.
+- Next: when starting workout planning, define the strict per-day equipment
+  request schema and owner-scoped proposal/version snapshot together, then add
+  only exact-ID alternatives whose equipment and prescription gates are reviewed.
+  Do not apply migration 0013 to the configured database without a separate
+  explicit request.
 - Credential note: current local flows still need no third-party API key; OAuth
   and AI-provider credentials remain deferred until a specific integration is
   selected and reviewed.

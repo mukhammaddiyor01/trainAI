@@ -344,6 +344,15 @@ an alternative link alone must not make either exercise selectable. Keep these
 relationships in the reviewed catalog/service boundary unless user-specific
 alternative choices later require persistence.
 
+Collect precise equipment capabilities in an authenticated plan request rather
+than expanding onboarding. Ask only for requirements used by otherwise eligible
+candidates, let availability vary by requested training day, reject unsupported
+or contradictory equipment values, and exclude candidates whose complete
+requirement group was not confirmed. Snapshot validated per-day equipment context
+with the pending plan proposal and resulting immutable plan version. The existing
+broad profile choices remain defaults/filters, not proof of an exact rack,
+machine, attachment, or support.
+
 Do not widen the current preference vocabulary or equipment mask for this
 documentation stage. If a future selector needs the inverted row or lat pulldown,
 add exact options for rack-bar, Smith-machine, and lat-pulldown-station access

@@ -35,6 +35,15 @@ the existing seven. Keep source alternatives blocked until their full required
 setup can be represented. See [exercise readiness](exercise-readiness.md) for
 the pull-up candidate review.
 
+Decision for future workout planning: keep this page for broad, durable equipment
+access. Ask for exact station/support capabilities in the authenticated plan
+request, only when a candidate exercise needs them. Let the user confirm which
+specific capabilities are available for the requested training period (and per
+day if access differs). Missing details exclude the candidate. Validate these
+answers against the saved broad categories and snapshot the accepted exact
+equipment context with the plan proposal/version. Do not collect or persist these
+details yet; the workout-plan request and version model do not exist.
+
 ## Persistence
 
 Migration 0004 adds one owner-keyed row per basic profile, with a cascading
