@@ -325,6 +325,32 @@ evidence. Do not add or select them as automatic substitutes. Keep
 `exercise-pullups` and `exercise-assisted-pullups` blocked until an exact-ID
 alternative and its own suitability and prescription rules are reviewed.
 
+## Alternative relationship and equipment model boundary — 2026-12-11
+
+The current catalog `required_equipment` field and equipment filter use an
+all-required rule: a movement is returned only when the user has every listed
+item. They do not model alternatives such as a rack bar **or** a Smith machine.
+The saved training-preference vocabulary has seven broad values persisted as a
+bit mask bounded to 0–127. Do not reinterpret `barbell`, `pull_up_bar`,
+`cable_machine`, or `weight_machines` as a more specific station or support that
+the user has not selected.
+
+When a workout selector actually needs exercise alternatives, represent each
+relationship with the exact pinned source revision, target exercise ID, and
+alternative exercise ID. Represent equipment as groups where all items within a
+group are required and any one complete group is sufficient. Keep that movement
+relationship separate from suitability, ability, dose, and rest/recovery gates;
+an alternative link alone must not make either exercise selectable. Keep these
+relationships in the reviewed catalog/service boundary unless user-specific
+alternative choices later require persistence.
+
+Do not widen the current preference vocabulary or equipment mask for this
+documentation stage. If a future selector needs the inverted row or lat pulldown,
+add exact options for rack-bar, Smith-machine, and lat-pulldown-station access
+only with an additive migration, append-only bit assignments, strict API/schema
+and UI updates, and focused verification. Until then, the pinned records remain
+research candidates and the current pull-up alternative blocker stays active.
+
 ## Prior-experience capability report boundary — 2026-12-09
 
 The only capability fact currently suitable for collection is the user's report

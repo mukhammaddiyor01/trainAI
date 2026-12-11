@@ -1,34 +1,32 @@
 # TrainAI — Completed Tasks and Session Handoff
 
-Last updated: 2026-12-10 (Asia/Seoul).
+Last updated: 2026-12-11 (Asia/Seoul).
 The last implementation continuation read all 25 existing project-owned Markdown files
 before changing application code.
 
-## Current Checkpoint — Pull-up Alternative Record Screen
+## Current Checkpoint — Alternative Relationship and Equipment Contract
 
-- Resumed from clean, synchronized `develop` at `5ad3554` after reviewing the
-  required project Markdown guidance, current handoff, catalog provenance, and
-  exercise-readiness rules.
-- Checked exact records at pinned Free Exercise DB revision
-  `f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5`: `Chin-Up`, `Inverted_Row`, and
-  `Wide-Grip_Lat_Pulldown`. The repository's Unlicense covers retained metadata.
-- `Chin-Up` explicitly requires the pull-up bar but uses a narrow supinated grip
-  and still requires a bodyweight hang; its beginner label does not make it an
-  easier fallback. `Inverted_Row` calls for a rack bar or Smith machine and a
-  horizontal row, while current equipment choices cannot represent that setup
-  exactly. `Wide-Grip_Lat_Pulldown` is a distinct vertical pull, but needs a
-  seated station, high pulley, wide bar, and knee pad; the generic `cable_machine`
-  choice does not prove those exact requirements or an appropriate starting load.
-- Updated `docs/exercise-readiness.md` with source IDs, technique/equipment
-  mapping limits, and a decision to keep all three as unapproved candidates.
-  `exercise-pullups` and `exercise-assisted-pullups` remain blocked. No application
-  code, catalog data, schema, database, or user data changed. Tests were not run
-  for this documentation-only source review.
-- Next: define a precise equipment representation and exact-ID relationship for
-  pull-up alternatives before adding candidate records to the catalog. Preserve
-  the independent suitability, dose, rest/recovery, and ability gates; do not
-  use migration 0013 on the configured database without a separate explicit
-  request.
+- Resumed from clean, synchronized `develop` at `7263f21`. Re-read the current
+  handoff, project rules, catalog/equipment contracts, and exercise-readiness
+  decisions before making this documentation update.
+- Defined the boundary for future source-ID alternative relationships: pin the
+  source revision and both exercise IDs; express required equipment as groups
+  with all-of inside a group and any-of between groups; keep suitability,
+  ability, dose, and recovery as independent gates.
+- Recorded that current equipment preferences are broad user-reported categories,
+  stored as seven fixed bits with a 0–127 SQL bound. They cannot be silently
+  reinterpreted as rack-bar, Smith-machine, or lat-pulldown-station access. Any
+  narrower choices require append-only bit positions, an additive migration,
+  and corresponding validation/API/UI updates.
+- Updated `docs/exercise-readiness.md` and `docs/training-preferences.md`.
+  No code, catalog, schema, configured database, or user data changed. The three
+  pull-up-related records remain unapproved candidates; both pull-up exercise
+  IDs remain blocked. Tests were not run for this documentation-only increment.
+- Next: at the workout-selector milestone, assess whether precise equipment
+  capabilities are needed in onboarding or should be collected per plan request;
+  then implement the smallest backward-compatible equipment/alternative model
+  before adding any candidate relationship. Do not apply migration 0013 to the
+  configured database without a separate explicit request.
 - Credential note: current local flows still need no third-party API key; OAuth
   and AI-provider credentials remain deferred until a specific integration is
   selected and reviewed.

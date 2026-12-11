@@ -19,6 +19,22 @@ Duplicates, unknown choices, malformed collections, coercible numeric strings,
 boolean days/durations, and non-integer durations are rejected. Valid collections
 are sorted and copied into immutable tuples, preventing later caller mutation.
 
+## Equipment granularity boundary — 2026-12-11
+
+The seven equipment choices are broad, user-reported access categories. They do
+not assert access to a particular rack, Smith machine, lat-pulldown station,
+attachment, seat, or support pad. In particular, `barbell` does not imply a rack,
+`weight_machines` does not imply a Smith machine, and `cable_machine` does not
+imply a seated lat-pulldown station with a knee pad. Exercise filters must not
+infer these specific setups from a broader choice.
+
+The saved mask uses fixed bit positions and its current SQL bound is 0–127. If
+future workout selection requires finer equipment checks, add explicit choices
+through a reviewed additive migration; append new bit positions without changing
+the existing seven. Keep source alternatives blocked until their full required
+setup can be represented. See [exercise readiness](exercise-readiness.md) for
+the pull-up candidate review.
+
 ## Persistence
 
 Migration 0004 adds one owner-keyed row per basic profile, with a cascading
