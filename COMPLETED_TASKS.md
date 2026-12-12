@@ -1,34 +1,29 @@
 # TrainAI — Completed Tasks and Session Handoff
 
-Last updated: 2026-12-11 (Asia/Seoul).
+Last updated: 2026-12-12 (Asia/Seoul).
 The last implementation continuation read all 25 existing project-owned Markdown files
 before changing application code.
 
-## Current Checkpoint — Plan-Request Equipment Context Decision
+## Current Checkpoint — Manual Workout-Log Validation
 
-- Resumed from clean, synchronized `develop` at `6042702`. Reviewed the current
-  handoff, project rules, training-preference contract, workout-scheduling
-  boundary, and exercise-readiness state.
-- Decided to keep the seven broad equipment categories as durable profile
-  preferences and collect exact station/support capabilities in a future
-  authenticated plan request, only when an otherwise eligible candidate needs
-  them. Availability may vary by requested day; missing or contradictory details
-  exclude that candidate. Validated per-day details must be snapshotted with the
-  pending proposal and immutable plan version.
-- This avoids expanding the profile vocabulary and the current seven-bit/0–127
-  equipment storage before a workout-plan request exists. Exact alternative
-  relationships remain pinned to source revision and both exercise IDs, with
-  all-of equipment requirements grouped under any-of alternatives. Suitability,
-  ability, dose, and recovery stay separate gates.
-- Updated `docs/training-preferences.md` and `docs/exercise-readiness.md`.
-  No code, catalog, schema, configured database, or user data changed. The three
-  pull-up-related records remain unapproved candidates; both pull-up exercise
-  IDs remain blocked. Tests were not run for this documentation-only increment.
-- Next: when starting workout planning, define the strict per-day equipment
-  request schema and owner-scoped proposal/version snapshot together, then add
-  only exact-ID alternatives whose equipment and prescription gates are reviewed.
-  Do not apply migration 0013 to the configured database without a separate
-  explicit request.
+- Resumed from clean, synchronized `develop` at `ea043bc` and reviewed the
+  project rules, current handoff, owner-local date logging patterns, catalog
+  identities, and exercise-readiness boundaries.
+- Added `backend/services/workout_logs.py`, a plain immutable validation service
+  for one exact reviewed exercise on one explicit local date. It accepts 1–20
+  reported sets, 1–100 repetitions per dynamic set, or 1–600 seconds per static
+  Plank hold. These are input bounds, not exercise recommendations.
+- Kept user-reported logging independent from automatic-selection readiness:
+  logging a performed exercise does not prove suitability, clear blockers,
+  create a planned workout, or infer a missed session from absent data.
+- Added `docs/workout-logging.md`. No persistence, migration, endpoint, UI,
+  calorie/load calculation, configured database, or user data changed. Tests
+  were not run in this service-only increment.
+- Next: implement owner-scoped persistence for these immutable log values, using
+  the saved profile's IANA time zone to reject future owner-local dates; then add
+  a strict guarded API and private form in separate increments. Keep workout
+  plans and selector readiness separate. Do not apply migration 0013 to the
+  configured database without a separate explicit request.
 - Credential note: current local flows still need no third-party API key; OAuth
   and AI-provider credentials remain deferred until a specific integration is
   selected and reviewed.
