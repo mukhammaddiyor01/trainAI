@@ -1,8 +1,26 @@
 # TrainAI — Completed Tasks and Session Handoff
 
-Last updated: 2026-12-12 (Asia/Seoul).
+Last updated: 2026-12-13 (Asia/Seoul).
 The last implementation continuation read all 25 existing project-owned Markdown files
 before changing application code.
+
+## Current Checkpoint — Owner-Scoped Workout-Log Persistence
+
+- Added PostgreSQL model and additive migration 0014 for per-set user-reported
+  workout logs. Database constraints bound exercise IDs, set numbers, reps, and
+  hold seconds; profile deletion cascades to that owner's logs.
+- Added owner-scoped save/correction and bounded recent-read persistence. The
+  save operation locks the owner's profile, derives today's date from its IANA
+  time zone, revalidates against the pinned exercise catalog, and atomically
+  replaces the set list for one owner/date/exercise. Re-recording the same
+  exercise on the same date is defined as correction; separate sessions for
+  that exercise/date are not represented.
+- Updated `docs/workout-logging.md`. No HTTP endpoint, browser form, configured
+  database access, or migration application was performed. Tests were not run.
+- Next: add strict guarded API schemas and routes for save/read, with bounded
+  request/response sizes and the established authentication and same-Origin
+  pipeline. Keep the owner server-derived and do not connect logs to plans or
+  selector readiness.
 
 ## Current Checkpoint — Manual Workout-Log Validation
 

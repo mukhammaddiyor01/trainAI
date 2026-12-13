@@ -76,6 +76,29 @@ class SleepEntry(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
+class WorkoutLogSet(Base):
+    __tablename__ = "workout_log_sets"
+    __table_args__ = (
+        CheckConstraint("exercise_id ~ '^[a-z0-9_-]{1,80}$'", name="ck_workout_log_sets_exercise_id"),
+        CheckConstraint("set_number BETWEEN 1 AND 20", name="ck_workout_log_sets_set_number"),
+        CheckConstraint(
+            "(repetitions BETWEEN 1 AND 100 AND hold_seconds IS NULL) OR "
+            "(repetitions IS NULL AND hold_seconds BETWEEN 1 AND 600)",
+            name="ck_workout_log_sets_value",
+        ),
+        Index("ix_workout_log_sets_owner_date", "user_id", "local_date"),
+    )
+
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("profiles.user_id", ondelete="CASCADE"), primary_key=True)
+    local_date: Mapped[date] = mapped_column(Date, primary_key=True)
+    exercise_id: Mapped[str] = mapped_column(String(80), primary_key=True)
+    set_number: Mapped[int] = mapped_column(SmallInteger, primary_key=True)
+    repetitions: Mapped[int | None] = mapped_column(SmallInteger)
+    hold_seconds: Mapped[int | None] = mapped_column(SmallInteger)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
 class Goal(Base):
     __tablename__ = "goals"
     __table_args__ = (

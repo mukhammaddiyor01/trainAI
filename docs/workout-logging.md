@@ -19,11 +19,23 @@ recording that they performed it; logging does not clear those blockers. The
 service does not infer `missed` from an absent date and does not calculate load,
 calories, fatigue, difficulty, technique quality, or a personal recommendation.
 
+## Owner-scoped persistence
+
+Migration 0014 stores each set under the authenticated profile owner, local date,
+exact reviewed exercise ID, and set number. PostgreSQL enforces owner foreign-key
+cascade, set-number and value bounds, and one row per set. For this MVP, saving
+the same exercise again on the same local date explicitly replaces that day's
+set list in one transaction; separate same-exercise sessions on one date are
+not represented. The storage layer rechecks the pinned catalog identity and
+derives today from the saved profile's IANA time zone before writing. Recent
+reads are owner-filtered and capped at 20 date/exercise records.
+
+No migration is applied to the configured database in this increment. The
+strict API and private browser form remain separate increments.
+
 ## Scope still to implement
 
-This is the validation layer only. Owner-scoped PostgreSQL storage, a migration,
-strict guarded API, date derivation from the owner's saved IANA time zone, and a
-private browser form are separate increments. Do not connect the log to an
-unapproved plan, change profile weight or calorie targets, or use it to claim
-exercise suitability. Later daily review must distinguish reported completions
-from missing logs.
+The strict guarded API and private browser form remain to implement. Do not
+connect the log to an unapproved plan, change profile weight or calorie targets,
+or use it to claim exercise suitability. Later daily review must distinguish
+reported completions from missing logs.
