@@ -31,11 +31,21 @@ derives today from the saved profile's IANA time zone before writing. Recent
 reads are owner-filtered and capped at 20 date/exercise records.
 
 No migration is applied to the configured database in this increment. The
-strict API and private browser form remain separate increments.
+strict API is available at `GET/PUT /api/workout-logs`; migration 0014 must be
+applied before its storage can be used. The private browser form remains a
+separate increment.
+
+The API requires the signed-in session owner, rejects query parameters, and
+requires exact Origin for writes. PUT uses a strict 2048-byte JSON schema with
+1–20 sets and only `repetitions` or `hold_seconds` values. The server revalidates
+the selected ID and date at persistence. GET returns at most 20 complete
+owner-scoped records. Responses expose only date, exercise ID, and reported set
+values. The application's existing API rate, timeout, 64 KiB response, no-store,
+and browser security-header limits remain in force.
 
 ## Scope still to implement
 
-The strict guarded API and private browser form remain to implement. Do not
-connect the log to an unapproved plan, change profile weight or calorie targets,
-or use it to claim exercise suitability. Later daily review must distinguish
-reported completions from missing logs.
+The private browser form remains to implement. Do not connect the log to an
+unapproved plan, change profile weight or calorie targets, or use it to claim
+exercise suitability. Later daily review must distinguish reported completions
+from missing logs.

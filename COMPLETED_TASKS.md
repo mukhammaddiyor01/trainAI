@@ -4,6 +4,22 @@ Last updated: 2026-12-13 (Asia/Seoul).
 The last implementation continuation read all 25 existing project-owned Markdown files
 before changing application code.
 
+## Current Checkpoint — Guarded Workout-Log API
+
+- Added strict PUT/GET `/api/workout-logs` schemas and routes. Writes require
+  the session-derived owner and exact Origin, reject query fields, and enforce
+  the 2048-byte parser limit plus bounded date, catalog ID, and set payloads.
+  Reads return at most 20 complete owner-scoped records through an allowlisted
+  response schema.
+- Wired safe validation/profile-required errors into the existing handler and
+  registered the route. Updated workout-log, security, and README boundaries.
+- No tests were run. No migration was applied and no configured database was
+  accessed. Migration 0014 is required before the storage can be used.
+  Syntax compilation and `git diff --check` passed.
+- Next: implement the private manual workout-log form, using reviewed exercise
+  IDs, explicit local dates, mode-specific set inputs, and bounded recent history.
+  Keep the page profile-first and avoid presenting counts as form/safety feedback.
+
 ## Current Checkpoint — Owner-Scoped Workout-Log Persistence
 
 - Added PostgreSQL model and additive migration 0014 for per-set user-reported

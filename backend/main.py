@@ -25,6 +25,7 @@ from backend.services.training_preferences import InvalidTrainingPreferences
 from backend.services.movement_limitations import InvalidMovementLimitations
 from backend.services.weight_entries import InvalidWeightEntry
 from backend.services.sleep_entries import InvalidSleepEntry
+from backend.services.workout_logs import InvalidWorkoutLog
 from backend.services.food_preferences import InvalidFoodPreferences
 from backend.services.energy_preferences import InvalidEnergyPreferences
 from backend.services.plank_capability import InvalidPlankCapability
@@ -42,6 +43,8 @@ from backend.weight_review_routes import router as weight_review_router
 from backend.weight_entries import WeightProfileRequired
 from backend.sleep_entries import SleepProfileRequired
 from backend.sleep_entry_routes import router as sleep_entry_router
+from backend.workout_log_entries import WorkoutLogProfileRequired
+from backend.workout_log_routes import router as workout_log_router
 from backend.plank_capability_routes import router as plank_capability_router
 from backend.assisted_pullup_capability_routes import router as assisted_pullup_capability_router
 from backend.goals import GoalProfileRequired
@@ -72,11 +75,12 @@ def create_app() -> FastAPI:
         status = 422
         if isinstance(error, InvalidCredentials):
             status = 401
-        elif isinstance(error, (UsernameUnavailable, GoalProfileRequired, WeightProfileRequired, SleepProfileRequired)):
+        elif isinstance(error, (UsernameUnavailable, GoalProfileRequired, WeightProfileRequired,
+                                SleepProfileRequired, WorkoutLogProfileRequired)):
             status = 409
         return JSONResponse({"detail": str(error)}, status_code=status)
 
-    for error_type in [InvalidAccountInput, InvalidCredentials, UsernameUnavailable, InvalidProfile, InvalidGoal, GoalProfileRequired, WeightProfileRequired, SleepProfileRequired, InvalidTrainingPreferences, InvalidMovementLimitations, InvalidWeightEntry, InvalidSleepEntry, InvalidFoodPreferences, InvalidEnergyPreferences, InvalidPlankCapability, InvalidAssistedPullupCapability]:
+    for error_type in [InvalidAccountInput, InvalidCredentials, UsernameUnavailable, InvalidProfile, InvalidGoal, GoalProfileRequired, WeightProfileRequired, SleepProfileRequired, WorkoutLogProfileRequired, InvalidTrainingPreferences, InvalidMovementLimitations, InvalidWeightEntry, InvalidSleepEntry, InvalidWorkoutLog, InvalidFoodPreferences, InvalidEnergyPreferences, InvalidPlankCapability, InvalidAssistedPullupCapability]:
         app.add_exception_handler(error_type, account_error)
 
     async def persistence_error(request, error):
@@ -127,6 +131,7 @@ def create_app() -> FastAPI:
     app.include_router(movement_limitation_router)
     app.include_router(weight_entry_router)
     app.include_router(sleep_entry_router)
+    app.include_router(workout_log_router)
     app.include_router(plank_capability_router)
     app.include_router(assisted_pullup_capability_router)
     app.include_router(weight_review_router)

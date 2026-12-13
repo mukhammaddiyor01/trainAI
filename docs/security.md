@@ -28,6 +28,7 @@ Plain business services remain independent of these HTTP controls.
 | Movement-limitation bodies | 2048 bytes, strict single self-report field, owner/Origin guards, no inferred answer |
 | Plank-capability bodies | 2048 bytes, strict four-choice self-report, owner/Origin guards, no clearance inference |
 | Assisted pull-up capability bodies | 2048 bytes, strict three-choice prior-experience self-report, owner/Origin guards, no test instruction or clearance inference |
+| Workout-log bodies | 2048 bytes, strict date/exercise/set contract, session-derived owner, exact-Origin writes, 1–20 bounded sets |
 | Energy-preference bodies | 2048 bytes, strict three-field input, authenticated owner only |
 | Food-preference bodies | 8192 bytes, strict six-field input, authenticated owner only |
 | Training-preference bodies | 4096 bytes, strict five-field input, authenticated owner only |
@@ -323,3 +324,15 @@ profile fields. PostgreSQL constrains owner/date uniqueness and duration.
 Existing no-store, CSP, rate, request, and response controls apply. Synthetic
 tests cover two-owner isolation, anonymous access, profile-first flow, invalid
 update preservation, and zero-versus-missing behavior. OAuth remains deferred.
+
+## Manual workout-log API — 2026-12-13
+
+`GET/PUT /api/workout-logs` derives ownership from the authenticated session.
+PUT requires exact Origin and a strict JSON body no larger than 2048 bytes;
+unknown owner fields, duplicate keys, coercible values, malformed/future
+owner-local dates, unsupported exercise IDs, invalid set combinations, and
+unexpected query parameters are rejected before mutation. GET returns at most
+20 owner/date/exercise records, with no account or profile fields. The existing
+request, rate, timeout, response-size, no-store, and CSP controls apply. Storage
+revalidates against the pinned catalog and PostgreSQL enforces owner and set
+bounds. No browser form or configured-database migration was included here.

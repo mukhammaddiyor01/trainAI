@@ -54,6 +54,8 @@ The read-only [weekly weight review](docs/weight-review.md) shows the current
 Monday-based week and four earlier weeks without filling unrecorded dates or
 changing any plan. A private [sleep log](docs/sleep-logging.md) records explicit
 owner-local dates and whole-minute durations without interpreting sleep quality.
+The private [manual workout-log API](docs/workout-logging.md) records only
+user-reported sets for reviewed exercises; a browser form is still pending.
 Fitness planning, other daily logs, broader weekly review,
 AI inference, training, and camera tracking are not implemented yet.
 

@@ -106,6 +106,51 @@ class SleepEntryListResponse(BaseModel):
     items: list[SleepEntryResponse] = Field(max_length=30)
 
 
+class WorkoutLogSetPayload(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
+
+    repetitions: int | None = Field(ge=1, le=100)
+    hold_seconds: int | None = Field(ge=1, le=600)
+
+
+class WorkoutLogInput(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
+
+    local_date: str = Field(min_length=10, max_length=10, pattern=r"^\d{4}-\d{2}-\d{2}$")
+    exercise_id: str = Field(min_length=1, max_length=80, pattern=r"^[a-z0-9_-]+$")
+    sets: list[WorkoutLogSetPayload] = Field(min_length=1, max_length=20)
+
+    @field_validator("local_date")
+    @classmethod
+    def valid_calendar_date(cls, value: str) -> str:
+        try:
+            date.fromisoformat(value)
+        except ValueError:
+            raise ValueError("Enter a valid calendar date.") from None
+        return value
+
+
+class WorkoutLogSetResponse(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
+
+    repetitions: int | None = Field(ge=1, le=100)
+    hold_seconds: int | None = Field(ge=1, le=600)
+
+
+class WorkoutLogResponse(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
+
+    local_date: date
+    exercise_id: str = Field(min_length=1, max_length=80, pattern=r"^[a-z0-9_-]+$")
+    sets: list[WorkoutLogSetResponse] = Field(min_length=1, max_length=20)
+
+
+class WorkoutLogListResponse(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
+
+    items: list[WorkoutLogResponse] = Field(max_length=20)
+
+
 class WeeklyWeightResponse(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
 
