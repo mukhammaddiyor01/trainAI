@@ -1,10 +1,26 @@
 # TrainAI — Completed Tasks and Session Handoff
 
-Last updated: 2026-12-13 (Asia/Seoul).
+Last updated: 2026-12-14 (Asia/Seoul).
 The last implementation continuation read all 25 existing project-owned Markdown files
 before changing application code.
 
-## Current Checkpoint — Guarded Workout-Log API
+## Current Checkpoint — Private Workout-Log Form
+
+- Added authenticated/profile-first `/workout-log` page. The form uses reviewed
+  catalog IDs and switches between repetition and hold-second fields. Users can
+  add/remove up to 20 sets, save explicit owner-local dates, and load a recent
+  record into the form to correct it. The server-rendered history is capped at
+  20 owner-scoped records.
+- Kept the interface explicit that values are user-reported and that missing
+  days do not indicate missed workouts. Added account navigation, local CSS/JS,
+  and updated README/workout-log docs.
+- No tests or browser checks were run. Migration 0014 is required for storage;
+  no configured database migration or user-record access was performed.
+- Next: run the relevant isolated API/storage/page checks and synthetic browser
+  flow after confirming the test runner uses its disposable database; separately
+  request authorization before applying pending migrations to the configured DB.
+
+## Completed Checkpoint — Guarded Workout-Log API
 
 - Added strict PUT/GET `/api/workout-logs` schemas and routes. Writes require
   the session-derived owner and exact Origin, reject query fields, and enforce
@@ -16,9 +32,7 @@ before changing application code.
 - No tests were run. No migration was applied and no configured database was
   accessed. Migration 0014 is required before the storage can be used.
   Syntax compilation and `git diff --check` passed.
-- Next: implement the private manual workout-log form, using reviewed exercise
-  IDs, explicit local dates, mode-specific set inputs, and bounded recent history.
-  Keep the page profile-first and avoid presenting counts as form/safety feedback.
+- The private form is tracked in the newer checkpoint above.
 
 ## Current Checkpoint — Owner-Scoped Workout-Log Persistence
 

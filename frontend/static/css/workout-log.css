@@ -1,0 +1,23 @@
+.workout-page { padding-block: 56px 76px; }
+.workout-page h1 { font-size: clamp(48px, 5vw, 72px); }
+.workout-page > .lead { max-width: 65ch; }
+.workout-page select, .workout-page input[type="date"], .set-list input { width: 100%; min-height: 48px; margin-top: 8px; border: 1px solid #cbd3c4; border-radius: 8px; padding: 10px 12px; background: #fff; color: var(--ink); font: inherit; }
+.workout-page select { margin-bottom: 8px; }
+.workout-page fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.workout-page .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.set-list { display: grid; gap: 12px; margin: 12px 0; padding: 0; list-style: none; counter-reset: workout-set; }
+.set-list li { counter-increment: workout-set; }
+.set-list label { display: block; color: var(--ink); font-size: 13px; font-weight: 600; }
+.set-list input { display: block; }
+.set-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 22px; }
+.secondary-button { min-height: 42px; padding: 9px 14px; border: 1px solid #cbd3c4; border-radius: 8px; background: #f5f7f1; color: var(--ink); font: inherit; cursor: pointer; }
+.secondary-button:disabled { opacity: .5; cursor: not-allowed; }
+.secondary-button:focus-visible, .workout-page input:focus-visible, .workout-page select:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.workout-list li { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding-block: 12px; }
+.workout-summary { display: grid; gap: 4px; min-width: 0; }
+.workout-summary time, .workout-summary span { color: var(--muted); font-size: 12px; }
+.workout-summary strong { overflow-wrap: anywhere; font-size: 15px; }
+.edit-workout { border: 0; padding: 10px; background: none; color: var(--ink); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
+.edit-workout:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.workout-scope { max-width: 75ch; margin-top: 34px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+@media (max-width: 700px) { .workout-page { padding-block: 38px 60px; } }

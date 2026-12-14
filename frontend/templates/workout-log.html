@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your workout log — TrainAI</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css').path }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/auth.css').path }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/weight-log.css').path }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/workout-log.css').path }}">
+  <script src="{{ url_for('static', path='/js/workout-log.js').path }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap"><a class="wordmark" href="/">Train<span>AI</span><i aria-hidden="true"></i></a><nav aria-label="Workout log navigation"><a href="/workout-readiness">Workout readiness</a><a href="/account">Your account</a></nav></header>
+  <main id="main" class="wrap weight-page workout-page">
+    <p class="eyebrow">Your daily record</p>
+    <h1>Log what<br>you completed.</h1>
+    <p class="lead">Record your own sets for an exercise in the reviewed catalog. This log does not create a workout plan or assess your technique.</p>
+    <div class="weight-layout">
+      <section class="auth-panel" aria-labelledby="entry-title">
+        <h2 id="entry-title">Completed exercise</h2>
+        {% if saved %}<p class="success-message" role="status">Workout log saved.</p>{% endif %}
+        <p class="weight-context">Today is {{ today.isoformat() }} in your saved profile time zone.</p>
+        <form id="workout-form" action="/api/workout-logs" method="post">
+          <fieldset id="workout-fields">
+            <legend class="visually-hidden">Workout log</legend>
+            <label for="local-date">Local date</label>
+            <input id="local-date" name="local_date" type="date" max="{{ today.isoformat() }}" value="{{ today.isoformat() }}" required>
+            <label for="exercise-id">Exercise</label>
+            <select id="exercise-id" name="exercise_id" required>
+              <option value="">Choose an exercise</option>
+              {% for exercise in exercises %}
+              <option value="{{ exercise.id }}" data-mode="{{ 'hold' if exercise.force == 'static' else 'repetitions' }}">{{ exercise.name }}</option>
+              {% endfor %}
+            </select>
+            <p id="set-instruction" class="field-help">Choose an exercise to enter completed sets.</p>
+            <ol id="set-list" class="set-list" aria-label="Completed sets"></ol>
+            <div class="set-actions">
+              <button id="add-set" class="secondary-button" type="button" disabled>Add a set</button>
+              <button id="remove-set" class="secondary-button" type="button" disabled>Remove last set</button>
+            </div>
+            <button id="save-workout" class="button" type="submit">Save workout log</button>
+          </fieldset>
+          <p id="workout-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+        <noscript><p>Enable JavaScript to save a workout log.</p></noscript>
+      </section>
+      <section class="weight-history" aria-labelledby="history-title">
+        <div class="history-heading"><div><p class="eyebrow">Private history</p><h2 id="history-title">Recent logs</h2></div><span>Last 20 records</span></div>
+        {% if logs %}
+        <ol class="weight-list workout-list">
+          {% for entry in logs %}
+          <li>
+            <div class="workout-summary"><time datetime="{{ entry.local_date }}">{{ entry.local_date }}</time><strong>{{ entry.exercise_name }}</strong><span>{{ entry.summary }}</span></div>
+            <button type="button" class="edit-workout" data-record='{{ entry.record | tojson }}' aria-label="Edit {{ entry.exercise_name }} on {{ entry.local_date }}">Edit</button>
+          </li>
+          {% endfor %}
+        </ol>
+        {% else %}
+        <div class="weight-empty"><span aria-hidden="true">＋</span><h3>No workout logs yet.</h3><p>Your explicitly reported sets will appear here, newest first.</p></div>
+        {% endif %}
+      </section>
+    </div>
+    <p class="workout-scope">These are user-reported values. Repetition counts do not verify form, readiness, safety, or workout adherence. An unlogged date remains unknown.</p>
+  </main>
+</body>
+</html>

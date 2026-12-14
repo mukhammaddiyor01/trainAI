@@ -32,8 +32,10 @@ reads are owner-filtered and capped at 20 date/exercise records.
 
 No migration is applied to the configured database in this increment. The
 strict API is available at `GET/PUT /api/workout-logs`; migration 0014 must be
-applied before its storage can be used. The private browser form remains a
-separate increment.
+applied before its storage can be used. The private `/workout-log` form provides
+explicit date and catalog exercise selection, mode-specific set values,
+correction from recent history, and the same bounded API contract. It remains
+a report-entry form: it neither generates a workout nor indicates readiness.
 
 The API requires the signed-in session owner, rejects query parameters, and
 requires exact Origin for writes. PUT uses a strict 2048-byte JSON schema with
@@ -45,7 +47,6 @@ and browser security-header limits remain in force.
 
 ## Scope still to implement
 
-The private browser form remains to implement. Do not connect the log to an
-unapproved plan, change profile weight or calorie targets, or use it to claim
-exercise suitability. Later daily review must distinguish reported completions
-from missing logs.
+Do not connect the log to an unapproved plan, change profile weight or calorie
+targets, or use it to claim exercise suitability. Later daily review must
+distinguish reported completions from missing logs.

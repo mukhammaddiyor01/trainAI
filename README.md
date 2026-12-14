@@ -54,8 +54,9 @@ The read-only [weekly weight review](docs/weight-review.md) shows the current
 Monday-based week and four earlier weeks without filling unrecorded dates or
 changing any plan. A private [sleep log](docs/sleep-logging.md) records explicit
 owner-local dates and whole-minute durations without interpreting sleep quality.
-The private [manual workout-log API](docs/workout-logging.md) records only
-user-reported sets for reviewed exercises; a browser form is still pending.
+The private [manual workout log](docs/workout-logging.md) API and `/workout-log`
+form record only user-reported sets for reviewed exercises. Migration 0014 is
+required for storage.
 Fitness planning, other daily logs, broader weekly review,
 AI inference, training, and camera tracking are not implemented yet.
 
@@ -91,6 +92,8 @@ to view your private account. Open `/profile` to save your basic details, then
 `/goal` to record your weight goal. Use `/weight-log` to record and correct dated
 weight observations. Open `/weight-review` to inspect five weeks of recorded
 weight observations. Use `/sleep-log` to record sleep duration by date. Use
+`/workout-log` to report completed sets for a catalog exercise and correct one
+exercise/date entry. It does not generate or recommend workouts. Use
 `/training-preferences` to save experience, activity,
 available equipment, weekdays, and session duration. Use
 `/movement-limitations` to report whether activity needs adaptation. Open
