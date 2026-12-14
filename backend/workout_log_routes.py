@@ -14,7 +14,7 @@ from backend.schemas import (
     WorkoutLogResponse,
     WorkoutLogSetResponse,
 )
-from backend.services.workout_logs import WorkoutLogDetails, WorkoutSetInput
+from backend.services.workout_logs import LoggedWorkoutSet, WorkoutLogDetails
 from backend.workout_log_entries import list_recent_workout_logs, save_workout_log
 
 
@@ -54,7 +54,7 @@ async def put_workout_log(request: Request, identity: AuthenticatedAccount):
     details = WorkoutLogDetails(
         local_date=date.fromisoformat(incoming.local_date),
         exercise_id=incoming.exercise_id,
-        sets=tuple(WorkoutSetInput(item.repetitions, item.hold_seconds) for item in incoming.sets),
+        sets=tuple(LoggedWorkoutSet(item.repetitions, item.hold_seconds) for item in incoming.sets),
     )
     saved = await run_in_threadpool(save_workout_log, identity.user_id, details)
     return _response(saved)

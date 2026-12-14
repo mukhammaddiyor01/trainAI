@@ -335,4 +335,8 @@ unexpected query parameters are rejected before mutation. GET returns at most
 20 owner/date/exercise records, with no account or profile fields. The existing
 request, rate, timeout, response-size, no-store, and CSP controls apply. Storage
 revalidates against the pinned catalog and PostgreSQL enforces owner and set
-bounds. No browser form or configured-database migration was included here.
+bounds. The private profile-first form is available at `/workout-log`; its
+synthetic browser flow exercised both repetitions and hold seconds, saved and
+corrected a record, and confirmed the private history. Focused isolation tests
+ran only against the temporary Unix-socket PostgreSQL cluster. The configured
+database was not accessed or migrated.

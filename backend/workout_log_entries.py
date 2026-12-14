@@ -105,12 +105,12 @@ def list_recent_workout_logs(user_id: UUID) -> tuple[WorkoutLogDetails, ...]:
             .order_by(WorkoutLogSet.local_date.desc(), WorkoutLogSet.exercise_id,
                       WorkoutLogSet.set_number)
         ).all()
-    grouped: dict[tuple[date, str], list[LoggedWorkoutSet]] = {}
-    for row in rows:
-        grouped.setdefault((row.local_date, row.exercise_id), []).append(
-            LoggedWorkoutSet(row.repetitions, row.hold_seconds)
+        grouped: dict[tuple[date, str], list[LoggedWorkoutSet]] = {}
+        for row in rows:
+            grouped.setdefault((row.local_date, row.exercise_id), []).append(
+                LoggedWorkoutSet(row.repetitions, row.hold_seconds)
+            )
+        return tuple(
+            WorkoutLogDetails(local_date, exercise_id, tuple(grouped[(local_date, exercise_id)]))
+            for local_date, exercise_id in keys
         )
-    return tuple(
-        WorkoutLogDetails(local_date, exercise_id, tuple(grouped[(local_date, exercise_id)]))
-        for local_date, exercise_id in keys
-    )

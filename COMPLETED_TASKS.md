@@ -14,11 +14,19 @@ before changing application code.
 - Kept the interface explicit that values are user-reported and that missing
   days do not indicate missed workouts. Added account navigation, local CSS/JS,
   and updated README/workout-log docs.
-- No tests or browser checks were run. Migration 0014 is required for storage;
-  no configured database migration or user-record access was performed.
-- Next: run the relevant isolated API/storage/page checks and synthetic browser
-  flow after confirming the test runner uses its disposable database; separately
-  request authorization before applying pending migrations to the configured DB.
+- Focused API, storage, schema-parity, and page checks passed in an isolated
+  PostgreSQL cluster. The first pass found and fixed detached ORM reads and a
+  route/storage DTO mismatch; nine focused checks then passed, followed by a
+  migration/model parity check. The runner completed downgrade/upgrade and
+  removed its temporary cluster.
+- Synthetic browser flow registered and signed into a disposable account, saved
+  a UTC profile, added two Squat repetition sets, loaded and corrected that
+  record, then saved a Plank hold. The page showed updated private history; no
+  console warnings/errors appeared. The disposable server and database were
+  stopped and removed. The configured database was not accessed or migrated.
+- Next: continue the daily logging stage with a separate plain-Python service
+  for explicit workout-session difficulty and fatigue self-reports. Keep those
+  observations separate from rep counts and do not infer safety or readiness.
 
 ## Completed Checkpoint — Guarded Workout-Log API
 

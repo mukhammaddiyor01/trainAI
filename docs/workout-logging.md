@@ -36,6 +36,10 @@ applied before its storage can be used. The private `/workout-log` form provides
 explicit date and catalog exercise selection, mode-specific set values,
 correction from recent history, and the same bounded API contract. It remains
 a report-entry form: it neither generates a workout nor indicates readiness.
+Focused tests cover strict requests, authentication, owner isolation, local
+timezone dates, correction, database constraints, bounded history, and private
+page content. A synthetic browser flow saved and edited repetition sets and
+saved a Plank hold. Its temporary PostgreSQL cluster was removed afterward.
 
 The API requires the signed-in session owner, rejects query parameters, and
 requires exact Origin for writes. PUT uses a strict 2048-byte JSON schema with
