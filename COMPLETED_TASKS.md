@@ -16,9 +16,9 @@ before changing application code.
   and updated README/workout-log docs.
 - Focused API, storage, schema-parity, and page checks passed in an isolated
   PostgreSQL cluster. The first pass found and fixed detached ORM reads and a
-  route/storage DTO mismatch; nine focused checks then passed, followed by a
-  migration/model parity check. The runner completed downgrade/upgrade and
-  removed its temporary cluster.
+  route/storage DTO mismatch; the final focused run passed all 10 tests,
+  including migration/model parity. The runner also completed downgrade/upgrade
+  and removed its temporary cluster.
 - Synthetic browser flow registered and signed into a disposable account, saved
   a UTC profile, added two Squat repetition sets, loaded and corrected that
   record, then saved a Plank hold. The page showed updated private history; no
