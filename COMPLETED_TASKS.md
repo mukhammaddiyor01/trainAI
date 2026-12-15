@@ -1,5 +1,21 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Workout-Day Experience Storage — 2026-12-15
+
+- Added migration 0015, PostgreSQL constraints, and owner-scoped atomic report
+  replacement with profile-local date validation. Recent reads are capped at 30.
+- The profile is locked during saves. Missing answers remain distinct from
+  `unsure`, and changing the profile zone does not rewrite stored dates.
+- Four focused tests passed against disposable PostgreSQL, including owner
+  isolation, concurrent complete updates, constraints/cascade, and model parity.
+  The full 283-test suite and migration round trip also passed. Temporary
+  clusters were removed. The configured database was not accessed.
+- Regenerated the dark ER diagram for all 16 tables at revision 0015, including
+  the previously omitted workout-log sets. No API or browser form was added.
+- Next: add guarded strict GET/PUT API in a separate increment, with server-derived
+  ownership, exact Origin for writes, bounded JSON and allowlisted responses.
+  Follow with the private form. Do not migrate the configured database implicitly.
+
 ## Current Checkpoint — Workout-Day Experience Validation — 2026-12-15
 
 - Added a plain Python service for explicit workout-day difficulty and fatigue

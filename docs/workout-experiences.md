@@ -22,7 +22,18 @@ sleep, exercise identity, or missing logs.
 
 The caller supplies an explicit local date and the current date in the saved
 profile's time zone. Future dates and invalid or coerced choices are rejected.
-The service returns an immutable value and performs no I/O. No storage, API,
-or browser collection is implemented by this service. Future storage must
-derive ownership and today's date on the server, and preserve the recorded
-local date if the profile time zone changes.
+The service returns an immutable value and performs no I/O.
+
+## Owner-scoped storage
+
+Migration 0015 adds one row per owner and local date, with a cascading profile
+foreign key, exact choice checks, and a requirement for at least one answer.
+There is no default or backfill. Saving the same date replaces the complete
+report atomically, including any omitted answer. The storage layer locks the
+owner's profile and derives today from its saved time zone before revalidating.
+Previously recorded dates stay unchanged after a time-zone edit. Recent reads
+are owner-scoped and limited to 30 dates, newest first.
+
+The configured database was not migrated. Guarded API and private browser
+collection remain separate future increments. No workout log, profile,
+calorie target, or plan is changed by a report.

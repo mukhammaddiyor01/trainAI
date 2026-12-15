@@ -188,3 +188,10 @@ On 2026-12-09, the disposable runner upgraded through 0013, matched the migrated
 schema to SQLAlchemy metadata, ran the full 265-test suite, and completed its
 downgrade-to-base/upgrade-to-head round trip. Its temporary cluster was removed;
 the configured database was not accessed.
+
+## Workout-day experience migration — 2026-12-15
+
+Migration 0015 adds owner/date-keyed `workout_experiences` with nullable
+difficulty and fatigue choices, at least one required, and a cascading profile
+foreign key. It does not backfill existing users. The configured database was
+not accessed or migrated. See [workout-day reports](workout-experiences.md).

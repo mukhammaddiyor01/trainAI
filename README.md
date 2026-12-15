@@ -57,9 +57,9 @@ owner-local dates and whole-minute durations without interpreting sleep quality.
 The private [manual workout log](docs/workout-logging.md) API and `/workout-log`
 form record only user-reported sets for reviewed exercises. Migration 0014 is
 required for storage.
-Plain [workout-day experience validation](docs/workout-experiences.md) now accepts
-explicit difficulty and fatigue reports independently of set logs. Collection
-and storage are not available yet.
+[Workout-day experience storage](docs/workout-experiences.md) now supports explicit
+difficulty and fatigue reports independently of set logs. Migration 0015 adds
+storage; the API and browser form are still pending.
 Fitness planning, other daily logs, broader weekly review,
 AI inference, training, and camera tracking are not implemented yet.
 

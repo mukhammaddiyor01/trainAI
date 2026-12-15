@@ -76,6 +76,25 @@ class SleepEntry(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
+class WorkoutExperience(Base):
+    __tablename__ = "workout_experiences"
+    __table_args__ = (
+        CheckConstraint("difficulty IS NULL OR difficulty IN ('easy', 'moderate', 'hard', 'unsure')",
+                        name="ck_workout_experiences_difficulty"),
+        CheckConstraint("fatigue IS NULL OR fatigue IN ('low', 'moderate', 'high', 'unsure')",
+                        name="ck_workout_experiences_fatigue"),
+        CheckConstraint("difficulty IS NOT NULL OR fatigue IS NOT NULL",
+                        name="ck_workout_experiences_report"),
+    )
+
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("profiles.user_id", ondelete="CASCADE"), primary_key=True)
+    local_date: Mapped[date] = mapped_column(Date, primary_key=True)
+    difficulty: Mapped[str | None] = mapped_column(String(16))
+    fatigue: Mapped[str | None] = mapped_column(String(16))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
 class WorkoutLogSet(Base):
     __tablename__ = "workout_log_sets"
     __table_args__ = (
