@@ -1,5 +1,23 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## End-of-Day Handoff — 2026-12-15 (Asia/Seoul)
+
+- Completed workout-day experience validation (`3051a7b`), owner-scoped
+  PostgreSQL storage and migration 0015 (`261802a`), and guarded API
+  (`ee96dfb`). The API supports explicit difficulty and fatigue reports with
+  bounded owner-only reads and complete date corrections.
+- All 286 checks passed in disposable PostgreSQL, including migration round
+  trips. Temporary clusters were removed. The configured database was not
+  accessed or migrated. No private browser form has been added yet.
+- Resume on `develop` after reading AGENTS.md, this handoff, README.md, and all
+  current project-owned Markdown files. Check Git status and preserve any changes.
+- Next concrete task is the private workout-experience form. Require sign-in
+  and a saved profile, show explicit choices without default answers, and allow
+  correction from the bounded recent history. Use the existing guarded API and
+  local assets. Keep reports independent of set logs and readiness.
+- Migration 0015 remains an explicit operator step for the configured database.
+  Do not apply it implicitly. No automatic continuation was scheduled.
+
 ## Current Checkpoint — Guarded Workout-Day Experience API — 2026-12-15
 
 - Added strict GET/PUT `/api/workout-experiences` with session-derived ownership,
