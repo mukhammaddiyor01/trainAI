@@ -1,6 +1,22 @@
 # TrainAI — Completed Tasks and Session Handoff
 
-Last updated: 2026-12-14 (Asia/Seoul).
+## Current Checkpoint — Workout-Day Experience Validation — 2026-12-15
+
+- Added a plain Python service for explicit workout-day difficulty and fatigue
+  reports. Each answer is optional independently, with at least one required.
+  Missing answers remain distinct from `unsure`; dates must be explicit and no
+  later than the caller-supplied owner-local today.
+- The contract covers one overall workout-day report per local date and does
+  not infer experience from sets, sleep, or readiness. Separate sessions on the
+  same date are not represented. No storage, API, UI, or database changed.
+- All four focused service tests passed, covering valid combinations, partial
+  reports, immutability, strict choices, and date boundaries. See
+  docs/workout-experiences.md. No database or browser checks were run.
+- Next: add constrained owner-scoped PostgreSQL storage and an additive migration
+  in a separate increment. Derive today from the saved profile time zone and
+  preserve missing versus unsure. Follow with guarded API and private UI.
+
+Last updated: 2026-12-15 (Asia/Seoul).
 The last implementation continuation read all 25 existing project-owned Markdown files
 before changing application code.
 
