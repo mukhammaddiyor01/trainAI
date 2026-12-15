@@ -106,6 +106,37 @@ class SleepEntryListResponse(BaseModel):
     items: list[SleepEntryResponse] = Field(max_length=30)
 
 
+class WorkoutExperienceInput(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
+
+    local_date: str = Field(min_length=10, max_length=10, pattern=r"^\d{4}-\d{2}-\d{2}$")
+    difficulty: Literal["easy", "moderate", "hard", "unsure"] | None = None
+    fatigue: Literal["low", "moderate", "high", "unsure"] | None = None
+
+    @field_validator("local_date")
+    @classmethod
+    def valid_calendar_date(cls, value: str) -> str:
+        try:
+            date.fromisoformat(value)
+        except ValueError:
+            raise ValueError("Enter a valid calendar date.") from None
+        return value
+
+
+class WorkoutExperienceResponse(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
+
+    local_date: date
+    difficulty: Literal["easy", "moderate", "hard", "unsure"] | None
+    fatigue: Literal["low", "moderate", "high", "unsure"] | None
+
+
+class WorkoutExperienceListResponse(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
+
+    items: list[WorkoutExperienceResponse] = Field(max_length=30)
+
+
 class WorkoutLogSetPayload(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
 

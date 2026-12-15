@@ -34,6 +34,15 @@ owner's profile and derives today from its saved time zone before revalidating.
 Previously recorded dates stay unchanged after a time-zone edit. Recent reads
 are owner-scoped and limited to 30 dates, newest first.
 
-The configured database was not migrated. Guarded API and private browser
-collection remain separate future increments. No workout log, profile,
-calorie target, or plan is changed by a report.
+The configured database was not migrated. No workout log, profile, calorie
+target, or plan is changed by a report.
+
+## Protected API
+
+`GET /api/workout-experiences` returns up to 30 newest owner reports.
+`PUT /api/workout-experiences` accepts `local_date` and optional `difficulty`
+and `fatigue` fields. At least one answer is required. A save replaces the
+whole report for that date, so an omitted answer becomes null. Responses contain
+only those three fields. Both routes reject query parameters. Writes require
+the exact Origin and at most 2048 JSON bytes. The session supplies ownership;
+the saved profile supplies the time zone. The private browser form is pending.

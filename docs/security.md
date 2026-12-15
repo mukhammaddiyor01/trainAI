@@ -1,5 +1,13 @@
 # Security Boundaries
 
+## Workout-day experience API — 2026-12-15
+
+The private GET/PUT API derives ownership from the session, rejects query fields,
+and requires exact Origin for writes. PUT accepts at most 2048 JSON bytes with
+strict date and choice validation. Responses allowlist date, difficulty, and
+fatigue, with at most 30 reports. Existing request, rate, response-size, and
+no-store controls apply. Missing answers stay null and do not imply readiness.
+
 ## Current scope
 
 Local, single-process development on 127.0.0.1. OAuth is deferred by the user's

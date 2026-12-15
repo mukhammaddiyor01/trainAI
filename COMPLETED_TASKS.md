@@ -1,5 +1,22 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Guarded Workout-Day Experience API — 2026-12-15
+
+- Added strict GET/PUT `/api/workout-experiences` with session-derived ownership,
+  exact-Origin writes, a 2048-byte body cap, and allowlisted responses.
+- PUT replaces the complete date report; omitted answers remain null. GET returns
+  at most 30 owner reports. Both reject query fields. Profile-local date checks
+  remain in storage, and missing profiles return 409 on writes.
+- Added API checks for anonymous and cross-origin access, two-owner isolation,
+  profile-first behavior, strict/duplicate/oversized JSON, query spoofing, and
+  invalid-update preservation. The first focused run exposed a test expecting
+  200 for logout instead of its documented 204; the assertion was corrected.
+- All 286 tests passed in disposable PostgreSQL, including migration round
+  trips and cleanup. No configured database was accessed or migrated. No browser
+  check was run because this increment has no UI.
+- Next: add the private profile-first browser form with explicit choices and
+  correction of recent reports. Keep reports independent of workout readiness.
+
 ## Current Checkpoint — Workout-Day Experience Storage — 2026-12-15
 
 - Added migration 0015, PostgreSQL constraints, and owner-scoped atomic report
