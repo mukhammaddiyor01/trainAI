@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workout experiences — TrainAI</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css').path }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/auth.css').path }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/weight-log.css').path }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/workout-experiences.css').path }}">
+  <script src="{{ url_for('static', path='/js/workout-experiences.js').path }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap"><a class="wordmark" href="/">Train<span>AI</span><i aria-hidden="true"></i></a><nav aria-label="Workout experience navigation"><a href="/workout-log">Workout log</a><a href="/account">Your account</a></nav></header>
+  <main id="main" class="wrap weight-page experience-page">
+    <p class="eyebrow">Your daily record</p>
+    <h1>Workout experience.</h1>
+    <p class="lead">Report how the workout day felt. These answers are independent of your exercise sets.</p>
+    <div class="weight-layout">
+      <section class="auth-panel" aria-labelledby="entry-title">
+        <h2 id="entry-title">Daily report</h2>
+        {% if saved %}<p class="success-message" role="status">Workout experience saved.</p>{% endif %}
+        <p class="weight-context">Today is {{ today.isoformat() }} in {{ timezone }}.</p>
+        <form id="experience-form" action="/api/workout-experiences" method="post">
+          <fieldset>
+            <legend class="visually-hidden">Workout experience</legend>
+            <label for="local-date">Local date</label>
+            <input id="local-date" name="local_date" type="date" max="{{ today.isoformat() }}" value="{{ today.isoformat() }}" required>
+            <label for="difficulty">Overall difficulty</label>
+            <select id="difficulty" name="difficulty"><option value="">Not reported</option>{% for choice in difficulty_choices %}<option value="{{ choice }}">{{ choice|capitalize }}</option>{% endfor %}</select>
+            <label for="fatigue">Tiredness after the workout day</label>
+            <select id="fatigue" name="fatigue"><option value="">Not reported</option>{% for choice in fatigue_choices %}<option value="{{ choice }}">{{ choice|capitalize }}</option>{% endfor %}</select>
+            <p class="field-help">Choose at least one answer. Saving replaces the report for this date.</p>
+            <button class="button" type="submit">Save report</button>
+          </fieldset>
+          <p id="experience-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+        <noscript><p>Enable JavaScript to save a report.</p></noscript>
+      </section>
+      <section class="weight-history" aria-labelledby="history-title">
+        <div class="history-heading"><h2 id="history-title">Recent reports</h2><span>Last 30 dates</span></div>
+        {% if entries %}<ol class="weight-list">
+          {% for entry in entries %}<li><div><time datetime="{{ entry.local_date.isoformat() }}">{{ entry.local_date.isoformat() }}</time><p>Difficulty: {{ entry.difficulty or 'Not reported' }} · Fatigue: {{ entry.fatigue or 'Not reported' }}</p></div><button type="button" class="edit-experience" data-date="{{ entry.local_date.isoformat() }}" data-difficulty="{{ entry.difficulty or '' }}" data-fatigue="{{ entry.fatigue or '' }}" aria-label="Edit report for {{ entry.local_date.isoformat() }}">Edit</button></li>{% endfor %}
+        </ol>{% else %}<div class="weight-empty"><span aria-hidden="true">＋</span><h3>No reports yet.</h3><p>Your saved reports will appear here.</p></div>{% endif %}
+      </section>
+    </div>
+    <p class="weight-scope">These are your own observations. They do not establish readiness, recovery, or medical safety and do not change a plan.</p>
+  </main>
+</body>
+</html>

@@ -59,7 +59,8 @@ form record only user-reported sets for reviewed exercises. Migration 0014 is
 required for storage.
 [Workout-day experience reports](docs/workout-experiences.md) now have a guarded
 GET/PUT API for explicit difficulty and fatigue, independently of set logs.
-Migration 0015 adds storage. The private browser form is still pending.
+Migration 0015 adds storage. The private `/workout-experiences` form supports
+explicit reports and correction from recent history.
 Fitness planning, other daily logs, broader weekly review,
 AI inference, training, and camera tracking are not implemented yet.
 

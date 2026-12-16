@@ -11,6 +11,8 @@ from backend.profiles import read_profile
 from backend.weight_entries import list_recent_weight_entries, read_weight_review
 from backend.sleep_entries import list_recent_sleep_entries
 from backend.workout_log_entries import list_recent_workout_logs
+from backend.workout_experiences import list_recent_workout_experiences
+from backend.services.workout_experiences import DIFFICULTY_CHOICES, FATIGUE_CHOICES
 from backend.goals import read_goal
 from backend.training_preferences import read_training_preferences
 from backend.movement_limitations import read_movement_limitations
@@ -35,6 +37,27 @@ from backend.services.workout_schedule import strength_day_pairs
 from backend.routes import templates
 
 router = APIRouter()
+
+
+@router.get("/workout-experiences", response_class=HTMLResponse)
+async def workout_experiences_page(request: Request):
+    try:
+        identity = await optional_account(request)
+        if identity is None:
+            return RedirectResponse("/login", status_code=303)
+        profile = await run_in_threadpool(read_profile, identity.user_id)
+        if profile is None:
+            return RedirectResponse("/profile", status_code=303)
+        entries = await run_in_threadpool(list_recent_workout_experiences, identity.user_id)
+        today = datetime.now(timezone.utc).astimezone(ZoneInfo(profile.timezone)).date()
+    except (DatabaseConfigurationError, SQLAlchemyError):
+        return templates.TemplateResponse(request=request, name="account.html", status_code=503,
+                                          context={"identity": None})
+    return templates.TemplateResponse(request=request, name="workout-experiences.html", context={
+        "entries": entries, "today": today, "timezone": profile.timezone,
+        "difficulty_choices": DIFFICULTY_CHOICES, "fatigue_choices": FATIGUE_CHOICES,
+        "saved": request.query_params.get("saved") == "1",
+    })
 
 
 @router.get("/sleep-log", response_class=HTMLResponse)

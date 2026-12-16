@@ -1,5 +1,18 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Private Workout Experience Form — 2026-12-16
+
+- Added the profile-first `/workout-experiences` page with explicit difficulty
+  and fatigue choices, recent report editing, and guarded API saves.
+- Added local assets and account navigation. The form replaces the complete
+  date report and keeps omitted answers distinct from unsure.
+- Reports remain independent of exercise logs and readiness. Migration 0015
+  has not been applied to the configured database.
+- Both focused page tests passed in disposable PostgreSQL. The full-suite run
+  stalled at an existing concurrent goal test and was interrupted. Browser
+  interaction was not verified. Next, complete full regression and continue
+  the daily logging workflow with the next documented product increment.
+
 ## End-of-Day Handoff — 2026-12-15 (Asia/Seoul)
 
 - Completed workout-day experience validation (`3051a7b`), owner-scoped

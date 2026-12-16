@@ -1,0 +1,4 @@
+.experience-page .weight-list li { grid-template-columns: 1fr auto; }
+.experience-page .weight-list p { margin: 4px 0 12px; }
+.edit-experience { border: 0; padding: 10px; background: none; color: var(--ink); font: inherit; text-decoration: underline; cursor: pointer; }
+.edit-experience:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }

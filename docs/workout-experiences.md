@@ -45,4 +45,12 @@ and `fatigue` fields. At least one answer is required. A save replaces the
 whole report for that date, so an omitted answer becomes null. Responses contain
 only those three fields. Both routes reject query parameters. Writes require
 the exact Origin and at most 2048 JSON bytes. The session supplies ownership;
-the saved profile supplies the time zone. The private browser form is pending.
+the saved profile supplies the time zone.
+
+## Private browser form
+
+`/workout-experiences` requires sign-in and a saved profile. The form starts
+with no selected answers and allows editing a recent report. Saving replaces
+both answers for the selected date. Local JavaScript sends a bounded PUT,
+prevents duplicate submissions, and reloads the saved history. No report is
+stored in browser storage. The page does not assess readiness or change plans.
