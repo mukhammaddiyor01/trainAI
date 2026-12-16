@@ -1,5 +1,16 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Manual Meal-Log Validation — 2026-12-16
+
+- Added a plain meal-log service for explicit local dates, whole-minute times,
+  and exact catalog portions. It preserves preparation identity and unknown
+  nutrients through the existing portion calculator. It selects no foods.
+- Three focused service tests passed. No database, API, or UI was changed in
+  this increment. The preceding full-suite attempt was interrupted.
+- Next: define correction and same-minute collision semantics, then implement
+  owner-scoped PostgreSQL storage in a separate verified increment. Keep food
+  selection and allergy safety independent of manual reporting.
+
 ## Current Checkpoint — Private Workout Experience Form — 2026-12-16
 
 - Added the profile-first `/workout-experiences` page with explicit difficulty

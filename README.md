@@ -61,6 +61,8 @@ required for storage.
 GET/PUT API for explicit difficulty and fatigue, independently of set logs.
 Migration 0015 adds storage. The private `/workout-experiences` form supports
 explicit reports and correction from recent history.
+Plain [meal-log validation](docs/meal-logging.md) now totals explicitly reported
+catalog portions. Meal storage and collection are pending.
 Fitness planning, other daily logs, broader weekly review,
 AI inference, training, and camera tracking are not implemented yet.
 
