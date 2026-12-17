@@ -1,5 +1,17 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Meal-Log Storage — 2026-12-17
+
+- Added migration 0016 and owner-scoped storage with ordered portions. Each new
+  meal gets a UUID, allowing separate meals at the same local minute. Corrections
+  require the owner and meal ID and atomically replace portions.
+- Recent reads are limited to 30 meals. Nutrients are recomputed from the local
+  catalog. Two focused PostgreSQL tests and migration round trips passed.
+- Regenerated the ER diagram for 18 tables. The configured database was not
+  migrated. No API or form was added.
+- Next: add guarded strict GET/PUT API with bounded input and owner-derived
+  identity, then the private form in a separate increment.
+
 ## Current Checkpoint — Manual Meal-Log Validation — 2026-12-16
 
 - Added a plain meal-log service for explicit local dates, whole-minute times,

@@ -11,10 +11,12 @@ import backend.models  # noqa: F401 - register model tables
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "docs" / "trainai-postgresql-er.svg"
-WIDTH, HEIGHT = 2770, 2580
+WIDTH, HEIGHT = 3450, 2580
 CARD_WIDTH = 550
 ROW_HEIGHT = 29
 POSITIONS = {
+    "meal_logs": (2790, 240),
+    "meal_log_portions": (2790, 650),
     "users": (80, 240),
     "login_sessions": (80, 615),
     "weight_entries": (80, 1020),
@@ -33,6 +35,7 @@ POSITIONS = {
     "calorie_target_versions": (2095, 1060),
 }
 ACCENTS = {
+    "meal_logs": "#7bdfa9", "meal_log_portions": "#7bdfa9",
     "users": "#b6f36b", "login_sessions": "#b6f36b",
     "weight_entries": "#7bdfa9",
     "sleep_entries": "#7bdfa9",
@@ -89,6 +92,8 @@ def render() -> str:
         raise RuntimeError("ER layout must be updated to match the current model tables")
     cards = "\n".join(card(name) for name in POSITIONS)
     edges = [
+        connector("M1295 284 H1340 V225 H3065 V240", "1 : many", 2700, 219),
+        connector("M3065 400 V650", "1 : many", 3080, 530),
         connector("M630 340 H745", "1 : 0..1", 650, 328),
         connector("M355 427 V576 H355 V615", "1 : many", 376, 585),
         connector("M745 475 H680 V1130 H630", "1 : many", 650, 1108),
@@ -126,7 +131,7 @@ text{{font-family:Inter,Arial,sans-serif}}
 <circle cx="2580" cy="-120" r="580" fill="#102419" opacity=".42"/>
 <text x="80" y="88" class="eyebrow">TRAINAI  /  DATA ARCHITECTURE</text>
 <text x="80" y="166" class="headline">PostgreSQL ER model</text>
-<text x="80" y="207" class="subtitle">Current schema · revision 0015 · 16 tables · owner-scoped fitness data</text>
+<text x="80" y="207" class="subtitle">Current schema · revision 0016 · 18 tables · owner-scoped fitness data</text>
 <g>{''.join(edges)}</g>
 <g>{cards}</g>
 <line x1="80" x2="2690" y1="2480" y2="2480" stroke="#30443a"/>

@@ -12,6 +12,14 @@ unknown in the corresponding total. It does not infer unlogged meals, select
 foods, establish allergy safety, or update calorie targets. Nutrient-only
 catalog records remain blocked from automatic selection.
 
-This increment provides validation only. Storage must derive the owner and
-today from the authenticated profile, preserve the reported portions, and define
-explicit correction and same-minute collision behavior before exposing writes.
+## Owner-scoped storage
+
+Migration 0016 adds a UUID per meal and ordered portion rows. Creating a meal
+always creates a distinct record, including at the same local minute. Correcting
+a meal requires its ID and replaces its portions atomically after an owner check.
+The saved profile supplies the time zone for date validation. Recent reads return
+at most 30 meals. Nutrients are recomputed from the local catalog on read;
+the stored data contains food IDs and grams, not nutrient snapshots.
+
+The configured database was not migrated. A guarded API and private form remain
+separate increments. No automatic food selection or allergy assessment occurs.

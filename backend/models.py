@@ -76,6 +76,28 @@ class SleepEntry(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
+class MealLog(Base):
+    __tablename__ = "meal_logs"
+    __table_args__ = (CheckConstraint("local_minute BETWEEN 0 AND 1439", name="ck_meal_logs_minute"),
+                      Index("ix_meal_logs_owner_date", "user_id", "local_date"))
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("profiles.user_id", ondelete="CASCADE"))
+    local_date: Mapped[date] = mapped_column(Date)
+    local_minute: Mapped[int] = mapped_column(SmallInteger)
+
+
+class MealLogPortion(Base):
+    __tablename__ = "meal_log_portions"
+    __table_args__ = (
+        CheckConstraint("position BETWEEN 1 AND 50", name="ck_meal_log_portions_position"),
+        CheckConstraint("grams > 0 AND grams <= 10000", name="ck_meal_log_portions_grams"),
+    )
+    meal_id: Mapped[UUID] = mapped_column(ForeignKey("meal_logs.id", ondelete="CASCADE"), primary_key=True)
+    position: Mapped[int] = mapped_column(SmallInteger, primary_key=True)
+    food_id: Mapped[str] = mapped_column(String(80))
+    grams: Mapped[float] = mapped_column(Float)
+
+
 class WorkoutExperience(Base):
     __tablename__ = "workout_experiences"
     __table_args__ = (
