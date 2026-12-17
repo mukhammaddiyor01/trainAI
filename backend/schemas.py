@@ -106,6 +106,50 @@ class SleepEntryListResponse(BaseModel):
     items: list[SleepEntryResponse] = Field(max_length=30)
 
 
+class MealPortionInput(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
+    food_id: str = Field(min_length=1, max_length=80, pattern=r"^food-fdc-[0-9]+$")
+    grams: float = Field(gt=0, le=10000, allow_inf_nan=False)
+
+
+class MealLogInput(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
+    local_date: str = Field(min_length=10, max_length=10, pattern=r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
+    local_time: str = Field(min_length=5, max_length=5, pattern=r"^([01][0-9]|2[0-3]):[0-5][0-9]$")
+    portions: list[MealPortionInput] = Field(min_length=1, max_length=50)
+
+    @field_validator("local_date")
+    @classmethod
+    def valid_calendar_date(cls, value: str) -> str:
+        date.fromisoformat(value)
+        return value
+
+
+class MealPortionResponse(MealPortionInput):
+    preparation_state: str
+    energy_kcal: float | None
+    protein_g: float | None
+    fat_g: float | None
+    carbohydrate_g: float | None
+
+
+class MealLogResponse(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
+    id: UUID
+    local_date: date
+    local_time: str
+    portions: list[MealPortionResponse] = Field(min_length=1, max_length=50)
+    energy_kcal: float | None
+    protein_g: float | None
+    fat_g: float | None
+    carbohydrate_g: float | None
+
+
+class MealLogListResponse(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
+    items: list[MealLogResponse] = Field(max_length=30)
+
+
 class WorkoutExperienceInput(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
 

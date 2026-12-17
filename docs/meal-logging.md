@@ -21,5 +21,14 @@ The saved profile supplies the time zone for date validation. Recent reads retur
 at most 30 meals. Nutrients are recomputed from the local catalog on read;
 the stored data contains food IDs and grams, not nutrient snapshots.
 
-The configured database was not migrated. A guarded API and private form remain
-separate increments. No automatic food selection or allergy assessment occurs.
+The configured database was not migrated. No automatic food selection or allergy
+assessment occurs.
+
+## Protected API
+
+`POST /api/meal-logs` creates a meal. `PUT /api/meal-logs/{id}` replaces an
+owner's meal and portions. Both require exact Origin and strict JSON up to 8192
+bytes with `local_date`, `local_time` (HH:MM), and `portions` (food_id and grams).
+`GET /api/meal-logs` returns the four most recent full meals to keep response
+size bounded. All routes require a session and reject query fields. Foreign and
+missing IDs return the same 404. A private form remains pending.

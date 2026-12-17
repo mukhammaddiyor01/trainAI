@@ -1,5 +1,14 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Guarded Meal-Log API
+
+- Added authenticated meal creation, owner-scoped correction and recent reads.
+  Writes require exact Origin and strict bounded JSON. Full responses are limited
+  to four recent meals to respect the shared response budget.
+- Two focused tests passed in disposable PostgreSQL, covering validation,
+  ownership and correction. The configured database was not migrated.
+- Next: add a private profile-first form using the existing API and local assets.
+
 ## Current Checkpoint — Meal-Log Storage — 2026-12-17
 
 - Added migration 0016 and owner-scoped storage with ordered portions. Each new

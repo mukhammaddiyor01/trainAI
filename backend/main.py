@@ -27,6 +27,9 @@ from backend.services.weight_entries import InvalidWeightEntry
 from backend.services.sleep_entries import InvalidSleepEntry
 from backend.services.workout_logs import InvalidWorkoutLog
 from backend.services.workout_experiences import InvalidWorkoutExperience
+from backend.services.meal_logs import InvalidMealLog
+from backend.meal_logs import MealProfileRequired, MealNotFound
+from backend.meal_log_routes import router as meal_log_router
 from backend.services.food_preferences import InvalidFoodPreferences
 from backend.services.energy_preferences import InvalidEnergyPreferences
 from backend.services.plank_capability import InvalidPlankCapability
@@ -92,6 +95,16 @@ def create_app() -> FastAPI:
             status_code=503,
         )
 
+    app.add_exception_handler(InvalidMealLog, account_error)
+
+    @app.exception_handler(MealProfileRequired)
+    async def meal_profile_error(request, error):
+        return JSONResponse({"detail": str(error)}, status_code=409)
+
+    @app.exception_handler(MealNotFound)
+    async def meal_not_found(request, error):
+        return JSONResponse({"detail": "Meal report not found."}, status_code=404)
+
     for error_type in [DatabaseConfigurationError, SQLAlchemyError]:
         app.add_exception_handler(error_type, persistence_error)
 
@@ -135,6 +148,7 @@ def create_app() -> FastAPI:
     app.include_router(weight_entry_router)
     app.include_router(sleep_entry_router)
     app.include_router(workout_log_router)
+    app.include_router(meal_log_router)
     app.include_router(workout_experience_router)
     app.include_router(plank_capability_router)
     app.include_router(assisted_pullup_capability_router)
