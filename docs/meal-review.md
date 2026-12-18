@@ -17,4 +17,6 @@ list is not used as weekly input.
 
 `GET /api/meal-review` requires a session and saved profile, rejects query
 parameters, and returns only the bounded summary. Missing profiles return 404;
-weeks above the supported limit return 409. The private view remains pending.
+weeks above the supported limit return 409. The private `/meal-review` page
+shows the current week, recorded counts and known nutrient totals. Missing
+values remain unknown. It links to the meal log and does not change plans.

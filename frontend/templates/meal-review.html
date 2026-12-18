@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weekly meal review — TrainAI</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css').path }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/weight-review.css').path }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap"><a class="wordmark" href="/">Train<span>AI</span><i aria-hidden="true"></i></a><nav><a href="/meal-log">Meal log</a><a href="/account">Your account</a></nav></header>
+  <main id="main" class="wrap review-page">
+    <h1>Weekly meal review.</h1>
+    <p class="lead">A summary of explicitly recorded meals from Monday through today in your saved time zone.</p>
+    {% if limit_exceeded %}<p role="status">This week exceeds the supported review limit. No partial totals are shown.</p>
+    {% elif summary %}
+    <div class="review-weeks"><section class="review-week current-week">
+      <div class="week-dates"><span>Current week</span><h2>{{ summary.week_start }} to {{ summary.week_end }}</h2></div>
+      <div class="week-reading"><p>{{ summary.recorded_dates }} recorded dates · {{ summary.recorded_meals }} meals</p>
+        {% if summary.recorded_meals %}
+        <dl>
+          {% for label, value, unit in [('Energy', summary.energy_kcal, 'kcal'), ('Protein', summary.protein_g, 'g'), ('Fat', summary.fat_g, 'g'), ('Carbohydrate', summary.carbohydrate_g, 'g')] %}
+          <dt>{{ label }}</dt><dd>{% if value is not none %}{{ '%.1f'|format(value) }} {{ unit }}{% else %}Unknown{% endif %}</dd>
+          {% endfor %}
+        </dl>
+        {% else %}<p>No meals recorded this week.</p>{% endif %}
+      </div>
+    </section></div>
+    {% endif %}
+    <p class="review-explanation">Unrecorded meals and days remain unknown. Totals cover recorded portions only and do not establish complete intake or adherence.</p>
+    <p class="review-explanation"><a href="/meal-log">Record or correct a meal</a>. This review does not change your targets or plans.</p>
+  </main>
+</body>
+</html>

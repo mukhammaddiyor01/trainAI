@@ -1,5 +1,14 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Private Weekly Meal Review
+
+- Added profile-first `/meal-review` with recorded counts, nutrient totals,
+  unknown and empty states, and explicit overflow handling.
+- Added account navigation and a link to meal logging. Two focused page tests
+  passed in disposable PostgreSQL. Manual browser interaction was not verified.
+- No configured database was accessed or migrated. Next: verify the complete
+  flow and continue the weekly review workflow within project scope.
+
 ## Current Checkpoint — Guarded Meal Review API
 
 - Added read-only `/api/meal-review` with session-derived ownership, strict

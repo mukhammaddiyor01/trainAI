@@ -64,6 +64,8 @@ explicit reports and correction from recent history.
 [Meal-log storage](docs/meal-logging.md) records explicit catalog portions with
 owner-scoped correction. Migration 0016 is required. The private `/meal-log`
 form supports manual entry and correction of recent meals.
+The private [weekly meal review](docs/meal-review.md) shows recorded totals
+and missing nutrient values without inferring complete intake.
 Fitness planning, other daily logs, broader weekly review,
 AI inference, training, and camera tracking are not implemented yet.
 
