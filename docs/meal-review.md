@@ -13,4 +13,8 @@ The owner-scoped weekly read derives the local date from the saved profile and
 reads Monday through today. It holds a profile read lock while loading meals and
 portions, consistent with the write lock used by meal saves. More than 350 meals
 fails explicitly instead of returning a partial total. The recent four-meal API
-list is not used as weekly input. Protected presentation remains pending.
+list is not used as weekly input.
+
+`GET /api/meal-review` requires a session and saved profile, rejects query
+parameters, and returns only the bounded summary. Missing profiles return 404;
+weeks above the supported limit return 409. The private view remains pending.

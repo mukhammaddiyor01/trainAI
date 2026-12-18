@@ -106,6 +106,18 @@ class SleepEntryListResponse(BaseModel):
     items: list[SleepEntryResponse] = Field(max_length=30)
 
 
+class MealWeekResponse(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
+    week_start: date
+    week_end: date
+    recorded_dates: int = Field(ge=0, le=7)
+    recorded_meals: int = Field(ge=0, le=350)
+    energy_kcal: float | None = Field(ge=0, allow_inf_nan=False)
+    protein_g: float | None = Field(ge=0, allow_inf_nan=False)
+    fat_g: float | None = Field(ge=0, allow_inf_nan=False)
+    carbohydrate_g: float | None = Field(ge=0, allow_inf_nan=False)
+
+
 class MealPortionInput(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
     food_id: str = Field(min_length=1, max_length=80, pattern=r"^food-fdc-[0-9]+$")

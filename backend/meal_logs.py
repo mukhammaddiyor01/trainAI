@@ -21,6 +21,10 @@ class MealNotFound(ValueError):
     pass
 
 
+class MealReviewLimitExceeded(ValueError):
+    """The week exceeds the supported complete-review bound."""
+
+
 @dataclass(frozen=True)
 class SavedMeal:
     id: UUID
@@ -91,7 +95,7 @@ def read_meal_week(user_id: UUID, now_utc: datetime | None = None) -> MealWeekSu
             MealLog.user_id == user_id, MealLog.local_date >= monday, MealLog.local_date <= today,
         ).order_by(MealLog.local_date, MealLog.id).limit(MAX_WEEK_MEALS + 1)).all()
         if len(meals) > MAX_WEEK_MEALS:
-            raise ValueError("The weekly meal review exceeds its supported limit.")
+            raise MealReviewLimitExceeded("The weekly meal review exceeds its supported limit.")
         portions = session.scalars(select(MealLogPortion).where(
             MealLogPortion.meal_id.in_([meal.id for meal in meals])
         ).order_by(MealLogPortion.position)).all() if meals else []

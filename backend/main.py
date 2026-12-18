@@ -30,6 +30,7 @@ from backend.services.workout_experiences import InvalidWorkoutExperience
 from backend.services.meal_logs import InvalidMealLog
 from backend.meal_logs import MealProfileRequired, MealNotFound
 from backend.meal_log_routes import router as meal_log_router
+from backend.meal_review_routes import router as meal_review_router
 from backend.services.food_preferences import InvalidFoodPreferences
 from backend.services.energy_preferences import InvalidEnergyPreferences
 from backend.services.plank_capability import InvalidPlankCapability
@@ -149,6 +150,7 @@ def create_app() -> FastAPI:
     app.include_router(sleep_entry_router)
     app.include_router(workout_log_router)
     app.include_router(meal_log_router)
+    app.include_router(meal_review_router)
     app.include_router(workout_experience_router)
     app.include_router(plank_capability_router)
     app.include_router(assisted_pullup_capability_router)

@@ -1,5 +1,13 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Guarded Meal Review API
+
+- Added read-only `/api/meal-review` with session-derived ownership, strict
+  response fields, query rejection, and explicit missing-profile/limit errors.
+- Two focused tests passed in disposable PostgreSQL, including owner isolation.
+- Next: add the private profile-first weekly summary view. No configured
+  database was migrated or accessed.
+
 ## Current Checkpoint — Weekly Meal Review Storage — 2026-12-19
 
 - Added owner-scoped current-week reading using the profile time zone and a
