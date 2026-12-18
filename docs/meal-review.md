@@ -1,0 +1,14 @@
+# Weekly Meal Observations
+
+The plain service summarizes explicitly recorded meals from Monday through the
+owner-local current date. It reports the number of recorded dates and meals and
+the sum of each known nutrient. Multiple meals on a date remain separate.
+
+An empty week has unknown totals. If any meal lacks a nutrient, that nutrient's
+total remains unknown. Recorded totals do not represent complete daily intake,
+adherence, or a recommended target. Missing days are never filled with zero.
+
+The input is bounded to 350 meals and rejects dates outside the current week.
+This is a pure calculation over validated meal details. An owner-scoped weekly
+read and protected presentation remain separate future increments. The recent
+four-meal API list must not be used as the full weekly input.

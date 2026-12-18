@@ -1,5 +1,14 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Weekly Meal Summary Service — 2026-12-18
+
+- Added a pure current-week meal summary with recorded-date and meal counts,
+  bounded input, and independent unknown nutrient propagation. Missing days
+  remain unknown. No targets or plans are changed.
+- Two focused tests passed. No database, API or UI changed.
+- Next: implement an owner-scoped bounded weekly read using the saved profile
+  time zone. Do not use the four-meal recent list as a weekly data source.
+
 ## Current Checkpoint — Private Meal Form — 2026-12-18
 
 - Added profile-first `/meal-log`, account navigation, and local JavaScript
