@@ -6,7 +6,7 @@ from uuid import uuid4
 from backend.accounts import register_account
 from backend.profiles import save_profile
 from backend.services.profiles import validate_profile
-from backend.meal_logs import MealNotFound, list_recent_meal_logs, save_meal_log
+from backend.meal_logs import MealNotFound, list_recent_meal_logs, save_meal_log, read_meal_week
 import test_accounts_database as database_tests
 
 
@@ -42,3 +42,15 @@ class MealStorageTests(unittest.TestCase):
         from backend.database import Base, get_engine
         with get_engine().connect() as connection:
             self.assertEqual(compare_metadata(MigrationContext.configure(connection), Base.metadata), [])
+
+    def test_week_reads_all_owner_meals_not_recent_four(self):
+        first, second = self.owner(), self.owner()
+        now = datetime(2026, 12, 17, 12, tzinfo=timezone.utc)
+        day = now.date()
+        for _ in range(6):
+            save_meal_log(first, day, time(12), [("food-fdc-173944", 100)], now_utc=now)
+        save_meal_log(second, day, time(12), [("food-fdc-173944", 200)], now_utc=now)
+        summary = read_meal_week(first, now)
+        self.assertEqual((summary.recorded_dates, summary.recorded_meals, summary.energy_kcal), (1, 6, 534))
+        self.assertEqual(read_meal_week(second, now).energy_kcal, 178)
+        self.assertIsNone(read_meal_week(uuid4(), now))

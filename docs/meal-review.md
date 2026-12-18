@@ -9,6 +9,8 @@ total remains unknown. Recorded totals do not represent complete daily intake,
 adherence, or a recommended target. Missing days are never filled with zero.
 
 The input is bounded to 350 meals and rejects dates outside the current week.
-This is a pure calculation over validated meal details. An owner-scoped weekly
-read and protected presentation remain separate future increments. The recent
-four-meal API list must not be used as the full weekly input.
+The owner-scoped weekly read derives the local date from the saved profile and
+reads Monday through today. It holds a profile read lock while loading meals and
+portions, consistent with the write lock used by meal saves. More than 350 meals
+fails explicitly instead of returning a partial total. The recent four-meal API
+list is not used as weekly input. Protected presentation remains pending.

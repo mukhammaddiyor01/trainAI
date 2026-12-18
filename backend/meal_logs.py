@@ -10,6 +10,7 @@ from backend.catalogs import load_foods
 from backend.database import session_scope
 from backend.models import MealLog, MealLogPortion, Profile
 from backend.services.meal_logs import MealLogDetails, validate_meal_log
+from backend.services.meal_review import MAX_WEEK_MEALS, MealWeekSummary, summarize_meal_week
 
 
 class MealProfileRequired(ValueError):
@@ -70,3 +71,33 @@ def list_recent_meal_logs(user_id: UUID) -> tuple[SavedMeal, ...]:
             grouped[portion.meal_id].append((portion.food_id, portion.grams))
         return tuple(SavedMeal(meal.id, validate_meal_log(meal.local_date,
             time(*divmod(meal.local_minute, 60)), grouped[meal.id], foods, meal.local_date)) for meal in meals)
+
+
+def read_meal_week(user_id: UUID, now_utc: datetime | None = None) -> MealWeekSummary | None:
+    """Read the complete current owner-local week, failing if the bound is exceeded."""
+    if now_utc is None:
+        now_utc = datetime.now(timezone.utc)
+    if type(now_utc) is not datetime or now_utc.utcoffset() != timedelta(0):
+        raise ValueError("An aware UTC clock is required.")
+    foods = load_foods()
+    with session_scope() as session:
+        # Writers lock this profile before changing meal rows.
+        profile = session.scalar(select(Profile).where(Profile.user_id == user_id).with_for_update(read=True))
+        if profile is None:
+            return None
+        today = now_utc.astimezone(ZoneInfo(profile.timezone)).date()
+        monday = today - timedelta(days=today.weekday())
+        meals = session.scalars(select(MealLog).where(
+            MealLog.user_id == user_id, MealLog.local_date >= monday, MealLog.local_date <= today,
+        ).order_by(MealLog.local_date, MealLog.id).limit(MAX_WEEK_MEALS + 1)).all()
+        if len(meals) > MAX_WEEK_MEALS:
+            raise ValueError("The weekly meal review exceeds its supported limit.")
+        portions = session.scalars(select(MealLogPortion).where(
+            MealLogPortion.meal_id.in_([meal.id for meal in meals])
+        ).order_by(MealLogPortion.position)).all() if meals else []
+        grouped = {meal.id: [] for meal in meals}
+        for portion in portions:
+            grouped[portion.meal_id].append((portion.food_id, portion.grams))
+        details = tuple(validate_meal_log(meal.local_date, time(*divmod(meal.local_minute, 60)),
+                                         grouped[meal.id], foods, today) for meal in meals)
+        return summarize_meal_week(today, details)

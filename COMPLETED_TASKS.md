@@ -1,5 +1,14 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Weekly Meal Review Storage — 2026-12-19
+
+- Added owner-scoped current-week reading using the profile time zone and a
+  profile read lock. All recorded meals are included up to the 350-meal bound;
+  overflow fails explicitly. No recent-list truncation is used.
+- Three focused PostgreSQL tests passed, including six meals for one owner and
+  isolation from another owner. The temporary cluster was removed.
+- Next: add a guarded read-only API for the summary, then a private view.
+
 ## Current Checkpoint — Weekly Meal Summary Service — 2026-12-18
 
 - Added a pure current-week meal summary with recorded-date and meal counts,
