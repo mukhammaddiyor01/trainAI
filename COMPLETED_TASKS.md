@@ -1,5 +1,15 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Private Meal Form — 2026-12-18
+
+- Added profile-first `/meal-log`, account navigation, and local JavaScript
+  for explicit portion entry, creation and correction by meal ID.
+- The page shows the four recent meals and preserves their complete portions
+  when editing. It uses the guarded API and makes no food recommendations.
+- Two focused page tests passed in disposable PostgreSQL. Manual browser
+  interaction and the full suite were not run. The configured database was not
+  migrated. Next: verify the complete browser flow and regression suite.
+
 ## Current Checkpoint — Guarded Meal-Log API
 
 - Added authenticated meal creation, owner-scoped correction and recent reads.

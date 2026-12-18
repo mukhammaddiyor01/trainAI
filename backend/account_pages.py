@@ -29,7 +29,8 @@ from backend.services.training_preferences import MIN_SESSION_MINUTES, MAX_SESSI
 from backend.services.accounts import MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH
 from starlette.concurrency import run_in_threadpool
 from backend.config import DatabaseConfigurationError
-from backend.catalogs import load_exercises
+from backend.catalogs import load_exercises, load_foods
+from backend.meal_logs import list_recent_meal_logs
 from backend.exercise_readiness import read_exercise_readiness_inputs
 from backend.services.catalog_use import exercise_selection_blockers
 from backend.services.catalogs import InvalidCatalog
@@ -37,6 +38,32 @@ from backend.services.workout_schedule import strength_day_pairs
 from backend.routes import templates
 
 router = APIRouter()
+
+
+@router.get("/meal-log", response_class=HTMLResponse)
+async def meal_log_page(request: Request):
+    try:
+        identity = await optional_account(request)
+        if identity is None:
+            return RedirectResponse("/login", status_code=303)
+        profile = await run_in_threadpool(read_profile, identity.user_id)
+        if profile is None:
+            return RedirectResponse("/profile", status_code=303)
+        foods = await run_in_threadpool(load_foods)
+        meals = await run_in_threadpool(list_recent_meal_logs, identity.user_id)
+        today = datetime.now(timezone.utc).astimezone(ZoneInfo(profile.timezone)).date()
+    except (DatabaseConfigurationError, SQLAlchemyError, InvalidCatalog):
+        return templates.TemplateResponse(request=request, name="account.html", status_code=503,
+                                          context={"identity": None})
+    return templates.TemplateResponse(request=request, name="meal-log.html", context={
+        "foods": foods, "meals": [{"id": meal.id, "details": meal.details,
+            "record": {"local_date": meal.details.local_date.isoformat(),
+                       "local_time": meal.details.local_time.strftime("%H:%M"),
+                       "portions": [{"food_id": p.food_id, "grams": p.grams}
+                                    for p in meal.details.nutrition.portions]}} for meal in meals[:4]],
+        "today": today, "timezone": profile.timezone,
+        "saved": request.query_params.get("saved") == "1",
+    })
 
 
 @router.get("/workout-experiences", response_class=HTMLResponse)

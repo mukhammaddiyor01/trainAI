@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meal log — TrainAI</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css').path }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/auth.css').path }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/weight-log.css').path }}">
+  <script src="{{ url_for('static', path='/js/meal-log.js').path }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap"><a class="wordmark" href="/">Train<span>AI</span><i aria-hidden="true"></i></a><nav><a href="/account">Your account</a></nav></header>
+  <main id="main" class="wrap weight-page">
+    <p class="eyebrow">Your daily record</p><h1>Meal log.</h1>
+    <p class="lead">Record foods and amounts you ate using the local nutrient catalog.</p>
+    <div class="weight-layout">
+      <section class="auth-panel"><h2 id="form-title">Record a meal</h2>
+        {% if saved %}<p class="success-message" role="status">Meal saved.</p>{% endif %}
+        <p class="weight-context">Today is {{ today.isoformat() }} in {{ timezone }}.</p>
+        <form id="meal-form" action="/api/meal-logs" method="post"><fieldset>
+          <legend class="visually-hidden">Meal details</legend>
+          <label for="meal-date">Local date</label><input id="meal-date" type="date" max="{{ today.isoformat() }}" value="{{ today.isoformat() }}" required>
+          <label for="meal-time">Local time</label><input id="meal-time" type="time" required>
+          <div id="portions"></div><button type="button" id="add-portion">Add food</button>
+          <button class="button" type="submit">Save meal</button>
+          <button type="button" id="cancel-edit" hidden>Cancel editing</button>
+        </fieldset><p id="meal-message" role="status" aria-live="polite"></p></form>
+        <template id="portion-template"><div class="meal-portion">
+          <label>Food<select class="food" required><option value="">Choose food</option>{% for food in foods %}<option value="{{ food.id }}">{{ food.name }} ({{ food.preparation_state }})</option>{% endfor %}</select></label>
+          <label>Grams<input class="grams" type="number" min="0.001" max="10000" step="any" required></label>
+          <button type="button" class="remove-portion">Remove food</button>
+        </div></template>
+        <noscript>Enable JavaScript to save meals.</noscript>
+      </section>
+      <section class="weight-history"><div class="history-heading"><h2>Recent meals</h2><span>Last 4 meals</span></div>
+        {% if meals %}<ol class="weight-list">{% for meal in meals %}
+          <li><div><time>{{ meal.details.local_date.isoformat() }}</time> {{ meal.details.local_time.strftime('%H:%M') }}
+            <p>{% if meal.details.nutrition.energy_kcal is not none %}{{ '%.1f'|format(meal.details.nutrition.energy_kcal) }} kcal{% else %}Energy unknown{% endif %}</p></div>
+            <button type="button" class="edit-meal" data-id="{{ meal.id }}" data-record='{{ meal.record | tojson }}'>Edit</button>
+          </li>{% endfor %}</ol>{% else %}<div class="weight-empty"><h3>No meals recorded yet.</h3></div>{% endif %}
+      </section>
+    </div>
+    <p class="weight-scope">Manual records do not establish allergy safety or generate meal recommendations.</p>
+  </main>
+</body></html>

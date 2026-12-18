@@ -31,4 +31,12 @@ owner's meal and portions. Both require exact Origin and strict JSON up to 8192
 bytes with `local_date`, `local_time` (HH:MM), and `portions` (food_id and grams).
 `GET /api/meal-logs` returns the four most recent full meals to keep response
 size bounded. All routes require a session and reject query fields. Foreign and
-missing IDs return the same 404. A private form remains pending.
+missing IDs return the same 404.
+
+## Private form
+
+`/meal-log` requires a signed-in account and saved profile. Users choose exact
+catalog foods and gram amounts, add portions, and correct one of the four recent
+meals by ID. Local JavaScript uses POST for creation and PUT for corrections.
+The form does not recommend foods or assess allergies. Two focused page tests
+passed using disposable PostgreSQL; manual browser interaction was not verified.
