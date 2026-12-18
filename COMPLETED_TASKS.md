@@ -1,5 +1,20 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Recorded Energy Reference — 2026-12-19
+
+- Added a read-only comparison to the weekly meal review using the owner's
+  active approved calorie target version. It reports recorded energy per
+  recorded date and the signed difference from the current daily reference.
+- Missing targets or unknown energy remain explicit. The reference may cover
+  dates before approval and does not establish complete intake or adherence.
+- Full disposable PostgreSQL regression passed 305 tests; the cluster was
+  removed. The preceding meal creation → correction → weekly review browser
+  flow was verified with synthetic data. The new comparison was verified by
+  API and rendered-page tests, with two-owner isolation.
+- No configured database was accessed or migrated. Next: define a bounded
+  weekly review of workout observations and experience reports, preserving
+  missing dates and keeping plan changes separate.
+
 ## Current Checkpoint — Private Weekly Meal Review
 
 - Added profile-first `/meal-review` with recorded counts, nutrient totals,

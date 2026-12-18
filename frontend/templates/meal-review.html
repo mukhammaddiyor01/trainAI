@@ -26,6 +26,17 @@
         {% else %}<p>No meals recorded this week.</p>{% endif %}
       </div>
     </section></div>
+    <section class="review-explanation" aria-labelledby="energy-comparison">
+      <h2 id="energy-comparison">Current target reference</h2>
+      {% if comparison %}
+      <p>Approved version {{ comparison.target_version }} · {{ '%.1f'|format(comparison.current_target_kcal) }} kcal/day</p>
+      {% if comparison.recorded_average_kcal is not none %}
+      <p>Recorded energy per recorded date: {{ '%.1f'|format(comparison.recorded_average_kcal) }} kcal.</p>
+      <p>Difference from current reference: {{ '%+.1f'|format(comparison.difference_kcal) }} kcal.</p>
+      {% else %}<p>Recorded energy is unavailable for comparison.</p>{% endif %}
+      <p>The current target is a reference for this comparison, including dates before approval. Partial meal records cannot establish adherence.</p>
+      {% else %}<p>No approved calorie target is available.</p>{% endif %}
+    </section>
     {% endif %}
     <p class="review-explanation">Unrecorded meals and days remain unknown. Totals cover recorded portions only and do not establish complete intake or adherence.</p>
     <p class="review-explanation"><a href="/meal-log">Record or correct a meal</a>. This review does not change your targets or plans.</p>

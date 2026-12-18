@@ -8,9 +8,11 @@ from sqlalchemy import delete, select
 
 from backend.catalogs import load_foods
 from backend.database import session_scope
-from backend.models import MealLog, MealLogPortion, Profile
+from backend.models import CalorieTargetVersion, MealLog, MealLogPortion, Profile
 from backend.services.meal_logs import MealLogDetails, validate_meal_log
-from backend.services.meal_review import MAX_WEEK_MEALS, MealWeekSummary, summarize_meal_week
+from backend.services.meal_review import (
+    MAX_WEEK_MEALS, MealEnergyComparison, MealWeekSummary, compare_recorded_energy, summarize_meal_week,
+)
 
 
 class MealProfileRequired(ValueError):
@@ -77,7 +79,7 @@ def list_recent_meal_logs(user_id: UUID) -> tuple[SavedMeal, ...]:
             time(*divmod(meal.local_minute, 60)), grouped[meal.id], foods, meal.local_date)) for meal in meals)
 
 
-def read_meal_week(user_id: UUID, now_utc: datetime | None = None) -> MealWeekSummary | None:
+def read_meal_review(user_id: UUID, now_utc: datetime | None = None) -> tuple[MealWeekSummary, MealEnergyComparison | None] | None:
     """Read the complete current owner-local week, failing if the bound is exceeded."""
     if now_utc is None:
         now_utc = datetime.now(timezone.utc)
@@ -104,4 +106,16 @@ def read_meal_week(user_id: UUID, now_utc: datetime | None = None) -> MealWeekSu
             grouped[portion.meal_id].append((portion.food_id, portion.grams))
         details = tuple(validate_meal_log(meal.local_date, time(*divmod(meal.local_minute, 60)),
                                          grouped[meal.id], foods, today) for meal in meals)
-        return summarize_meal_week(today, details)
+        summary = summarize_meal_week(today, details)
+        target = session.scalar(select(CalorieTargetVersion).where(
+            CalorieTargetVersion.user_id == user_id, CalorieTargetVersion.status == "active",
+        ))
+        comparison = None if target is None else compare_recorded_energy(
+            summary, target.version, target.target_kcal_per_day,
+        )
+        return summary, comparison
+
+
+def read_meal_week(user_id: UUID, now_utc: datetime | None = None) -> MealWeekSummary | None:
+    review = read_meal_review(user_id, now_utc)
+    return None if review is None else review[0]

@@ -44,3 +44,17 @@ class MealReviewApiTests(unittest.TestCase):
             self.assertEqual(response.headers["cache-control"], "no-store")
             self.assertIsNone(second.get(PATH).json()["energy_kcal"])
             self.assertEqual(first.get(PATH + "?user_id=other").status_code, 422)
+            self.assertIsNone(response.json()["energy_comparison"])
+            self.assertEqual(first.put("/api/goal", json={"direction": "gain", "target_weight_kg": 75}, headers=HEADERS).status_code, 200)
+            self.assertEqual(first.put("/api/energy-preferences", json={"equation_sex": "male",
+                "activity_category": "inactive", "context": "general_adult"}, headers=HEADERS).status_code, 200)
+            proposal = first.post("/api/calorie-proposals", json={"adjustment_kcal": 100}, headers=HEADERS).json()
+            self.assertEqual(first.post(f"/api/calorie-proposals/{proposal['proposal_id']}/approve",
+                json={"confirm": True}, headers=HEADERS).status_code, 200)
+            comparison = first.get(PATH).json()["energy_comparison"]
+            self.assertEqual(comparison["target_version"], 1)
+            self.assertEqual(comparison["recorded_average_kcal"], 89)
+            self.assertAlmostEqual(comparison["difference_kcal"], 89 - comparison["current_target_kcal"])
+            self.assertIsNone(second.get(PATH).json()["energy_comparison"])
+            self.assertIn("Current target reference", client_page := first.get("/meal-review").text)
+            self.assertIn("Recorded energy per recorded date: 89.0 kcal", client_page)

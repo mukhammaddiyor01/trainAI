@@ -30,7 +30,7 @@ from backend.services.accounts import MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH
 from starlette.concurrency import run_in_threadpool
 from backend.config import DatabaseConfigurationError
 from backend.catalogs import load_exercises, load_foods
-from backend.meal_logs import list_recent_meal_logs, read_meal_week, MealReviewLimitExceeded
+from backend.meal_logs import list_recent_meal_logs, read_meal_review, MealReviewLimitExceeded
 from backend.exercise_readiness import read_exercise_readiness_inputs
 from backend.services.catalog_use import exercise_selection_blockers
 from backend.services.catalogs import InvalidCatalog
@@ -46,8 +46,8 @@ async def meal_review_page(request: Request):
         identity = await optional_account(request)
         if identity is None:
             return RedirectResponse("/login", status_code=303)
-        summary = await run_in_threadpool(read_meal_week, identity.user_id)
-        if summary is None:
+        review = await run_in_threadpool(read_meal_review, identity.user_id)
+        if review is None:
             return RedirectResponse("/profile", status_code=303)
     except MealReviewLimitExceeded:
         return templates.TemplateResponse(request=request, name="meal-review.html", status_code=409,
@@ -55,7 +55,9 @@ async def meal_review_page(request: Request):
     except (DatabaseConfigurationError, SQLAlchemyError, InvalidCatalog):
         return templates.TemplateResponse(request=request, name="account.html", status_code=503,
                                           context={"identity": None})
-    return templates.TemplateResponse(request=request, name="meal-review.html", context={"summary": summary})
+    summary, comparison = review
+    return templates.TemplateResponse(request=request, name="meal-review.html",
+                                      context={"summary": summary, "comparison": comparison})
 
 
 @router.get("/meal-log", response_class=HTMLResponse)

@@ -4,7 +4,7 @@ import unittest
 
 from backend.catalogs import load_foods
 from backend.services.meal_logs import validate_meal_log
-from backend.services.meal_review import summarize_meal_week
+from backend.services.meal_review import compare_recorded_energy, summarize_meal_week
 
 
 class MealReviewTests(unittest.TestCase):
@@ -25,3 +25,16 @@ class MealReviewTests(unittest.TestCase):
         for day in (self.today + timedelta(days=1), self.today - timedelta(days=5)):
             with self.assertRaises(ValueError):
                 summarize_meal_week(self.today, (replace(self.meal, local_date=day),))
+
+    def test_current_target_reference_uses_recorded_dates_only(self):
+        earlier = replace(self.meal, local_date=self.today - timedelta(days=1))
+        summary = summarize_meal_week(self.today, (self.meal, self.meal, earlier))
+        comparison = compare_recorded_energy(summary, 2, 2000)
+        self.assertEqual((comparison.recorded_average_kcal, comparison.difference_kcal), (133.5, -1866.5))
+        empty = compare_recorded_energy(summarize_meal_week(self.today, ()), 1, 2000)
+        self.assertIsNone(empty.difference_kcal)
+        unknown = replace(self.meal, nutrition=replace(self.meal.nutrition, energy_kcal=None))
+        self.assertIsNone(compare_recorded_energy(summarize_meal_week(self.today, (unknown,)), 1, 2000).recorded_average_kcal)
+        for version, target in ((0, 2000), (True, 2000), (1, float('nan')), (1, -1)):
+            with self.assertRaises(ValueError):
+                compare_recorded_energy(summary, version, target)
