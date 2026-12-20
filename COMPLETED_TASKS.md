@@ -1,5 +1,17 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Weekly Workout Observations — 2026-12-20
+
+- Added a plain service for current-week workout sets and explicit difficulty
+  and fatigue reports. It keeps repetitions and hold seconds separate, rejects
+  duplicate or out-of-week records, and preserves omitted versus unsure answers.
+- Workout dates and experience dates remain independent. Missing dates are
+  unknown; no adherence or plan revision is inferred. See `docs/workout-review.md`.
+- No automated tests were added or run in this increment. No database, API,
+  migration, or UI changed. Next: implement an owner-scoped complete-week read
+  using the saved profile time zone and a profile read lock, then add a guarded
+  API and private view in separate increments.
+
 ## Current Checkpoint — Recorded Energy Reference — 2026-12-19
 
 - Added a read-only comparison to the weekly meal review using the owner's
