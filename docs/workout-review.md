@@ -15,5 +15,13 @@ separately. A report without a set log does not establish a workout, and a day
 without a report remains unknown. These observations cannot establish adherence,
 readiness, technique, or a reason to revise a plan.
 
-The service has no database or HTTP dependency. A later owner-scoped read must
-load the complete local week rather than the recent 20 logs or 30 reports.
+The service has no database or HTTP dependency.
+
+## Owner-scoped weekly read
+
+`read_workout_review` derives today from the saved profile time zone and holds
+a profile read lock while loading sets and experience reports from Monday through
+today. Both write paths lock the same profile. The read covers the complete
+week and bounds rows by seven dates, the catalog size, and 20 sets per exercise.
+It fails on excess rows or incomplete set numbering. A missing profile returns
+no summary. The read does not modify stored records.

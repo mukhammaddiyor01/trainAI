@@ -1,5 +1,17 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Weekly Workout Storage — 2026-12-20
+
+- Added an owner-scoped read for the complete current local week of workout
+  sets and experience reports. It uses the profile time zone and a shared
+  profile lock, and rejects incomplete set numbering and excessive rows.
+- Four focused checks and the full disposable PostgreSQL suite passed with
+  309 tests. Checks cover separate units, missing answers, local week boundaries,
+  owner isolation, and weeks exceeding the recent log limit. The temporary
+  cluster was removed. No configured database was accessed or migrated.
+- Next: add a guarded read-only API with an explicit response schema, then a
+  private view in a separate increment.
+
 ## Current Checkpoint — Weekly Workout Observations — 2026-12-20
 
 - Added a plain service for current-week workout sets and explicit difficulty
