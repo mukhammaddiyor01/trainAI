@@ -1,0 +1,15 @@
+.workout-review .review-weeks { margin-bottom: 32px; }
+.workout-review-section { margin: 32px 0; }
+.workout-review-section h2 { font-size: 26px; letter-spacing: -.04em; margin: 0 0 12px; }
+.workout-review-section h3 { font-size: 17px; margin: 0 0 12px; }
+.workout-review-section > p { color: var(--muted); }
+.exercise-observations { list-style: none; padding: 0; margin: 16px 0; border-top: 1px solid var(--line); }
+.exercise-observations li { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.exercise-observations span { color: var(--muted); }
+.experience-counts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; max-width: 620px; }
+.experience-counts dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; margin: 0; }
+.experience-counts dd { margin: 0; font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) {
+  .exercise-observations li { grid-template-columns: 1fr; gap: 4px; }
+  .experience-counts { grid-template-columns: 1fr; gap: 20px; }
+}

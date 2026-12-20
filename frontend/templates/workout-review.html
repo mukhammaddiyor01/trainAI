@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weekly workout review — TrainAI</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css').path }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/weight-review.css').path }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/workout-review.css').path }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="/">Train<span>AI</span><i aria-hidden="true"></i></a>
+    <nav aria-label="Workout review navigation"><a href="/workout-log">Workout log</a><a href="/account">Your account</a></nav>
+  </header>
+  <main id="main" class="wrap review-page workout-review">
+    <h1>Weekly workout review.</h1>
+    <p class="lead">Your recorded sets and workout experiences from Monday through today in your saved time zone.</p>
+    {% if limit_exceeded %}
+    <p role="status">This week exceeds the supported review limit. No partial totals are shown.</p>
+    {% elif unavailable %}
+    <p role="status">Your workout review is unavailable right now. Please try again shortly.</p>
+    {% elif summary %}
+    <section class="review-weeks" aria-labelledby="week-title">
+      <div class="review-week current-week">
+        <div class="week-dates"><span>Current week</span><h2 id="week-title">{{ summary.week_start }} to {{ summary.week_end }}</h2></div>
+        <div class="week-reading">
+          {% if summary.workout_dates %}
+          <strong>{{ summary.workout_dates }} recorded {{ 'date' if summary.workout_dates == 1 else 'dates' }}</strong>
+          <p>{{ summary.exercise_records }} exercise records · {{ summary.completed_sets }} sets</p>
+          {% else %}<p>No workout sets recorded this week.</p>{% endif %}
+        </div>
+      </div>
+    </section>
+    {% if summary.exercises %}
+    <section class="workout-review-section" aria-labelledby="exercise-title">
+      <h2 id="exercise-title">Recorded exercises</h2>
+      <ul class="exercise-observations">
+        {% for exercise in summary.exercises %}
+        <li>
+          <strong>{{ exercise_names[exercise.exercise_id] }}</strong>
+          <span>{{ exercise.recorded_dates }} {{ 'date' if exercise.recorded_dates == 1 else 'dates' }} · {{ exercise.completed_sets }} sets</span>
+          <span>{% if exercise.repetitions is not none %}{{ exercise.repetitions }} repetitions{% else %}{{ exercise.hold_seconds }} seconds held{% endif %}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+    <section class="workout-review-section" aria-labelledby="experience-title">
+      <h2 id="experience-title">Workout experience</h2>
+      {% if summary.experience_dates %}
+      <p>{{ summary.experience_dates }} {{ 'date' if summary.experience_dates == 1 else 'dates' }} with a self-report.</p>
+      <div class="experience-counts">
+        {% for label, counts, omitted in [('Difficulty', difficulty_counts, summary.omitted_difficulty), ('Fatigue', fatigue_counts, summary.omitted_fatigue)] %}
+        <div><h3>{{ label }}</h3><dl>
+          {% for choice, count in counts.items() %}<dt>{{ choice|capitalize }}</dt><dd>{{ count }}</dd>{% endfor %}
+          <dt>Omitted</dt><dd>{{ omitted }}</dd>
+        </dl></div>
+        {% endfor %}
+      </div>
+      {% else %}<p>No workout experience reports recorded this week.</p>{% endif %}
+    </section>
+    {% endif %}
+    <p class="review-explanation">Unrecorded dates remain unknown. Experience reports and exercise sets are recorded independently. These observations cannot establish adherence or readiness.</p>
+    <p class="review-explanation"><a href="/workout-log">Record or correct sets</a> · <a href="/workout-experiences">Record workout experience</a></p>
+  </main>
+</body>
+</html>

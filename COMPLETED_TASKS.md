@@ -1,5 +1,16 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Private Weekly Workout Review — 2026-12-20
+
+- Added the authenticated, profile-first `/workout-review` page and account
+  navigation. It shows recorded sets, exercise units and independent experience
+  reports with explicit empty, omitted and unavailable states.
+- Three focused page checks and the full disposable PostgreSQL suite passed
+  with 315 tests. The temporary cluster was removed. Authenticated browser
+  rendering was not manually verified. No configured database was accessed.
+- Next: review the documented product scope for the next bounded feature and
+  keep observations separate from any future plan changes.
+
 ## Current Checkpoint — Weekly Workout API — 2026-12-20
 
 - Added read-only `/api/workout-review` with session ownership, query rejection,

@@ -34,3 +34,11 @@ units and explicit difficulty and fatigue counts. Missing profiles return 404,
 excess rows return 409, and invalid stored observations return a generic 503.
 The owner comes from the session. Existing response size, rate, and private
 response controls apply. The endpoint performs no writes.
+
+## Private review page
+
+`/workout-review` requires a signed-in account and saved profile. It displays
+the current local week's recorded dates, sets, exercise units and independent
+experience reports. Empty weeks and omitted answers remain explicit. Excess
+rows produce a 409 without partial totals, and invalid or unavailable storage
+produces a generic 503. Links lead to the existing logging pages.
