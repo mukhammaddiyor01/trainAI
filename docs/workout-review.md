@@ -25,3 +25,12 @@ today. Both write paths lock the same profile. The read covers the complete
 week and bounds rows by seven dates, the catalog size, and 20 sets per exercise.
 It fails on excess rows or incomplete set numbering. A missing profile returns
 no summary. The read does not modify stored records.
+
+## Protected API
+
+`GET /api/workout-review` requires a signed-in session and a saved profile.
+It rejects query parameters and returns the bounded summary with per-exercise
+units and explicit difficulty and fatigue counts. Missing profiles return 404,
+excess rows return 409, and invalid stored observations return a generic 503.
+The owner comes from the session. Existing response size, rate, and private
+response controls apply. The endpoint performs no writes.

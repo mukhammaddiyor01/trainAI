@@ -1,5 +1,15 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Weekly Workout API — 2026-12-20
+
+- Added read-only `/api/workout-review` with session ownership, query rejection,
+  bounded response schemas, and explicit missing-profile and storage error states.
+- Three focused API checks and the full disposable PostgreSQL suite passed with
+  312 tests. Checks cover isolation, empty weeks, response fields, and redacted
+  errors. The temporary cluster was removed. No configured database was accessed.
+- Next: add the private profile-first weekly workout review page using the API
+  summary and existing visual patterns.
+
 ## Current Checkpoint — Weekly Workout Storage — 2026-12-20
 
 - Added an owner-scoped read for the complete current local week of workout

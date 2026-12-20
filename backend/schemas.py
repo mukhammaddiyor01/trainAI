@@ -114,6 +114,46 @@ class MealEnergyComparisonResponse(BaseModel):
     difference_kcal: float | None = Field(allow_inf_nan=False)
 
 
+class ExerciseWeekResponse(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
+    exercise_id: str = Field(min_length=1, max_length=80, pattern=r"^[a-z0-9_-]+$")
+    recorded_dates: int = Field(ge=1, le=7)
+    completed_sets: int = Field(ge=1, le=140)
+    repetitions: int | None = Field(ge=1, le=14000)
+    hold_seconds: int | None = Field(ge=1, le=84000)
+
+
+class DifficultyCountsResponse(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
+    easy: int = Field(ge=0, le=7)
+    moderate: int = Field(ge=0, le=7)
+    hard: int = Field(ge=0, le=7)
+    unsure: int = Field(ge=0, le=7)
+
+
+class FatigueCountsResponse(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
+    low: int = Field(ge=0, le=7)
+    moderate: int = Field(ge=0, le=7)
+    high: int = Field(ge=0, le=7)
+    unsure: int = Field(ge=0, le=7)
+
+
+class WorkoutWeekResponse(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
+    week_start: date
+    week_end: date
+    workout_dates: int = Field(ge=0, le=7)
+    exercise_records: int = Field(ge=0, le=49)
+    completed_sets: int = Field(ge=0, le=980)
+    exercises: list[ExerciseWeekResponse] = Field(max_length=7)
+    experience_dates: int = Field(ge=0, le=7)
+    difficulty_counts: DifficultyCountsResponse
+    fatigue_counts: FatigueCountsResponse
+    omitted_difficulty: int = Field(ge=0, le=7)
+    omitted_fatigue: int = Field(ge=0, le=7)
+
+
 class MealWeekResponse(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
     week_start: date
