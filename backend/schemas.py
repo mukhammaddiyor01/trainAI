@@ -118,6 +118,27 @@ class SleepWeekResponse(BaseModel):
     average_minutes: float | None = Field(ge=0, le=1440, allow_inf_nan=False)
 
 
+class DateCoverageResponse(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
+
+    recorded_dates: int = Field(ge=0, le=7)
+    unrecorded_dates: int = Field(ge=0, le=7)
+
+
+class WeeklyEvidenceResponse(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
+
+    week_start: date
+    through_date: date
+    elapsed_dates: int = Field(ge=1, le=7)
+    weight: DateCoverageResponse
+    meal: DateCoverageResponse
+    workout: DateCoverageResponse
+    experience: DateCoverageResponse
+    sleep: DateCoverageResponse
+    observed_weight_change_kg: float | None = Field(ge=-480, le=480, allow_inf_nan=False)
+
+
 class MealEnergyComparisonResponse(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
     target_version: int = Field(ge=1)

@@ -68,8 +68,9 @@ The private [weekly meal review](docs/meal-review.md) shows recorded totals
 and missing nutrient values without inferring complete intake.
 [Weekly sleep review](docs/sleep-logging.md) shows duration averages across
 recorded dates and counts elapsed dates without entries.
-Fitness planning, other daily logs, broader weekly review,
-AI inference, training, and camera tracking are not implemented yet.
+[Weekly review](docs/weekly-review.md) combines recorded-date coverage across
+weight, meals, workouts, experience, and sleep.
+Fitness planning, AI inference, training, and camera tracking remain future work.
 
 ## Local setup
 

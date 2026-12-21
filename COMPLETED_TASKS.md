@@ -1,5 +1,19 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Combined Weekly Review
+
+- Added `/weekly-review` and guarded `/api/weekly-evidence` for owner-scoped
+  coverage of weight, meals, workout sets, experience reports, and sleep.
+- Counts distinct dates through today and shows a weight difference only with
+  two or more measurements. Missing dates remain unknown. The review makes no
+  plan changes.
+- The full disposable PostgreSQL suite passed 319 tests. New checks cover
+  date boundaries, duplicates, empty observations, owner isolation, multiple
+  records on one date, and page rendering. The temporary cluster was removed.
+  Manual browser verification was not performed. No configured database was used.
+- Next: define the plan version and approval boundary before implementing
+  proposals for changes to an actual weekly plan.
+
 ## Current Checkpoint — Weekly Sleep Review
 
 - Added a current local week sleep summary, owner-scoped read, guarded API,

@@ -32,6 +32,7 @@ from backend.config import DatabaseConfigurationError
 from backend.catalogs import load_exercises, load_foods
 from backend.meal_logs import list_recent_meal_logs, read_meal_review, MealReviewLimitExceeded
 from backend.workout_reviews import read_workout_review, WorkoutReviewLimitExceeded
+from backend.weekly_evidence import read_weekly_evidence
 from backend.services.exercise_prescriptions import REVIEWED_IDENTITIES
 from backend.exercise_readiness import read_exercise_readiness_inputs
 from backend.services.catalog_use import exercise_selection_blockers
@@ -40,6 +41,21 @@ from backend.services.workout_schedule import strength_day_pairs
 from backend.routes import templates
 
 router = APIRouter()
+
+
+@router.get("/weekly-review", response_class=HTMLResponse)
+async def weekly_review_page(request: Request):
+    try:
+        identity = await optional_account(request)
+        if identity is None:
+            return RedirectResponse("/login", status_code=303)
+        summary = await run_in_threadpool(read_weekly_evidence, identity.user_id)
+        if summary is None:
+            return RedirectResponse("/profile", status_code=303)
+    except (DatabaseConfigurationError, SQLAlchemyError, ValueError):
+        return templates.TemplateResponse(request=request, name="weekly-review.html", status_code=503,
+                                          context={"summary": None})
+    return templates.TemplateResponse(request=request, name="weekly-review.html", context={"summary": summary})
 
 
 @router.get("/sleep-review", response_class=HTMLResponse)

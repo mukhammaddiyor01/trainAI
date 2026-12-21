@@ -50,6 +50,7 @@ from backend.weight_entries import WeightProfileRequired
 from backend.sleep_entries import SleepProfileRequired
 from backend.sleep_entry_routes import router as sleep_entry_router
 from backend.sleep_review_routes import router as sleep_review_router
+from backend.weekly_evidence_routes import router as weekly_evidence_router
 from backend.workout_log_entries import WorkoutLogProfileRequired
 from backend.workout_log_routes import router as workout_log_router
 from backend.workout_experiences import WorkoutExperienceProfileRequired
@@ -151,6 +152,7 @@ def create_app() -> FastAPI:
     app.include_router(weight_entry_router)
     app.include_router(sleep_entry_router)
     app.include_router(sleep_review_router)
+    app.include_router(weekly_evidence_router)
     app.include_router(workout_log_router)
     app.include_router(meal_log_router)
     app.include_router(meal_review_router)

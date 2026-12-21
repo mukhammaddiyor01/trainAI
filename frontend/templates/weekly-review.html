@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weekly review — TrainAI</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css').path }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/weight-review.css').path }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap"><a class="wordmark" href="/">Train<span>AI</span><i aria-hidden="true"></i></a><nav aria-label="Weekly review navigation"><a href="/account">Your account</a></nav></header>
+  <main id="main" class="wrap review-page">
+    <h1>Weekly review.</h1>
+    <p class="lead">See which days have observations in your saved time zone.</p>
+    {% if summary %}
+    <section aria-labelledby="week-title">
+      <h2 id="week-title">{{ summary.week_start }} to {{ summary.through_date }}</h2>
+      <p>{{ summary.elapsed_dates }} elapsed {{ 'date' if summary.elapsed_dates == 1 else 'dates' }}</p>
+      <ul class="review-weeks" aria-label="Observation coverage">
+        {% for label, coverage, link in [('Weight', summary.weight, '/weight-review'), ('Meals', summary.meal, '/meal-review'), ('Workout sets', summary.workout, '/workout-review'), ('Workout experience', summary.experience, '/workout-experiences'), ('Sleep', summary.sleep, '/sleep-review')] %}
+        <li class="review-week">
+          <div class="week-dates"><h3>{{ label }}</h3><a href="{{ link }}">View {{ label|lower }}</a></div>
+          <div class="week-reading"><strong>{{ coverage.recorded_dates }} / {{ summary.elapsed_dates }}</strong><span>{{ coverage.unrecorded_dates }} dates without a record</span></div>
+        </li>
+        {% endfor %}
+      </ul>
+      <p class="review-explanation">{% if summary.observed_weight_change_kg is not none %}Observed weight change between the first and last recorded dates: {{ '%+g'|format(summary.observed_weight_change_kg) }} kg.{% else %}At least two weight dates are needed to show an observed change.{% endif %}</p>
+    </section>
+    {% else %}<p role="status">Your weekly review is unavailable right now. Please try again shortly.</p>{% endif %}
+    <p class="review-explanation">Missing records remain unknown. A recorded date does not establish complete intake, workout adherence, or recovery. This summary does not change your plan.</p>
+  </main>
+</body>
+</html>
