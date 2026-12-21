@@ -28,3 +28,15 @@ and exact Origin, and corrects an existing date atomically. `GET` returns at mos
 parameters. The profile-first `/sleep-log` page uses separate hours and minutes
 inputs, shows recent entries, and supports explicit correction. No other saved
 profile, target, or plan record changes.
+## Current-week review
+
+The read-only `/api/sleep-review` and private `/sleep-review` page summarize
+Monday through today in the saved profile time zone. The owner-scoped read
+holds the profile read lock while loading at most eight rows to detect an
+invalid week. The service rejects duplicate, future and out-of-week dates.
+Recorded zero minutes count as an observation. Missing dates remain unknown;
+the total and average are null when no dates are recorded. Unrecorded counts
+cover elapsed dates only. Duration does not establish sleep quality or recovery.
+
+The API requires a session and saved profile, rejects query fields, and returns
+only the bounded week summary. Existing request and response limits apply.

@@ -11,6 +11,7 @@ from backend.database import session_scope
 from backend.models import Profile, SleepEntry
 from backend.services.profiles import validate_profile
 from backend.services.sleep_entries import InvalidSleepEntry, SleepEntryDetails, validate_sleep_entry
+from backend.services.sleep_review import SleepWeekSummary, summarize_sleep_week
 
 
 MAX_RECENT_SLEEP_ENTRIES = 30
@@ -54,3 +55,21 @@ def list_recent_sleep_entries(user_id: UUID) -> tuple[SleepEntryDetails, ...]:
                                .order_by(SleepEntry.local_date.desc())
                                .limit(MAX_RECENT_SLEEP_ENTRIES)).all()
         return tuple(SleepEntryDetails(row.local_date, row.sleep_minutes) for row in rows)
+
+
+def read_sleep_review(user_id: UUID, now_utc: datetime | None = None) -> SleepWeekSummary | None:
+    """Read the complete current local week while holding the profile read lock."""
+    if now_utc is None:
+        now_utc = datetime.now(timezone.utc)
+    if type(now_utc) is not datetime or now_utc.utcoffset() != timedelta(0):
+        raise ValueError("An aware UTC clock value is required.")
+    with session_scope() as session:
+        profile = session.scalar(select(Profile).where(Profile.user_id == user_id).with_for_update(read=True))
+        if profile is None:
+            return None
+        today = now_utc.astimezone(ZoneInfo(profile.timezone)).date()
+        monday = today - timedelta(days=today.weekday())
+        rows = session.execute(select(SleepEntry.local_date, SleepEntry.sleep_minutes).where(
+            SleepEntry.user_id == user_id, SleepEntry.local_date >= monday, SleepEntry.local_date <= today,
+        ).order_by(SleepEntry.local_date).limit(8)).all()
+        return summarize_sleep_week(today, tuple(SleepEntryDetails(row.local_date, row.sleep_minutes) for row in rows))

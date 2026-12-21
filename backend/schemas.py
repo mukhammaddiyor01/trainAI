@@ -106,6 +106,18 @@ class SleepEntryListResponse(BaseModel):
     items: list[SleepEntryResponse] = Field(max_length=30)
 
 
+class SleepWeekResponse(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
+
+    week_start: date
+    week_end: date
+    through_date: date
+    recorded_dates: int = Field(ge=0, le=7)
+    unrecorded_dates: int = Field(ge=0, le=7)
+    total_minutes: int | None = Field(ge=0, le=10080)
+    average_minutes: float | None = Field(ge=0, le=1440, allow_inf_nan=False)
+
+
 class MealEnergyComparisonResponse(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid", hide_input_in_errors=True)
     target_version: int = Field(ge=1)

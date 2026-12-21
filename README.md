@@ -66,6 +66,8 @@ owner-scoped correction. Migration 0016 is required. The private `/meal-log`
 form supports manual entry and correction of recent meals.
 The private [weekly meal review](docs/meal-review.md) shows recorded totals
 and missing nutrient values without inferring complete intake.
+[Weekly sleep review](docs/sleep-logging.md) shows duration averages across
+recorded dates and counts elapsed dates without entries.
 Fitness planning, other daily logs, broader weekly review,
 AI inference, training, and camera tracking are not implemented yet.
 

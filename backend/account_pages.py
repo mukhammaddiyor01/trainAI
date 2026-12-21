@@ -9,7 +9,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from backend.guards import optional_account
 from backend.profiles import read_profile
 from backend.weight_entries import list_recent_weight_entries, read_weight_review
-from backend.sleep_entries import list_recent_sleep_entries
+from backend.sleep_entries import list_recent_sleep_entries, read_sleep_review
 from backend.workout_log_entries import list_recent_workout_logs
 from backend.workout_experiences import list_recent_workout_experiences
 from backend.services.workout_experiences import DIFFICULTY_CHOICES, FATIGUE_CHOICES
@@ -40,6 +40,21 @@ from backend.services.workout_schedule import strength_day_pairs
 from backend.routes import templates
 
 router = APIRouter()
+
+
+@router.get("/sleep-review", response_class=HTMLResponse)
+async def sleep_review_page(request: Request):
+    try:
+        identity = await optional_account(request)
+        if identity is None:
+            return RedirectResponse("/login", status_code=303)
+        summary = await run_in_threadpool(read_sleep_review, identity.user_id)
+        if summary is None:
+            return RedirectResponse("/profile", status_code=303)
+    except (DatabaseConfigurationError, SQLAlchemyError, ValueError):
+        return templates.TemplateResponse(request=request, name="sleep-review.html", status_code=503,
+                                          context={"summary": None})
+    return templates.TemplateResponse(request=request, name="sleep-review.html", context={"summary": summary})
 
 
 @router.get("/workout-review", response_class=HTMLResponse)

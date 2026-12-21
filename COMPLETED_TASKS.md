@@ -1,5 +1,16 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Weekly Sleep Review
+
+- Added a current local week sleep summary, owner-scoped read, guarded API,
+  and private page linked from the account view.
+- The summary counts elapsed dates and averages explicit durations only.
+  Missing dates and zero-minute entries remain distinct.
+- Automated tests and browser verification were not run for this increment.
+  No configured database was accessed or migrated.
+- Next: define a combined weekly evidence summary using the existing observations
+  before proposing any plan changes.
+
 ## Current Checkpoint — Private Weekly Workout Review — 2026-12-20
 
 - Added the authenticated, profile-first `/workout-review` page and account
