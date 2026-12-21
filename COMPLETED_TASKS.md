@@ -1,5 +1,19 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Plan Version Approval Rules
+
+- Added a plain Python approval decision service for weekly plan proposals.
+  It requires confirmation, rejects changed source snapshots and base versions,
+  and returns the original version on an approved retry.
+- Added unit coverage for initial and replacement versions, stale inputs,
+  ownership mismatches, inconsistent state, and retries after supersession.
+- Five focused checks and the full disposable PostgreSQL suite passed with
+  324 tests. The temporary cluster was removed.
+- The plan content validator, persistence transaction, API, and UI remain to be
+  implemented. The service makes no database changes. See `docs/plan-versions.md`.
+- Next: define the validated weekly plan content and source snapshot contract
+  using the existing exercise and food review gates.
+
 ## Current Checkpoint — Combined Weekly Review
 
 - Added `/weekly-review` and guarded `/api/weekly-evidence` for owner-scoped
