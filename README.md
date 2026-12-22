@@ -71,7 +71,7 @@ recorded dates and counts elapsed dates without entries.
 [Weekly review](docs/weekly-review.md) combines recorded-date coverage across
 weight, meals, workouts, experience, and sleep.
 [Plan version rules](docs/plan-versions.md) define explicit approval, stale
-proposal rejection, and retry behavior in the plain Python service.
+proposal rejection, retry behavior, and the server's source snapshot format.
 Fitness planning, AI inference, training, and camera tracking remain future work.
 
 ## Local setup

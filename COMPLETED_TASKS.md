@@ -1,5 +1,17 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Weekly Plan Source Snapshot
+
+- Added plain Python validation and a deterministic source digest for weekly
+  plan proposals. It covers owner identity, validated profile and preferences,
+  target reference, catalog records, and selection review results.
+- The active calorie target must match the current calculation inputs and
+  preview policy. Catalog order does not affect the digest.
+- Automated tests were not added or run for this increment. The service has no
+  storage or API. See `docs/plan-versions.md` for the snapshot contract.
+- Next: implement validation of explicit weekly plan content using reviewed
+  exercise doses, recovery, food composition, and schedule constraints.
+
 ## Current Checkpoint — Plan Version Approval Rules
 
 - Added a plain Python approval decision service for weekly plan proposals.

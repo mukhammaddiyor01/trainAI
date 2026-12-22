@@ -33,3 +33,24 @@ deactivated without a replacement under the current numbering contract.
 The service currently has no storage or API. Exercise suitability, dosage,
 food composition, and allergy checks still require reviewed evidence before
 weekly plan content can be generated or approved.
+
+## Source snapshot
+
+`plan_source_snapshot` validates the current profile, goal, training and food
+preferences, energy choices, movement report, optional capability reports,
+and catalog records. It requires an active calorie target belonging to the
+same owner. The target's saved calculation inputs and recomputed preview
+must match the current inputs and policy versions.
+
+The service hashes a canonical JSON representation of the validated values,
+owner, target reference, catalog records, exercise review results, and food
+review results. Catalogs are ordered by ID and preference selections use their
+normalized order. The format identifier is `weekly-plan-sources-v1`. Changes
+to any included source invalidate a pending proposal. The server must load
+the inputs from owner-scoped storage and compute the digest locally. The digest
+does not establish that a plan is eligible for approval.
+
+The plan content validator must still verify exact exercise doses, recovery,
+food composition, dietary restrictions, portions, and schedule constraints.
+The current catalog blocks automatic selection. A future change to snapshot
+semantics must introduce a new format version.
