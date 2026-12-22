@@ -72,6 +72,8 @@ recorded dates and counts elapsed dates without entries.
 weight, meals, workouts, experience, and sleep.
 [Plan version rules](docs/plan-versions.md) define explicit approval, stale
 proposal rejection, retry behavior, and the server's source snapshot format.
+The weekly content review checks draft structure, schedules, catalog selections,
+and nutrient totals while reporting unresolved selection blockers.
 Fitness planning, AI inference, training, and camera tracking remain future work.
 
 ## Local setup

@@ -54,3 +54,22 @@ The plan content validator must still verify exact exercise doses, recovery,
 food composition, dietary restrictions, portions, and schedule constraints.
 The current catalog blocks automatic selection. A future change to snapshot
 semantics must introduce a new format version.
+
+## Weekly content review
+
+`review_weekly_plan_content` accepts an explicit seven-day draft. It checks
+the two strength days against saved availability and recovery spacing,
+requires one meal at each saved local time, and validates catalog IDs and
+portion bounds. Exercise sets, repetitions or hold seconds, rest, and recovery
+must use supported values. The minimum known duration must fit the session;
+movement time for repetitions and transitions are not included in that bound.
+
+The review reports selection blockers and daily nutrient totals, preserving
+unknown values. It compares a proposed dose with the exact reviewed candidate
+where one exists. The current catalog still has unresolved selection blockers.
+The normalized draft receives a digest using `weekly-plan-content-v1`.
+
+Approval also requires a reviewed policy for session duration and nutritional
+target alignment, plus resolution of exercise and food selection blockers.
+Those policies and the persistence transaction remain future work. The review
+does not establish a complete or suitable prescription.

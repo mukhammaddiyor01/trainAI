@@ -51,6 +51,33 @@ class PlanSourceSnapshot:
     digest: str
 
 
+def validated_plan_catalogs(
+    exercises: tuple[ExerciseDetails, ...], foods: tuple[FoodDetails, ...],
+) -> tuple[tuple[ExerciseDetails, ...], tuple[FoodDetails, ...]]:
+    """Revalidate catalog values before using them in a plan or its fingerprint."""
+    def catalog_rows(items, item_type):
+        if type(items) is not tuple or not 1 <= len(items) <= 1000 or any(type(item) is not item_type for item in items):
+            raise ValueError("Provide a bounded validated catalog.")
+        if any(type(item.id) is not str for item in items) or len({item.id for item in items}) != len(items):
+            raise ValueError("Catalog IDs must be unique.")
+        if item_type is ExerciseDetails:
+            items = tuple(validate_exercise(asdict(item)) for item in items)
+        else:
+            validated = []
+            for item in items:
+                record = asdict(item)
+                nutrients = [{"id": key, "unit": unit, "amount": record.pop(field)} for key, unit, field in (
+                    (1008, "kcal", "energy_kcal"), (1003, "g", "protein_g"),
+                    (1004, "g", "fat_g"), (1005, "g", "carbohydrate_g"),
+                )]
+                record.update(basis_g=100, nutrients=nutrients)
+                validated.append(validate_food(record))
+            items = tuple(validated)
+        return tuple(sorted(items, key=lambda item: item.id))
+
+    return catalog_rows(exercises, ExerciseDetails), catalog_rows(foods, FoodDetails)
+
+
 def plan_source_snapshot(
     owner_id: UUID, profile: ProfileDetails, goal: GoalDetails, training: TrainingPreferencesDetails,
     food: FoodPreferencesDetails, energy: EnergyPreferencesDetails, movement: MovementLimitationsDetails,
@@ -98,28 +125,7 @@ def plan_source_snapshot(
             or target.energy_method_version != preview.energy_method_version or target.policy_version != preview.policy_version):
         raise ValueError("The active calorie target needs review against the current inputs.")
 
-    def catalog_rows(items, item_type):
-        if type(items) is not tuple or not 1 <= len(items) <= 1000 or any(type(item) is not item_type for item in items):
-            raise ValueError("Provide a bounded validated catalog.")
-        if any(type(item.id) is not str for item in items) or len({item.id for item in items}) != len(items):
-            raise ValueError("Catalog IDs must be unique.")
-        if item_type is ExerciseDetails:
-            items = tuple(validate_exercise(asdict(item)) for item in items)
-        else:
-            validated = []
-            for item in items:
-                record = asdict(item)
-                nutrients = [{"id": key, "unit": unit, "amount": record.pop(field)} for key, unit, field in (
-                    (1008, "kcal", "energy_kcal"), (1003, "g", "protein_g"),
-                    (1004, "g", "fat_g"), (1005, "g", "carbohydrate_g"),
-                )]
-                record.update(basis_g=100, nutrients=nutrients)
-                validated.append(validate_food(record))
-            items = tuple(validated)
-        return tuple(sorted(items, key=lambda item: item.id))
-
-    exercises = catalog_rows(exercises, ExerciseDetails)
-    foods = catalog_rows(foods, FoodDetails)
+    exercises, foods = validated_plan_catalogs(exercises, foods)
     exercise_reviews = []
     for exercise in exercises:
         dose = reviewed_exercise_dose(exercise)

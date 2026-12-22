@@ -1,5 +1,19 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Weekly Plan Content Review
+
+- Added a plain service to review seven-day drafts, available strength days,
+  meal times, catalog IDs, portion bounds, and exercise dose candidates.
+- The review returns a normalized content digest, daily nutrient totals, and
+  selection blockers. Current catalog entries remain blocked from selection.
+- Source and content checks passed in the full disposable PostgreSQL run
+  with 327 tests. The temporary cluster was removed. No configured database
+  was accessed.
+- Session duration beyond the known minimum and nutrition target alignment
+  still need reviewed policies. No plan can be approved through this service.
+- Next: define and implement the remaining plan readiness checks before
+  storing proposals and versions.
+
 ## Current Checkpoint — Weekly Plan Source Snapshot
 
 - Added plain Python validation and a deterministic source digest for weekly
