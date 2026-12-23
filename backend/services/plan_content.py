@@ -67,11 +67,24 @@ class DailyPlanNutrition:
 
 
 @dataclass(frozen=True)
+class SessionTiming:
+    weekday: int
+    available_seconds: int
+    known_seconds: int
+    has_untimed_repetitions: bool
+
+    @property
+    def seconds_after_known_work(self) -> int:
+        return self.available_seconds - self.known_seconds
+
+
+@dataclass(frozen=True)
 class PlanContentReview:
     days: tuple[PlannedDay, ...]
     digest: str
     selection_issues: tuple[PlanContentIssue, ...]
     daily_nutrition: tuple[DailyPlanNutrition, ...]
+    session_timing: tuple[SessionTiming, ...]
 
 
 def review_weekly_plan_content(
@@ -105,12 +118,14 @@ def review_weekly_plan_content(
 
     issues = []
     nutrition = []
+    timing = []
     normalized = []
     for day in ordered:
         if len(day.exercises) > len(exercises):
             raise ValueError("A day contains too many exercises.")
         exercise_ids = set()
         minimum_session_seconds = 0
+        has_untimed_repetitions = False
         for entry in day.exercises:
             if type(entry) is not PlannedExercise:
                 raise ValueError("Provide valid planned exercises.")
@@ -130,6 +145,8 @@ def review_weekly_plan_content(
             elif (entry.hold_seconds is not None or type(entry.repetitions) is not int
                     or not 1 <= entry.repetitions <= MAX_REPETITIONS_PER_SET):
                 raise ValueError("Dynamic exercises require bounded repetitions.")
+            if exercise.force != "static":
+                has_untimed_repetitions = True
             minimum_session_seconds += (entry.sets - 1) * entry.rest_seconds
             if minimum_session_seconds > training.session_minutes * 60:
                 raise ValueError("The exercises exceed the available session duration.")
@@ -143,6 +160,10 @@ def review_weekly_plan_content(
                 dose.sets, None, dose.hold_seconds, dose.rest_seconds, dose.recovery,
             ):
                 issues.append(PlanContentIssue(day.weekday, exercise.id, "dose_mismatch"))
+
+        if day.exercises:
+            timing.append(SessionTiming(day.weekday, training.session_minutes * 60,
+                                        minimum_session_seconds, has_untimed_repetitions))
 
         if len(day.meals) != len(food.meal_times) or any(type(meal) is not PlannedMeal for meal in day.meals):
             raise ValueError("Provide one meal for each saved meal time.")
@@ -177,4 +198,5 @@ def review_weekly_plan_content(
 
     payload = {"format": PLAN_CONTENT_FORMAT, "days": [asdict(day) for day in normalized]}
     encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
-    return PlanContentReview(tuple(normalized), sha256(encoded).hexdigest(), tuple(dict.fromkeys(issues)), tuple(nutrition))
+    return PlanContentReview(tuple(normalized), sha256(encoded).hexdigest(), tuple(dict.fromkeys(issues)),
+                             tuple(nutrition), tuple(timing))

@@ -64,6 +64,11 @@ portion bounds. Exercise sets, repetitions or hold seconds, rest, and recovery
 must use supported values. The minimum known duration must fit the session;
 movement time for repetitions and transitions are not included in that bound.
 
+For each workout day the review reports available seconds, known seconds from
+holds and between-set rests, and whether repetitions remain untimed. The
+difference is time remaining after known work. It does not measure transitions,
+warm-up, or other activity, even when all exercises use timed holds.
+
 The review reports selection blockers and daily nutrient totals, preserving
 unknown values. It compares a proposed dose with the exact reviewed candidate
 where one exists. The current catalog still has unresolved selection blockers.
@@ -79,7 +84,8 @@ does not establish a complete or suitable prescription.
 `review_plan_readiness` validates the source snapshot and reviews the draft
 against those same inputs. It returns the source and content digests, daily
 planned energy differences from the active target, and the selection issues.
-Missing nutrient values remain unknown. A stale calorie target raises an error.
+The review also returns the per-workout-day timing bounds. Missing nutrient
+values remain unknown. A stale calorie target raises an error.
 
 The current review reports `session_duration_policy_unreviewed` and
 `nutrition_target_policy_unreviewed`. Full session timing and an acceptable

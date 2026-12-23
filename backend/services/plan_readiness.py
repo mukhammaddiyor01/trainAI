@@ -9,7 +9,7 @@ from backend.services.energy_preferences import EnergyPreferencesDetails
 from backend.services.food_preferences import FoodPreferencesDetails
 from backend.services.goals import GoalDetails
 from backend.services.movement_limitations import MovementLimitationsDetails
-from backend.services.plan_content import PlannedDay, review_weekly_plan_content
+from backend.services.plan_content import PlannedDay, SessionTiming, review_weekly_plan_content
 from backend.services.plan_sources import PlanTargetReference, plan_source_snapshot
 from backend.services.plank_capability import PlankCapabilityDetails
 from backend.services.profiles import ProfileDetails
@@ -35,6 +35,7 @@ class PlanReadinessReview:
     source_digest: str
     content_digest: str
     energy_differences: tuple[DailyEnergyDifference, ...]
+    session_timing: tuple[SessionTiming, ...]
     issues: tuple[ReadinessIssue, ...]
 
     @property
@@ -65,4 +66,4 @@ def review_plan_readiness(
     # an acceptable difference from the daily energy target.
     issues.append(ReadinessIssue("session_duration_policy_unreviewed"))
     issues.append(ReadinessIssue("nutrition_target_policy_unreviewed"))
-    return PlanReadinessReview(source.digest, content.digest, tuple(differences), tuple(issues))
+    return PlanReadinessReview(source.digest, content.digest, tuple(differences), content.session_timing, tuple(issues))

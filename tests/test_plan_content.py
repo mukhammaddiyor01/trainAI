@@ -68,6 +68,26 @@ class PlanContentTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.review(adjacent)
 
+    def test_session_timing_distinguishes_holds_rest_and_untimed_repetitions(self):
+        result = self.review(self.days)
+        self.assertEqual(tuple(item.weekday for item in result.session_timing), (1, 3))
+        first = result.session_timing[0]
+        self.assertEqual((first.available_seconds, first.known_seconds, first.seconds_after_known_work),
+                         (1800, 60, 1740))
+        self.assertFalse(first.has_untimed_repetitions)
+
+        squat = PlannedExercise("exercise-bodyweight-squat", 3, 8, None, 45, "non_consecutive_days")
+        mixed = replace(self.days[0], exercises=(*self.days[0].exercises, squat))
+        timing = self.review((mixed, *self.days[1:])).session_timing[0]
+        self.assertEqual(timing.known_seconds, 150)
+        self.assertTrue(timing.has_untimed_repetitions)
+        self.assertEqual(timing.seconds_after_known_work, 1650)
+
+    def test_known_session_duration_cannot_exceed_available_time(self):
+        too_long = replace(self.days[0].exercises[0], sets=20, hold_seconds=100, rest_seconds=30)
+        with self.assertRaisesRegex(ValueError, "exceed the available session duration"):
+            self.review((replace(self.days[0], exercises=(too_long,)), *self.days[1:]))
+
     def test_source_fingerprint_and_target_consistency(self):
         source = self.snapshot()
         self.assertEqual(source.digest, self.snapshot(exercises=tuple(reversed(self.exercises)),
@@ -86,6 +106,7 @@ class PlanContentTests(unittest.TestCase):
         self.assertEqual(result.source_digest, self.snapshot().digest)
         self.assertEqual(result.content_digest, self.review(self.days).digest)
         self.assertFalse(result.ready_for_proposal)
+        self.assertEqual(result.session_timing, self.review(self.days).session_timing)
         self.assertEqual(result.energy_differences[0].difference_kcal, 89 - self.target.kcal_per_day)
         codes = {issue.code for issue in result.issues}
         self.assertIn("composition_unreviewed", codes)

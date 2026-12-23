@@ -1,5 +1,15 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Session Timing Bounds
+
+- Added per-workout-day timing results to content and readiness reviews.
+  Known seconds include static holds and between-set rest. Dynamic repetitions
+  remain untimed, and the remaining seconds do not establish full duration.
+- Seven focused checks and all 331 disposable PostgreSQL tests passed.
+  The temporary cluster was removed. No configured database was accessed.
+- No proposal, API, or plan is stored. Next: review nutrition target alignment
+  and the outstanding catalog evidence before enabling plan proposals.
+
 ## Current Checkpoint — Plan Readiness Review
 
 - Added a readiness service that checks the source snapshot and draft together,
