@@ -74,6 +74,8 @@ weight, meals, workouts, experience, and sleep.
 proposal rejection, retry behavior, and the server's source snapshot format.
 The weekly content review checks draft structure, schedules, catalog selections,
 and nutrient totals while reporting unresolved selection blockers.
+The readiness review links source and content digests and reports daily energy
+differences and remaining blockers before a proposal can be created.
 Fitness planning, AI inference, training, and camera tracking remain future work.
 
 ## Local setup

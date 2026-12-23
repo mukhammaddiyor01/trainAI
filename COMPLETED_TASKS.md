@@ -1,5 +1,16 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Plan Readiness Review
+
+- Added a readiness service that checks the source snapshot and draft together,
+  returns both digests, and compares daily energy totals to the active target.
+- Selection issues and unknown nutrients remain explicit. The review reports
+  missing policies for full session duration and energy target alignment.
+- Five focused checks and the full disposable PostgreSQL suite passed with
+  329 tests. The temporary cluster was removed. No configured database was used.
+- No proposal or plan version is stored. Next: review the outstanding timing
+  and target alignment policies alongside the existing catalog evidence.
+
 ## Current Checkpoint — Weekly Plan Content Review
 
 - Added a plain service to review seven-day drafts, available strength days,

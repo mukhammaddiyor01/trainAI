@@ -73,3 +73,16 @@ Approval also requires a reviewed policy for session duration and nutritional
 target alignment, plus resolution of exercise and food selection blockers.
 Those policies and the persistence transaction remain future work. The review
 does not establish a complete or suitable prescription.
+
+## Proposal readiness
+
+`review_plan_readiness` validates the source snapshot and reviews the draft
+against those same inputs. It returns the source and content digests, daily
+planned energy differences from the active target, and the selection issues.
+Missing nutrient values remain unknown. A stale calorie target raises an error.
+
+The current review reports `session_duration_policy_unreviewed` and
+`nutrition_target_policy_unreviewed`. Full session timing and an acceptable
+energy difference have no reviewed policy yet. The resulting review cannot
+authorize a proposal until these policies and catalog selection issues are
+resolved. The future transaction must recompute the review from current data.

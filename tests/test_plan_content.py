@@ -11,6 +11,7 @@ from backend.services.food_preferences import validate_food_preferences
 from backend.services.goals import validate_goal
 from backend.services.movement_limitations import validate_movement_limitations
 from backend.services.plan_content import PlannedDay, PlannedExercise, PlannedMeal, PlannedPortion, review_weekly_plan_content
+from backend.services.plan_readiness import review_plan_readiness
 from backend.services.plan_sources import PlanTargetReference, TargetCalculationInputs, plan_source_snapshot
 from backend.services.profiles import validate_profile
 from backend.services.training_preferences import validate_training_preferences
@@ -78,3 +79,26 @@ class PlanContentTests(unittest.TestCase):
             self.snapshot(profile=replace(self.profile, weight_kg=71.0))
         with self.assertRaises(ValueError):
             self.snapshot(target=replace(self.target, kcal_per_day=self.target.kcal_per_day + 1))
+
+    def test_readiness_binds_sources_content_and_reports_energy(self):
+        result = review_plan_readiness(self.owner, self.days, self.profile, self.goal, self.training,
+            self.food, self.energy, self.movement, self.target, self.exercises, self.foods)
+        self.assertEqual(result.source_digest, self.snapshot().digest)
+        self.assertEqual(result.content_digest, self.review(self.days).digest)
+        self.assertFalse(result.ready_for_proposal)
+        self.assertEqual(result.energy_differences[0].difference_kcal, 89 - self.target.kcal_per_day)
+        codes = {issue.code for issue in result.issues}
+        self.assertIn("composition_unreviewed", codes)
+        self.assertIn("session_duration_policy_unreviewed", codes)
+        self.assertIn("nutrition_target_policy_unreviewed", codes)
+
+    def test_readiness_preserves_unknown_energy_and_rejects_stale_target(self):
+        foods = tuple(replace(item, energy_kcal=None) if item.id == "food-fdc-173944" else item for item in self.foods)
+        result = review_plan_readiness(self.owner, self.days, self.profile, self.goal, self.training,
+            self.food, self.energy, self.movement, self.target, self.exercises, foods)
+        self.assertIsNone(result.energy_differences[0].planned_kcal)
+        self.assertIsNone(result.energy_differences[0].difference_kcal)
+        self.assertIn("daily_nutrients_unknown", {issue.code for issue in result.issues})
+        with self.assertRaises(ValueError):
+            review_plan_readiness(self.owner, self.days, replace(self.profile, weight_kg=71.0), self.goal,
+                self.training, self.food, self.energy, self.movement, self.target, self.exercises, foods)
