@@ -1,5 +1,14 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Weekly Shopping List
+
+- Added weekly shopping totals from validated draft portions, grouped by exact
+  food ID and preparation state. Raw and cooked quantities remain separate.
+- Content and readiness reviews return the list alongside existing blockers.
+  No package sizes or cooking yields are assumed.
+- Next: continue catalog evidence review and resolve the remaining plan
+  readiness policies before enabling proposals.
+
 ## Current Checkpoint — Weekly Energy Comparison
 
 - Added weekly planned energy, target difference, and mean absolute daily

@@ -79,12 +79,20 @@ class SessionTiming:
 
 
 @dataclass(frozen=True)
+class ShoppingItem:
+    food_id: str
+    preparation_state: str
+    grams: float
+
+
+@dataclass(frozen=True)
 class PlanContentReview:
     days: tuple[PlannedDay, ...]
     digest: str
     selection_issues: tuple[PlanContentIssue, ...]
     daily_nutrition: tuple[DailyPlanNutrition, ...]
     session_timing: tuple[SessionTiming, ...]
+    shopping_items: tuple[ShoppingItem, ...]
 
 
 def review_weekly_plan_content(
@@ -119,6 +127,7 @@ def review_weekly_plan_content(
     issues = []
     nutrition = []
     timing = []
+    shopping_grams = {}
     normalized = []
     for day in ordered:
         if len(day.exercises) > len(exercises):
@@ -185,6 +194,8 @@ def review_weekly_plan_content(
                 for code in food_selection_blockers(item, food):
                     issues.append(PlanContentIssue(day.weekday, item.id, code))
             totals = nutrition_for_portions(foods, tuple((p.food_id, p.grams) for p in meal.portions))
+            for portion in totals.portions:
+                shopping_grams.setdefault((portion.food_id, portion.preparation_state), []).append(portion.grams)
             meal_totals.append(totals)
             meals.append(PlannedMeal(meal.local_time, tuple(
                 PlannedPortion(p.food_id, float(p.grams)) for p in sorted(meal.portions, key=lambda p: p.food_id)
@@ -198,5 +209,7 @@ def review_weekly_plan_content(
 
     payload = {"format": PLAN_CONTENT_FORMAT, "days": [asdict(day) for day in normalized]}
     encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    shopping = tuple(ShoppingItem(food_id, state, fsum(grams))
+                     for (food_id, state), grams in sorted(shopping_grams.items()))
     return PlanContentReview(tuple(normalized), sha256(encoded).hexdigest(), tuple(dict.fromkeys(issues)),
-                             tuple(nutrition), tuple(timing))
+                             tuple(nutrition), tuple(timing), shopping)

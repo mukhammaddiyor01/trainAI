@@ -74,6 +74,11 @@ unknown values. It compares a proposed dose with the exact reviewed candidate
 where one exists. The current catalog still has unresolved selection blockers.
 The normalized draft receives a digest using `weekly-plan-content-v1`.
 
+The review also totals explicit portions into a weekly shopping list by exact
+food ID and preparation state. Raw and cooked records stay separate. Quantities
+are grams from the draft, with no yield conversion or package size estimate.
+The list inherits the draft's selection blockers and remains a draft output.
+
 Approval also requires a reviewed policy for session duration and nutritional
 target alignment, plus resolution of exercise and food selection blockers.
 Those policies and the persistence transaction remain future work. The review
@@ -84,7 +89,7 @@ does not establish a complete or suitable prescription.
 `review_plan_readiness` validates the source snapshot and reviews the draft
 against those same inputs. It returns the source and content digests, daily
 planned energy differences from the active target, and the selection issues.
-The review also returns the per-workout-day timing bounds. The weekly energy
+The review also returns the draft shopping items and per-workout-day timing bounds. The weekly energy
 comparison reports the sum of the daily targets and the number of days with
 known planned energy. When all seven days are known it reports the planned sum,
 signed difference, and mean absolute daily difference. The latter preserves

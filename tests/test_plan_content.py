@@ -88,6 +88,20 @@ class PlanContentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "exceed the available session duration"):
             self.review((replace(self.days[0], exercises=(too_long,)), *self.days[1:]))
 
+    def test_shopping_items_sum_exact_food_ids_without_converting_preparation(self):
+        meal = PlannedMeal("08:00", (PlannedPortion("food-fdc-168877", 25),
+                                      PlannedPortion("food-fdc-168878", 50)))
+        days = tuple(replace(day, meals=(meal,)) for day in self.days)
+        result = self.review(days)
+        items = {item.food_id: item for item in result.shopping_items}
+        self.assertEqual(len(items), 2)
+        self.assertEqual(items["food-fdc-168877"].grams, 175)
+        self.assertEqual(items["food-fdc-168878"].grams, 350)
+        self.assertNotEqual(items["food-fdc-168877"].preparation_state,
+                            items["food-fdc-168878"].preparation_state)
+        self.assertEqual(result.shopping_items, self.review(tuple(reversed(days))).shopping_items)
+        self.assertIn("composition_unreviewed", {issue.code for issue in result.selection_issues})
+
     def test_source_fingerprint_and_target_consistency(self):
         source = self.snapshot()
         self.assertEqual(source.digest, self.snapshot(exercises=tuple(reversed(self.exercises)),
@@ -107,6 +121,7 @@ class PlanContentTests(unittest.TestCase):
         self.assertEqual(result.content_digest, self.review(self.days).digest)
         self.assertFalse(result.ready_for_proposal)
         self.assertEqual(result.session_timing, self.review(self.days).session_timing)
+        self.assertEqual(result.shopping_items, self.review(self.days).shopping_items)
         self.assertEqual(result.energy_differences[0].difference_kcal, 89 - self.target.kcal_per_day)
         codes = {issue.code for issue in result.issues}
         self.assertIn("composition_unreviewed", codes)
