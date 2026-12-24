@@ -1,5 +1,16 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Weekly Energy Comparison
+
+- Added weekly planned energy, target difference, and mean absolute daily
+  difference to the readiness review. Unknown days leave weekly planned
+  comparisons unknown. Signed daily differences remain available.
+- The existing daily target is an estimate. No acceptance threshold was
+  established by the reference, so the nutrition policy blocker remains.
+- Automated tests were not run for this increment. No database or API changed.
+- Next: resolve catalog evidence and the remaining timing and nutrition policies
+  before enabling plan proposals.
+
 ## Current Checkpoint — Session Timing Bounds
 
 - Added per-workout-day timing results to content and readiness reviews.

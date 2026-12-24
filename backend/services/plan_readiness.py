@@ -1,6 +1,7 @@
 """Combine source and content reviews before creating a plan proposal."""
 
 from dataclasses import dataclass
+from math import fsum
 from uuid import UUID
 
 from backend.services.assisted_pullup_capability import AssistedPullupCapabilityDetails
@@ -31,10 +32,20 @@ class DailyEnergyDifference:
 
 
 @dataclass(frozen=True)
+class WeeklyEnergyComparison:
+    known_days: int
+    target_kcal: float
+    planned_kcal: float | None
+    difference_kcal: float | None
+    mean_absolute_daily_difference_kcal: float | None
+
+
+@dataclass(frozen=True)
 class PlanReadinessReview:
     source_digest: str
     content_digest: str
     energy_differences: tuple[DailyEnergyDifference, ...]
+    weekly_energy: WeeklyEnergyComparison
     session_timing: tuple[SessionTiming, ...]
     issues: tuple[ReadinessIssue, ...]
 
@@ -62,8 +73,19 @@ def review_plan_readiness(
         if any(value is None for value in (day.energy_kcal, day.protein_g, day.fat_g, day.carbohydrate_g)):
             issues.append(ReadinessIssue("daily_nutrients_unknown", day.weekday))
 
+    known = [day for day in differences if day.difference_kcal is not None]
+    weekly_target = target.kcal_per_day * len(differences)
+    if len(known) == len(differences):
+        planned = fsum(day.planned_kcal for day in known)
+        delta = fsum(day.difference_kcal for day in known)
+        mean_absolute = fsum(abs(day.difference_kcal) for day in known) / len(known)
+    else:
+        planned = delta = mean_absolute = None
+    weekly_energy = WeeklyEnergyComparison(len(known), weekly_target, planned, delta, mean_absolute)
+
     # The current catalog and policies do not establish full session duration or
     # an acceptable difference from the daily energy target.
     issues.append(ReadinessIssue("session_duration_policy_unreviewed"))
     issues.append(ReadinessIssue("nutrition_target_policy_unreviewed"))
-    return PlanReadinessReview(source.digest, content.digest, tuple(differences), content.session_timing, tuple(issues))
+    return PlanReadinessReview(source.digest, content.digest, tuple(differences), weekly_energy,
+                               content.session_timing, tuple(issues))

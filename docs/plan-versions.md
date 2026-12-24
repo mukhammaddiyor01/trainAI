@@ -84,8 +84,21 @@ does not establish a complete or suitable prescription.
 `review_plan_readiness` validates the source snapshot and reviews the draft
 against those same inputs. It returns the source and content digests, daily
 planned energy differences from the active target, and the selection issues.
-The review also returns the per-workout-day timing bounds. Missing nutrient
-values remain unknown. A stale calorie target raises an error.
+The review also returns the per-workout-day timing bounds. The weekly energy
+comparison reports the sum of the daily targets and the number of days with
+known planned energy. When all seven days are known it reports the planned sum,
+signed difference, and mean absolute daily difference. The latter preserves
+variation when positive and negative differences cancel in the weekly sum.
+If any day is unknown, all planned weekly comparisons remain unknown.
+Missing nutrient values remain unknown. A stale calorie target raises an error.
+
+These comparisons describe draft arithmetic. They do not establish a tolerance
+or nutritional adequacy. The existing daily target is an estimate, as described
+in [energy estimation](energy-estimation.md). The
+[Health Canada reference](https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables.html)
+defines estimated energy requirements as predicted average intake for energy
+balance in a defined group. It does not establish an acceptance threshold for
+this draft review.
 
 The current review reports `session_duration_policy_unreviewed` and
 `nutrition_target_policy_unreviewed`. Full session timing and an acceptable
