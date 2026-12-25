@@ -10,6 +10,7 @@ from backend.services.energy_preferences import validate_energy_preferences
 from backend.services.food_preferences import validate_food_preferences
 from backend.services.goals import validate_goal
 from backend.services.movement_limitations import validate_movement_limitations
+from backend.services.plan_changes import compare_plan_content
 from backend.services.plan_content import PlannedDay, PlannedExercise, PlannedMeal, PlannedPortion, review_weekly_plan_content
 from backend.services.plan_readiness import review_plan_readiness
 from backend.services.plan_sources import PlanTargetReference, TargetCalculationInputs, plan_source_snapshot
@@ -101,6 +102,40 @@ class PlanContentTests(unittest.TestCase):
                             items["food-fdc-168878"].preparation_state)
         self.assertEqual(result.shopping_items, self.review(tuple(reversed(days))).shopping_items)
         self.assertIn("composition_unreviewed", {issue.code for issue in result.selection_issues})
+
+    def test_plan_changes_report_doses_portions_and_order(self):
+        old = self.review(self.days)
+        self.assertEqual(compare_plan_content(old, old), ())
+        changed_exercise = replace(self.days[0].exercises[0], hold_seconds=20)
+        changed_meal = PlannedMeal("08:00", (PlannedPortion("food-fdc-173944", 150),))
+        changed_day = replace(self.days[0], exercises=(changed_exercise,), meals=(changed_meal,))
+        new = self.review((changed_day, *self.days[1:]))
+        changes = compare_plan_content(old, new)
+        self.assertEqual(len(changes), 1)
+        self.assertEqual(changes[0].weekday, 1)
+        self.assertEqual(changes[0].exercises[0].before.hold_seconds, 15)
+        self.assertEqual(changes[0].exercises[0].after.hold_seconds, 20)
+        self.assertEqual(changes[0].meals[0].after.portions[0].grams, 150)
+        self.assertFalse(changes[0].exercise_order_changed)
+
+        squat = PlannedExercise("exercise-bodyweight-squat", 2, 8, None, 30, "non_consecutive_days")
+        mixed = replace(self.days[0], exercises=(*self.days[0].exercises, squat))
+        reversed_day = replace(mixed, exercises=tuple(reversed(mixed.exercises)))
+        reordered = compare_plan_content(self.review((mixed, *self.days[1:])),
+                                         self.review((reversed_day, *self.days[1:])))
+        self.assertTrue(reordered[0].exercise_order_changed)
+        self.assertEqual(reordered[0].exercises, ())
+
+    def test_plan_changes_report_added_and_removed_items(self):
+        old = self.review(self.days)
+        squat = PlannedExercise("exercise-bodyweight-squat", 2, 8, None, 30, "non_consecutive_days")
+        changed = replace(self.days[0], exercises=(squat,))
+        changes = compare_plan_content(old, self.review((changed, *self.days[1:])))
+        by_id = {entry.exercise_id: entry for entry in changes[0].exercises}
+        self.assertIsNone(by_id["exercise-bodyweight-squat"].before)
+        self.assertIsNone(by_id["exercise-plank"].after)
+        with self.assertRaises(ValueError):
+            compare_plan_content(replace(old, days=old.days[:-1]), old)
 
     def test_source_fingerprint_and_target_consistency(self):
         source = self.snapshot()

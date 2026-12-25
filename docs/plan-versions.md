@@ -110,3 +110,16 @@ The current review reports `session_duration_policy_unreviewed` and
 energy difference have no reviewed policy yet. The resulting review cannot
 authorize a proposal until these policies and catalog selection issues are
 resolved. The future transaction must recompute the review from current data.
+
+## Comparing plan revisions
+
+`compare_plan_content` compares two server supplied, normalized weekly content
+reviews. It returns changed weekdays with exercise additions, removals and
+changes, changes to the relative order of shared exercises, and before and
+after meals keyed by local time. A moved meal appears as a removal and an
+addition. Identical content produces an empty result.
+
+The comparison describes draft content only. It does not establish readiness,
+explain why a change is appropriate, or approve a version. A future approval
+flow must retain the reviewed reason for each proposed change and recheck the
+current source and content digests.

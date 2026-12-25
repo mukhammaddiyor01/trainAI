@@ -1,5 +1,15 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Plan Revision Comparison
+
+- Added comparison of normalized weekly drafts by weekday, including exercise
+  changes, relative exercise order, and meals at each local time.
+- The comparison reports before and after values for review. It does not
+  establish suitability or activate a plan.
+- Ten focused checks and all 334 disposable PostgreSQL tests passed. The temporary cluster was removed.
+- Next: connect reviewed change reasons to the proposal workflow when the
+  remaining catalog and readiness policies are resolved.
+
 ## Current Checkpoint — Weekly Shopping List
 
 - Added weekly shopping totals from validated draft portions, grouped by exact
