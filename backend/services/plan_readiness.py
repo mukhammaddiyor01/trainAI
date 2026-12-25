@@ -42,6 +42,7 @@ class WeeklyEnergyComparison:
 
 @dataclass(frozen=True)
 class PlanReadinessReview:
+    owner_id: UUID
     source_digest: str
     content_digest: str
     energy_differences: tuple[DailyEnergyDifference, ...]
@@ -88,5 +89,5 @@ def review_plan_readiness(
     # an acceptable difference from the daily energy target.
     issues.append(ReadinessIssue("session_duration_policy_unreviewed"))
     issues.append(ReadinessIssue("nutrition_target_policy_unreviewed"))
-    return PlanReadinessReview(source.digest, content.digest, tuple(differences), weekly_energy,
+    return PlanReadinessReview(owner_id, source.digest, content.digest, tuple(differences), weekly_energy,
                                content.session_timing, content.shopping_items, tuple(issues))

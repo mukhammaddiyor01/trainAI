@@ -137,3 +137,15 @@ Reasons describe the supplied rationale. The service does not verify the
 rationale's factual accuracy or approve the proposal. Initial plans have no
 base revision and use a separate creation flow. Persistence and approval must
 recheck the bindings and the current readiness review.
+
+## Revision approval decision
+
+`decide_revision_approval` requires explicit confirmation. For a pending revision
+it checks the current server readiness review against the owner, source and
+content digests, the active base version, and the recomputed explanation
+fingerprint. A blocked review prevents approval. An approved retry returns the
+original version through the existing version decision rules.
+
+The caller must load and recompute these values on the server inside the
+storage transaction. This service returns a decision and performs no writes.
+The current catalog and policy blockers still prevent live approval.

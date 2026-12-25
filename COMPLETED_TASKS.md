@@ -1,5 +1,16 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Revision Approval Decision
+
+- Connected revision explanations and current readiness to the version approval
+  decision. Checks owner, base version, source and content digests, and reasons.
+- Approved retries return the original version. Live approval remains blocked
+  by the existing catalog and readiness policies.
+- Twelve focused checks and all 336 disposable PostgreSQL tests passed. The temporary cluster was removed.
+- The decision service does not persist or activate a plan.
+- Next: implement transactional storage for proposals, explanations, and
+  versions with ownership and concurrent approval checks.
+
 ## Current Checkpoint — Revision Explanations
 
 - Added a plain service binding explicit explanations to each changed exercise,

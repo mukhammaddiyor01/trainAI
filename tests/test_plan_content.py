@@ -11,8 +11,9 @@ from backend.services.food_preferences import validate_food_preferences
 from backend.services.goals import validate_goal
 from backend.services.movement_limitations import validate_movement_limitations
 from backend.services.plan_changes import compare_plan_content
+from backend.services.plan_revision_approval import decide_revision_approval
 from backend.services.plan_revision_reasons import PlanChangeReason, explain_plan_revision, plan_change_keys
-from backend.services.plan_versions import PlanChangeProposal, PlanVersionReference
+from backend.services.plan_versions import InvalidPlanApproval, PlanApprovalConflict, PlanChangeProposal, PlanVersionReference
 from backend.services.plan_content import PlannedDay, PlannedExercise, PlannedMeal, PlannedPortion, review_weekly_plan_content
 from backend.services.plan_readiness import review_plan_readiness
 from backend.services.plan_sources import PlanTargetReference, TargetCalculationInputs, plan_source_snapshot
@@ -161,6 +162,39 @@ class PlanContentTests(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 explain_plan_revision(bad_base, bad_proposal, old, new, bad_reasons)
+
+    def test_revision_approval_requires_fresh_ready_content_and_bound_reasons(self):
+        old = self.review(self.days)
+        meal = PlannedMeal("08:00", (PlannedPortion("food-fdc-173944", 150),))
+        days = (replace(self.days[0], meals=(meal,)), *self.days[1:])
+        new = self.review(days)
+        review = review_plan_readiness(self.owner, days, self.profile, self.goal, self.training,
+            self.food, self.energy, self.movement, self.target, self.exercises, self.foods)
+        base = PlanVersionReference(uuid4(), self.owner, uuid4(), 1, old.digest, "active")
+        proposal = PlanChangeProposal(uuid4(), self.owner, base.id, review.source_digest, new.digest, "pending")
+        reasons = tuple(PlanChangeReason(key, "Requested portion change.")
+                        for key in plan_change_keys(compare_plan_content(old, new)))
+        explanation = explain_plan_revision(base, proposal, old, new, reasons)
+        def decide(current, why=explanation, confirmed=True):
+            return decide_revision_approval(proposal, base, None, current, old, new, why, confirmed=confirmed)
+
+        with self.assertRaises(PlanApprovalConflict):
+            decide(review)
+        # Simulate a future policy passing for the approval decision only.
+        ready = replace(review, issues=())
+        self.assertEqual(decide(ready).new_version_number, 2)
+        for bad in (replace(ready, owner_id=uuid4()), replace(ready, source_digest="b" * 64),
+                    replace(ready, content_digest=old.digest)):
+            with self.assertRaises(PlanApprovalConflict):
+                decide(bad)
+        with self.assertRaises(PlanApprovalConflict):
+            decide(ready, replace(explanation, digest="c" * 64))
+        with self.assertRaises(InvalidPlanApproval):
+            decide(ready, confirmed=False)
+        approved = replace(proposal, status="approved")
+        version = PlanVersionReference(uuid4(), self.owner, proposal.id, 2, new.digest, "active")
+        retry = decide_revision_approval(approved, version, version, None, None, None, None, confirmed=True)
+        self.assertEqual(retry.existing_version_id, version.id)
 
     def test_source_fingerprint_and_target_consistency(self):
         source = self.snapshot()
