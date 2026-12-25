@@ -123,3 +123,17 @@ The comparison describes draft content only. It does not establish readiness,
 explain why a change is appropriate, or approve a version. A future approval
 flow must retain the reviewed reason for each proposed change and recheck the
 current source and content digests.
+
+## Revision explanations
+
+`explain_plan_revision` requires a pending proposal, its active base version,
+both matching content reviews, and one explicit explanation for each changed
+exercise, exercise order, or meal. The server derives the change keys from the
+comparison. Explanations are printable text of at most 240 characters.
+
+The result binds normalized reasons to the owner, proposal, base version,
+source digest, and both content digests in a deterministic fingerprint.
+Reasons describe the supplied rationale. The service does not verify the
+rationale's factual accuracy or approve the proposal. Initial plans have no
+base revision and use a separate creation flow. Persistence and approval must
+recheck the bindings and the current readiness review.

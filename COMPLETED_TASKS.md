@@ -1,5 +1,16 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Revision Explanations
+
+- Added a plain service binding explicit explanations to each changed exercise,
+  exercise order, and meal in a pending revision.
+- Checks the base owner and version, content digests, and exact reason coverage.
+  The fingerprint includes the proposal, source, and explanations.
+- Eleven focused checks and all 335 disposable PostgreSQL tests passed. The temporary cluster was removed.
+- The rationale is supplied explicitly and is not independently verified.
+- Next: connect the explanation to the persistence and approval workflow once
+  the existing readiness and catalog constraints are resolved.
+
 ## Current Checkpoint — Plan Revision Comparison
 
 - Added comparison of normalized weekly drafts by weekday, including exercise

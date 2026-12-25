@@ -11,6 +11,8 @@ from backend.services.food_preferences import validate_food_preferences
 from backend.services.goals import validate_goal
 from backend.services.movement_limitations import validate_movement_limitations
 from backend.services.plan_changes import compare_plan_content
+from backend.services.plan_revision_reasons import PlanChangeReason, explain_plan_revision, plan_change_keys
+from backend.services.plan_versions import PlanChangeProposal, PlanVersionReference
 from backend.services.plan_content import PlannedDay, PlannedExercise, PlannedMeal, PlannedPortion, review_weekly_plan_content
 from backend.services.plan_readiness import review_plan_readiness
 from backend.services.plan_sources import PlanTargetReference, TargetCalculationInputs, plan_source_snapshot
@@ -136,6 +138,29 @@ class PlanContentTests(unittest.TestCase):
         self.assertIsNone(by_id["exercise-plank"].after)
         with self.assertRaises(ValueError):
             compare_plan_content(replace(old, days=old.days[:-1]), old)
+
+    def test_revision_reasons_bind_exact_changes_and_proposal(self):
+        old = self.review(self.days)
+        meal = PlannedMeal("08:00", (PlannedPortion("food-fdc-173944", 150),))
+        new = self.review((replace(self.days[0], meals=(meal,)), *self.days[1:]))
+        base = PlanVersionReference(uuid4(), self.owner, uuid4(), 1, old.digest, "active")
+        proposal = PlanChangeProposal(uuid4(), self.owner, base.id, "a" * 64, new.digest, "pending")
+        keys = plan_change_keys(compare_plan_content(old, new))
+        reasons = tuple(PlanChangeReason(key, "Adjust the requested portion.") for key in keys)
+        result = explain_plan_revision(base, proposal, old, new, reasons)
+        self.assertEqual(result.proposed_digest, new.digest)
+        self.assertEqual(result.reasons, reasons)
+        self.assertNotEqual(result.digest, explain_plan_revision(
+            base, proposal, old, new, (replace(reasons[0], explanation="User requested more."),)).digest)
+        for bad_base, bad_proposal, bad_reasons in (
+            (replace(base, owner_id=uuid4()), proposal, reasons),
+            (base, replace(proposal, base_version_id=uuid4()), reasons),
+            (base, replace(proposal, plan_digest=old.digest), reasons),
+            (base, proposal, ()),
+            (base, proposal, (replace(reasons[0], explanation=" "),)),
+        ):
+            with self.assertRaises(ValueError):
+                explain_plan_revision(bad_base, bad_proposal, old, new, bad_reasons)
 
     def test_source_fingerprint_and_target_consistency(self):
         source = self.snapshot()
