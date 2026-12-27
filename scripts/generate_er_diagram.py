@@ -11,10 +11,12 @@ import backend.models  # noqa: F401 - register model tables
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "docs" / "trainai-postgresql-er.svg"
-WIDTH, HEIGHT = 3450, 2580
+WIDTH, HEIGHT = 4150, 2580
 CARD_WIDTH = 550
 ROW_HEIGHT = 29
 POSITIONS = {
+    "weekly_plan_proposals": (3520, 240),
+    "weekly_plan_versions": (3520, 850),
     "meal_logs": (2790, 240),
     "meal_log_portions": (2790, 650),
     "users": (80, 240),
@@ -35,6 +37,7 @@ POSITIONS = {
     "calorie_target_versions": (2095, 1060),
 }
 ACCENTS = {
+    "weekly_plan_proposals": "#d8e98c", "weekly_plan_versions": "#d8e98c",
     "meal_logs": "#7bdfa9", "meal_log_portions": "#7bdfa9",
     "users": "#b6f36b", "login_sessions": "#b6f36b",
     "weight_entries": "#7bdfa9",
@@ -92,6 +95,9 @@ def render() -> str:
         raise RuntimeError("ER layout must be updated to match the current model tables")
     cards = "\n".join(card(name) for name in POSITIONS)
     edges = [
+        connector("M1295 284 H1340 V225 H3795 V240", "1 : many", 3450, 219),
+        connector("M3795 690 V850", "1 : many", 3810, 730, "#c4d878"),
+        connector("M3520 1000 H3470 V530 H3520", "base", 3430, 760, "#c4d878"),
         connector("M1295 284 H1340 V225 H3065 V240", "1 : many", 2700, 219),
         connector("M3065 400 V650", "1 : many", 3080, 530),
         connector("M630 340 H745", "1 : 0..1", 650, 328),
@@ -113,7 +119,7 @@ def render() -> str:
     ]
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="title desc">
 <title id="title">TrainAI PostgreSQL entity relationship model</title>
-<desc id="desc">Sixteen PostgreSQL tables: users, login sessions, profiles, weight and sleep entries, workout sets and experience reports, goals, movement limitations, capability self-reports, preferences, calorie proposals, and calorie target versions. Lines show foreign-key relationships.</desc>
+<desc id="desc">PostgreSQL tables include users, login sessions, profiles, weight and sleep entries, workout sets and experience reports, goals, movement limitations, capability self-reports, preferences, calorie proposals, calorie target versions, meal logs, and weekly plan proposals and versions. Lines show foreign-key relationships.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#80dbaa" stroke-width="1.6"/></marker></defs>
 <style>
 text{{font-family:Inter,Arial,sans-serif}}
@@ -131,7 +137,7 @@ text{{font-family:Inter,Arial,sans-serif}}
 <circle cx="2580" cy="-120" r="580" fill="#102419" opacity=".42"/>
 <text x="80" y="88" class="eyebrow">TRAINAI  /  DATA ARCHITECTURE</text>
 <text x="80" y="166" class="headline">PostgreSQL ER model</text>
-<text x="80" y="207" class="subtitle">Current schema · revision 0016 · 18 tables · owner-scoped fitness data</text>
+<text x="80" y="207" class="subtitle">Current schema · revision 0017 · 20 tables · owner-scoped fitness data</text>
 <g>{''.join(edges)}</g>
 <g>{cards}</g>
 <line x1="80" x2="2690" y1="2480" y2="2480" stroke="#30443a"/>

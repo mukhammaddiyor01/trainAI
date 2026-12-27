@@ -1,5 +1,17 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Weekly Plan Storage Schema
+
+- Added models and migration 0017 for weekly proposals and version snapshots.
+  Composite foreign keys bind references to the same owner. Unique constraints
+  protect version numbers, proposal approvals and the single active version.
+- The schema stores content and revision explanations. Initial proposals have
+  no base version or explanation.
+- Migration execution and automated verification were not performed. The
+  configured database was not accessed.
+- Next: implement the transaction that reloads current inputs, validates
+  readiness and explanations, and activates a version atomically.
+
 ## Current Checkpoint — Revision Approval Decision
 
 - Connected revision explanations and current readiness to the version approval

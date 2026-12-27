@@ -4,6 +4,7 @@ from datetime import date, datetime
 from uuid import UUID, uuid4
 
 from sqlalchemy import ARRAY, CheckConstraint, Date, DateTime, ForeignKey, ForeignKeyConstraint, Float, Index, Integer, SmallInteger, String, Text, UniqueConstraint, func, text
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from backend.database import Base
@@ -328,5 +329,67 @@ class CalorieTargetVersion(Base):
     version: Mapped[int] = mapped_column(Integer)
     status: Mapped[str] = mapped_column(String(16))
     target_kcal_per_day: Mapped[float] = mapped_column(Float)
+    approved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    superseded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class WeeklyPlanProposal(Base):
+    __tablename__ = "weekly_plan_proposals"
+    __table_args__ = (
+        UniqueConstraint("user_id", "id", name="uq_weekly_proposal_owner_id"),
+        ForeignKeyConstraint(["user_id", "base_version_id"],
+                             ["weekly_plan_versions.user_id", "weekly_plan_versions.id"],
+                             name="fk_weekly_proposal_base", use_alter=True),
+        CheckConstraint("(status = 'pending' AND approved_at IS NULL) OR "
+                        "(status = 'approved' AND approved_at IS NOT NULL)", name="ck_weekly_proposal_lifecycle"),
+        CheckConstraint("source_digest ~ '^[0-9a-f]{64}$' AND plan_digest ~ '^[0-9a-f]{64}$'",
+                        name="ck_weekly_proposal_digests"),
+        CheckConstraint("jsonb_typeof(content) = 'array' AND jsonb_array_length(content) = 7",
+                        name="ck_weekly_proposal_content"),
+        CheckConstraint("(base_version_id IS NULL AND reasons IS NULL AND explanation_digest IS NULL) OR "
+                        "(base_version_id IS NOT NULL AND reasons IS NOT NULL AND explanation_digest IS NOT NULL "
+                        "AND jsonb_typeof(reasons) = 'array' AND jsonb_array_length(reasons) > 0 "
+                        "AND explanation_digest ~ '^[0-9a-f]{64}$')", name="ck_weekly_proposal_reasons"),
+        Index("ix_weekly_proposals_owner_created", "user_id", "created_at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("profiles.user_id", ondelete="CASCADE"))
+    base_version_id: Mapped[UUID | None] = mapped_column()
+    status: Mapped[str] = mapped_column(String(16))
+    source_digest: Mapped[str] = mapped_column(String(64))
+    plan_digest: Mapped[str] = mapped_column(String(64))
+    content: Mapped[list] = mapped_column(JSONB(none_as_null=True))
+    reasons: Mapped[list | None] = mapped_column(JSONB(none_as_null=True))
+    explanation_digest: Mapped[str | None] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    approved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class WeeklyPlanVersion(Base):
+    __tablename__ = "weekly_plan_versions"
+    __table_args__ = (
+        UniqueConstraint("user_id", "id", name="uq_weekly_version_owner_id"),
+        UniqueConstraint("user_id", "version", name="uq_weekly_version_number"),
+        UniqueConstraint("proposal_id", name="uq_weekly_version_proposal"),
+        ForeignKeyConstraint(["user_id", "proposal_id"],
+                             ["weekly_plan_proposals.user_id", "weekly_plan_proposals.id"], ondelete="CASCADE"),
+        CheckConstraint("version >= 1", name="ck_weekly_version_number"),
+        CheckConstraint("plan_digest ~ '^[0-9a-f]{64}$'", name="ck_weekly_version_digest"),
+        CheckConstraint("jsonb_typeof(content) = 'array' AND jsonb_array_length(content) = 7",
+                        name="ck_weekly_version_content"),
+        CheckConstraint("(status = 'active' AND superseded_at IS NULL) OR "
+                        "(status = 'superseded' AND superseded_at IS NOT NULL)", name="ck_weekly_version_lifecycle"),
+        Index("uq_weekly_version_active_owner", "user_id", unique=True,
+              postgresql_where=text("status = 'active'")),
+    )
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("profiles.user_id", ondelete="CASCADE"))
+    proposal_id: Mapped[UUID] = mapped_column()
+    version: Mapped[int] = mapped_column(Integer)
+    status: Mapped[str] = mapped_column(String(16))
+    plan_digest: Mapped[str] = mapped_column(String(64))
+    content: Mapped[list] = mapped_column(JSONB(none_as_null=True))
     approved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     superseded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

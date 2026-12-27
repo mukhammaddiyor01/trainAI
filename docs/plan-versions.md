@@ -149,3 +149,11 @@ original version through the existing version decision rules.
 The caller must load and recompute these values on the server inside the
 storage transaction. This service returns a decision and performs no writes.
 The current catalog and policy blockers still prevent live approval.
+
+## Storage schema
+
+Migration 0017 defines weekly proposal and version tables. Owner scoped foreign
+keys link a revision to its base and an approved version to its proposal.
+The schema preserves content snapshots, digests and explanations, with one
+active version per owner. The transaction that loads current inputs, recomputes
+readiness and activates a version remains to be implemented.

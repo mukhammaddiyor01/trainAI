@@ -195,3 +195,15 @@ Migration 0015 adds owner/date-keyed `workout_experiences` with nullable
 difficulty and fatigue choices, at least one required, and a cascading profile
 foreign key. It does not backfill existing users. The configured database was
 not accessed or migrated. See [workout-day reports](workout-experiences.md).
+
+## Weekly plan schema
+
+Migration 0017 adds owner scoped weekly proposals and version snapshots.
+Composite foreign keys bind a proposal's base and a version's proposal to the
+same owner. Unique constraints protect version numbers and proposal approval,
+and a partial unique index permits one active version per owner.
+
+The schema stores normalized content, source and content digests, and revision
+explanations. Initial proposals have no base or explanation. Application code
+must revalidate content, readiness and explanations in the approval transaction.
+The migration is not applied automatically.
