@@ -241,3 +241,10 @@ are not estimated. If known work leaves no time for untimed repetitions, the
 review reports a session capacity issue. A known-work fit does not establish
 that the complete session fits. The existing duration-policy blocker remains
 until a complete policy is reviewed.
+
+## Weekly energy comparison
+
+Draft review reports the weekly target, planned total, net difference and mean
+absolute daily difference. Opposing daily differences can cancel in the net
+total. When any day has unknown energy, weekly planned totals and differences
+remain unknown. No acceptable deviation threshold is implied.

@@ -124,6 +124,11 @@ if (form) {
         item.textContent = `${weekdays[day.weekday - 1]} · planned ${planned} · difference ${delta}`;
         energy.append(item);
       });
+      const weekly = data.weekly_energy;
+      const weeklyText = document.getElementById("draft-weekly-energy");
+      weeklyText.textContent = weekly.known_days < 7
+        ? `Energy is known for ${weekly.known_days} of 7 days. Weekly differences are unknown.`
+        : `Planned ${Math.round(weekly.planned_kcal)} kcal · target ${Math.round(weekly.target_kcal)} kcal · net difference ${Math.round(weekly.difference_kcal)} kcal · mean absolute daily difference ${Math.round(weekly.mean_absolute_daily_difference_kcal)} kcal.`;
       const timing = document.getElementById("draft-timing");
       timing.replaceChildren();
       data.session_timing.forEach((day) => {

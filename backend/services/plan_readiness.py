@@ -1,7 +1,7 @@
 """Combine source and content reviews before creating a plan proposal."""
 
 from dataclasses import dataclass
-from math import fsum
+from math import fsum, isfinite
 from uuid import UUID
 
 from backend.services.assisted_pullup_capability import AssistedPullupCapabilityDetails
@@ -40,6 +40,35 @@ class WeeklyEnergyComparison:
     mean_absolute_daily_difference_kcal: float | None
 
 
+def compare_weekly_energy(
+    days: tuple[DailyEnergyDifference, ...], daily_target: float,
+) -> WeeklyEnergyComparison:
+    """Compare a complete week without treating unknown days as zero."""
+    if (type(daily_target) not in (int, float) or not isfinite(daily_target)
+            or daily_target <= 0 or type(days) is not tuple or len(days) != 7
+            or any(type(day) is not DailyEnergyDifference for day in days)
+            or any(type(day.weekday) is not int for day in days)
+            or {day.weekday for day in days} != set(range(1, 8))):
+        raise ValueError("Provide a positive target and seven distinct weekdays.")
+    for day in days:
+        if day.planned_kcal is None:
+            if day.difference_kcal is not None:
+                raise ValueError("Unknown planned energy must have an unknown difference.")
+        elif (type(day.planned_kcal) not in (int, float) or not isfinite(day.planned_kcal)
+              or day.planned_kcal < 0 or type(day.difference_kcal) not in (int, float)
+              or not isfinite(day.difference_kcal)
+              or day.difference_kcal != day.planned_kcal - daily_target):
+            raise ValueError("Provide consistent finite daily energy values.")
+    known = tuple(day for day in days if day.planned_kcal is not None)
+    weekly_target = daily_target * 7
+    if len(known) != 7:
+        return WeeklyEnergyComparison(len(known), weekly_target, None, None, None)
+    planned = fsum(day.planned_kcal for day in known)
+    delta = fsum(day.difference_kcal for day in known)
+    mean_absolute = fsum(abs(day.difference_kcal) for day in known) / 7
+    return WeeklyEnergyComparison(7, weekly_target, planned, delta, mean_absolute)
+
+
 @dataclass(frozen=True)
 class PlanReadinessReview:
     owner_id: UUID
@@ -75,15 +104,7 @@ def review_plan_readiness(
         if any(value is None for value in (day.energy_kcal, day.protein_g, day.fat_g, day.carbohydrate_g)):
             issues.append(ReadinessIssue("daily_nutrients_unknown", day.weekday))
 
-    known = [day for day in differences if day.difference_kcal is not None]
-    weekly_target = target.kcal_per_day * len(differences)
-    if len(known) == len(differences):
-        planned = fsum(day.planned_kcal for day in known)
-        delta = fsum(day.difference_kcal for day in known)
-        mean_absolute = fsum(abs(day.difference_kcal) for day in known) / len(known)
-    else:
-        planned = delta = mean_absolute = None
-    weekly_energy = WeeklyEnergyComparison(len(known), weekly_target, planned, delta, mean_absolute)
+    weekly_energy = compare_weekly_energy(tuple(differences), target.kcal_per_day)
 
     for timing in content.session_timing:
         if timing.capacity_status in ("exceeds", "no_time_for_repetitions"):

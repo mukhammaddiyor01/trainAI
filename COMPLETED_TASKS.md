@@ -1,5 +1,16 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Weekly Energy Comparison
+
+- Added a validated seven-day energy comparison that preserves unknown days
+  and distinguishes net difference from mean absolute daily difference.
+- The draft API and editor display the weekly comparison.
+- All 351 disposable PostgreSQL tests passed, including cancellation,
+  missing values and invalid inputs. JavaScript syntax passed.
+- The configured database was not accessed. No nutrition tolerance or
+  automatic approval policy was introduced.
+- Next: review the remaining catalog and nutrition policy evidence.
+
 ## Current Checkpoint — Session Capacity Comparison
 
 - Added deterministic comparisons of known hold and rest time against each

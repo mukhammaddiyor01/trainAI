@@ -62,6 +62,8 @@ class DraftReviewDatabaseTests(unittest.TestCase):
             self.assertIn("session_duration_policy_unreviewed", codes)
             self.assertIn("nutrition_target_policy_unreviewed", codes)
             self.assertEqual(len(data["energy"]), 7)
+            self.assertIn("known_days", data["weekly_energy"])
+            self.assertGreater(data["weekly_energy"]["target_kcal"], 0)
             self.assertEqual(len(data["session_timing"]), 2)
             for timing in data["session_timing"]:
                 self.assertEqual(timing["remaining_seconds"],
