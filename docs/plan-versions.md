@@ -197,3 +197,15 @@ Writes require the exact Origin. Weekdays use Monday 1 through Sunday 7.
 A missing or foreign record returns 404. A draft blocked by current catalog
 or readiness rules returns 409. Invalid input returns 422. Current catalog
 blockers prevent live proposal creation. No plan is generated automatically.
+
+## Private review pages
+
+Open `/weekly-plan` from the account page to see the latest 20 proposals
+and versions. Detail pages at `/weekly-plan/proposals/{id}` and
+`/weekly-plan/versions/{id}` display saved days for the signed-in owner.
+Responses are not cached. Missing and foreign records return the same 404.
+
+A pending proposal requires an explicit checkbox confirmation before the
+browser calls the existing approval endpoint. Approval rechecks readiness
+and the active version. A successful response opens the approved version.
+The page does not generate drafts. Catalog blockers still apply.

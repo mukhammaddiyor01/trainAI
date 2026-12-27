@@ -247,3 +247,12 @@ def list_weekly_plan_versions(user_id: UUID) -> tuple[PlanVersionReference, ...]
         rows = session.scalars(select(WeeklyPlanVersion).where(WeeklyPlanVersion.user_id == user_id)
                                .order_by(WeeklyPlanVersion.version.desc()).limit(20)).all()
         return tuple(_version_reference(row) for row in rows)
+
+
+def list_weekly_plan_proposals(user_id: UUID) -> tuple[PlanChangeProposal, ...]:
+    """List the latest private proposals without decoding their content."""
+    with session_scope() as session:
+        rows = session.scalars(select(WeeklyPlanProposal).where(WeeklyPlanProposal.user_id == user_id)
+                               .order_by(WeeklyPlanProposal.created_at.desc(), WeeklyPlanProposal.id.desc())
+                               .limit(20)).all()
+        return tuple(_proposal_reference(row) for row in rows)

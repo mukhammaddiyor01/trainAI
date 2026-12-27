@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weekly plans — TrainAI</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css').path }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/auth.css').path }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/profile.css').path }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/calorie-preview.css').path }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap"><a class="wordmark" href="/">Train<span>AI</span><i aria-hidden="true"></i></a><nav aria-label="Account navigation"><a href="/account">Your account</a></nav></header>
+  <main id="main" class="wrap profile-page calorie-page">
+    <h1>Weekly plans.</h1>
+    <p class="lead">Review your saved training and meal plans. A pending proposal becomes active only after you approve it.</p>
+    {% if unavailable %}
+    <p role="alert">Weekly plans are temporarily unavailable. Please try again later.</p>
+    {% else %}
+    <section class="auth-panel">
+      <h2>Plan versions</h2>
+      {% if versions %}
+      <ul>{% for version in versions %}
+        <li><a href="/weekly-plan/versions/{{ version.id }}">Version {{ version.number }} · {{ version.status }}</a></li>
+      {% endfor %}</ul>
+      {% else %}<p>No approved versions yet.</p>{% endif %}
+    </section>
+    <section class="auth-panel">
+      <h2>Saved proposals</h2>
+      {% if proposals %}
+      <ul>{% for proposal in proposals %}
+        <li><a href="/weekly-plan/proposals/{{ proposal.id }}">{{ 'Revision' if proposal.base_version_id else 'Initial plan' }} · {{ proposal.status }} · {{ proposal.id }}</a></li>
+      {% endfor %}</ul>
+      {% else %}<p>No saved proposals yet. Plan creation requires complete, reviewed inputs and an eligible catalog.</p>{% endif %}
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>

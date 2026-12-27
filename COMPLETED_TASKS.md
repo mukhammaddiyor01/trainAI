@@ -1,5 +1,22 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Private Weekly Plan Review Pages
+
+- Added signed-in weekly plan history and owner-scoped proposal and version
+  detail pages. The review displays each saved day, exercise doses, meal
+  portions and revision explanations.
+- Added explicit confirmation before calling the guarded approval API.
+  Successful approval opens the resulting version. Stale requests require
+  a new review.
+- Added page tests for anonymous access, owner isolation and approval.
+  All 344 tests passed against a disposable PostgreSQL cluster, which was
+  removed afterward. Successful proposals use simulated readiness in tests.
+- The configured database was not accessed or migrated. Browser interaction
+  was not manually tested. Current catalog blockers still prevent live
+  proposal creation.
+- Next: build a bounded draft-entry workflow once the reviewed catalog and
+  readiness requirements permit real proposals.
+
 ## Current Checkpoint — Private Weekly Plan API
 
 - Added guarded proposal creation, proposal reads, explicit approval, and

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weekly plan review — TrainAI</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css').path }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/auth.css').path }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/profile.css').path }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/calorie-preview.css').path }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap"><a class="wordmark" href="/">Train<span>AI</span><i aria-hidden="true"></i></a><nav aria-label="Plan navigation"><a href="/weekly-plan">Weekly plans</a><a href="/account">Your account</a></nav></header>
+  <main id="main" class="wrap profile-page calorie-page">
+    {% if snapshot %}
+    <h1>{% if version %}Plan version {{ version.number }}.{% else %}Plan proposal.{% endif %}</h1>
+    <p class="lead">Status · {{ version.status if version else proposal.status }}. Review the saved schedule in your configured time zone.</p>
+    {% for day in snapshot.days %}
+    <details class="auth-panel" {% if loop.first %}open{% endif %}>
+      <summary>{{ weekdays[day.weekday - 1] }}</summary>
+      <h2>Training</h2>
+      {% if day.exercises %}
+      <ul>{% for exercise in day.exercises %}
+        <li>{{ exercise.exercise_id }} · {{ exercise.sets }} sets · {% if exercise.repetitions %}{{ exercise.repetitions }} reps{% else %}{{ exercise.hold_seconds }} seconds hold{% endif %} · {{ exercise.rest_seconds }} seconds rest</li>
+      {% endfor %}</ul>
+      {% else %}<p>No exercises scheduled.</p>{% endif %}
+      <h2>Meals</h2>
+      <ul>{% for meal in day.meals %}
+        <li>{{ meal.local_time }}<ul>{% for portion in meal.portions %}
+          <li>{{ portion.food_id }} · {{ portion.grams }} g</li>
+        {% endfor %}</ul></li>
+      {% endfor %}</ul>
+      {% if reasons %}
+        {% for reason in reasons if reason.key.weekday == day.weekday %}
+          {% if loop.first %}<h2>Revision notes</h2><ul>{% endif %}
+          <li>{{ reason.explanation }}</li>
+          {% if loop.last %}</ul>{% endif %}
+        {% endfor %}
+      {% endif %}
+    </details>
+    {% endfor %}
+    {% if proposal and proposal.status == 'pending' %}
+    <section class="auth-panel approval-panel">
+      <h2>Approve this plan</h2>
+      <p>Approval activates this snapshot if its inputs are still valid.</p>
+      <label><input id="confirm-plan" type="checkbox"> I have reviewed this weekly plan.</label>
+      <button id="approve-plan" type="button" data-proposal-id="{{ proposal.id }}" disabled>Approve weekly plan</button>
+      <p id="plan-message" class="form-message" role="status" aria-live="polite"></p>
+    </section>
+    <script defer src="{{ url_for('static', path='/js/weekly-plan-approval.js').path }}"></script>
+    {% endif %}
+    {% else %}
+    <h1>Plan unavailable.</h1>
+    <p role="status">{% if unavailable %}Please try again later.{% else %}This plan was not found in your account.{% endif %} <a href="/weekly-plan">Return to weekly plans</a>.</p>
+    {% endif %}
+  </main>
+</body>
+</html>
