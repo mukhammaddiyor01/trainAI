@@ -207,3 +207,7 @@ The schema stores normalized content, source and content digests, and revision
 explanations. Initial proposals have no base or explanation. Application code
 must revalidate content, readiness and explanations in the approval transaction.
 The migration is not applied automatically.
+
+Migration 0017 is used by the weekly plan transaction service. It was exercised
+in the isolated PostgreSQL runner, including migration round trips. The
+configured database was not migrated in this increment.

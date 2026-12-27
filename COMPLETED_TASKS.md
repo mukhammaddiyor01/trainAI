@@ -1,5 +1,19 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Weekly Plan Transactions
+
+- Added owner scoped proposal creation and approval transactions. The profile
+  lock also coordinates training, food, energy, movement and capability writes.
+- Approval rechecks current inputs, content and revision explanations. It
+  preserves version history and returns the original version on retry.
+- The full disposable PostgreSQL suite passed 339 tests, including migration
+  round trips and transaction checks. Transaction success tests simulate a
+  future passing readiness policy. Current catalog blockers remain active.
+- The temporary cluster was removed. The configured database was not accessed
+  or migrated. No HTTP endpoint was added.
+- Next: expose guarded plan reads and proposal actions when the product flow
+  can supply a reviewed draft.
+
 ## Current Checkpoint — Weekly Plan Storage Schema
 
 - Added models and migration 0017 for weekly proposals and version snapshots.

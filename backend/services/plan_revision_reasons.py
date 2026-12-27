@@ -8,6 +8,7 @@ from uuid import UUID
 
 from backend.services.plan_changes import DayPlanChange, compare_plan_content
 from backend.services.plan_content import PlanContentReview
+from backend.services.plan_snapshots import PlanContentSnapshot
 from backend.services.plan_versions import PlanChangeProposal, PlanVersionReference
 
 
@@ -47,7 +48,7 @@ def plan_change_keys(changes: tuple[DayPlanChange, ...]) -> tuple[PlanChangeKey,
 
 def explain_plan_revision(
     base: PlanVersionReference, proposal: PlanChangeProposal,
-    previous: PlanContentReview, proposed: PlanContentReview, reasons: tuple[PlanChangeReason, ...],
+    previous: PlanContentReview | PlanContentSnapshot, proposed: PlanContentReview, reasons: tuple[PlanChangeReason, ...],
 ) -> RevisionExplanation:
     """Bind explicit explanations to the exact base and proposed content."""
     if (type(base) is not PlanVersionReference or type(proposal) is not PlanChangeProposal

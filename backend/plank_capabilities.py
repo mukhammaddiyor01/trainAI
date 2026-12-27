@@ -4,7 +4,7 @@ from uuid import UUID
 
 from sqlalchemy.dialects.postgresql import insert
 
-from backend.database import session_scope
+from backend.database import lock_profile, session_scope
 from backend.models import PlankCapability
 from backend.services.plank_capability import PlankCapabilityDetails, validate_plank_capability
 
@@ -24,5 +24,6 @@ def save_plank_capability(user_id: UUID, details: PlankCapabilityDetails) -> Pla
         index_elements=[PlankCapability.user_id], set_={"answer": details.answer},
     )
     with session_scope() as session:
+        lock_profile(session, user_id)
         session.execute(statement)
     return details

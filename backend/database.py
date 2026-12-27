@@ -45,3 +45,11 @@ def close_database() -> None:
 def check_database_connection() -> None:
     with session_scope() as session:
         session.execute(text("SELECT 1"))
+
+
+def lock_profile(session: Session, user_id):
+    """Serialize plan transactions with changes to an owner's inputs."""
+    from sqlalchemy import select
+    from backend.models import Profile
+
+    return session.scalar(select(Profile).where(Profile.user_id == user_id).with_for_update())

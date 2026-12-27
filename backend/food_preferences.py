@@ -3,7 +3,7 @@
 from uuid import UUID
 from sqlalchemy.dialects.postgresql import insert
 
-from backend.database import session_scope
+from backend.database import lock_profile, session_scope
 from backend.models import FoodPreferences
 from backend.services.food_preferences import FoodPreferencesDetails, validate_food_preferences
 
@@ -29,5 +29,6 @@ def save_food_preferences(user_id: UUID, details: FoodPreferencesDetails) -> Foo
         index_elements=[FoodPreferences.user_id], set_=values,
     )
     with session_scope() as session:
+        lock_profile(session, user_id)
         session.execute(statement)
     return details

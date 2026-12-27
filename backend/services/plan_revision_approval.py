@@ -2,6 +2,7 @@
 
 from backend.services.plan_content import PlanContentReview
 from backend.services.plan_readiness import PlanReadinessReview
+from backend.services.plan_snapshots import PlanContentSnapshot
 from backend.services.plan_revision_reasons import RevisionExplanation, explain_plan_revision
 from backend.services.plan_versions import (
     InvalidPlanApproval, PlanApprovalConflict, PlanApprovalDecision, PlanChangeProposal,
@@ -12,7 +13,7 @@ from backend.services.plan_versions import (
 def decide_revision_approval(
     proposal: PlanChangeProposal, active: PlanVersionReference | None,
     approved_version: PlanVersionReference | None, current_review: PlanReadinessReview | None,
-    previous: PlanContentReview | None, proposed: PlanContentReview | None,
+    previous: PlanContentReview | PlanContentSnapshot | None, proposed: PlanContentReview | None,
     explanation: RevisionExplanation | None, *, confirmed: bool,
 ) -> PlanApprovalDecision:
     """Decide a revision using server loaded content and a fresh readiness review."""
@@ -29,7 +30,7 @@ def decide_revision_approval(
     if (active is None or current_review.owner_id != proposal.owner_id
             or current_review.content_digest != proposal.plan_digest or not current_review.ready_for_proposal):
         raise PlanApprovalConflict("The revision is not ready for approval.")
-    if (type(previous) is not PlanContentReview or type(proposed) is not PlanContentReview
+    if (type(previous) not in (PlanContentReview, PlanContentSnapshot) or type(proposed) is not PlanContentReview
             or type(explanation) is not RevisionExplanation):
         raise InvalidPlanApproval("Provide the revision content and explanations.")
     expected = explain_plan_revision(active, proposal, previous, proposed, explanation.reasons)

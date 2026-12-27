@@ -4,7 +4,7 @@ from uuid import UUID
 
 from sqlalchemy.dialects.postgresql import insert
 
-from backend.database import session_scope
+from backend.database import lock_profile, session_scope
 from backend.models import TrainingPreferences
 from backend.services.training_preferences import TrainingPreferencesDetails, validate_training_preferences
 
@@ -34,5 +34,6 @@ def save_training_preferences(user_id: UUID, details: TrainingPreferencesDetails
         index_elements=[TrainingPreferences.user_id], set_=values,
     )
     with session_scope() as session:
+        lock_profile(session, user_id)
         session.execute(statement)
     return details

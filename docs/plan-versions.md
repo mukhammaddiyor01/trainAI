@@ -155,5 +155,23 @@ The current catalog and policy blockers still prevent live approval.
 Migration 0017 defines weekly proposal and version tables. Owner scoped foreign
 keys link a revision to its base and an approved version to its proposal.
 The schema preserves content snapshots, digests and explanations, with one
-active version per owner. The transaction that loads current inputs, recomputes
-readiness and activates a version remains to be implemented.
+active version per owner.
+
+## Transactional storage
+
+`create_weekly_plan_proposal` locks the owner's profile, loads saved inputs and
+the active calorie target, and reviews the draft before saving a pending
+proposal. Revisions bind explicit reasons to the active base. Initial plans
+have no revision reasons.
+
+`approve_weekly_plan_proposal` requires confirmation and locks the same profile.
+It verifies the stored content digest, reloads current inputs, recomputes
+readiness, and checks the base version and explanations. It supersedes the
+previous version and creates the new version in one transaction. An approved
+retry returns the original version. Profile and preference writers share the
+profile lock so input changes serialize with approval.
+
+Historical content is decoded against its stored digest for comparison.
+Current suitability is evaluated for the proposed content using current inputs.
+The existing catalog and policy blockers prevent real proposal creation and
+approval. The service has no HTTP endpoint yet.

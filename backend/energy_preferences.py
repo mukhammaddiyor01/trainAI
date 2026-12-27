@@ -4,7 +4,7 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 
-from backend.database import session_scope
+from backend.database import lock_profile, session_scope
 from backend.models import EnergyPreferences, Profile
 from backend.services.profiles import ProfileDetails, validate_profile
 from backend.services.energy_preferences import EnergyPreferencesDetails, validate_energy_preferences
@@ -25,6 +25,7 @@ def save_energy_preferences(user_id: UUID, details: EnergyPreferencesDetails) ->
         index_elements=[EnergyPreferences.user_id], set_=values,
     )
     with session_scope() as session:
+        lock_profile(session, user_id)
         session.execute(statement)
     return details
 

@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 
 from backend.services.plan_content import PlanContentReview, PlannedExercise, PlannedMeal
+from backend.services.plan_snapshots import PlanContentSnapshot
 
 
 @dataclass(frozen=True)
@@ -28,10 +29,10 @@ class DayPlanChange:
 
 
 def compare_plan_content(
-    previous: PlanContentReview, proposed: PlanContentReview,
+    previous: PlanContentReview | PlanContentSnapshot, proposed: PlanContentReview | PlanContentSnapshot,
 ) -> tuple[DayPlanChange, ...]:
     """Compare normalized content reviews supplied by the server."""
-    if type(previous) is not PlanContentReview or type(proposed) is not PlanContentReview:
+    if type(previous) not in (PlanContentReview, PlanContentSnapshot) or type(proposed) not in (PlanContentReview, PlanContentSnapshot):
         raise ValueError("Provide two validated plan content reviews.")
     if (tuple(day.weekday for day in previous.days) != tuple(range(1, 8))
             or tuple(day.weekday for day in proposed.days) != tuple(range(1, 8))):

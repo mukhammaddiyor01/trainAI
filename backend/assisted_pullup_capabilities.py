@@ -4,7 +4,7 @@ from uuid import UUID
 
 from sqlalchemy.dialects.postgresql import insert
 
-from backend.database import session_scope
+from backend.database import lock_profile, session_scope
 from backend.models import AssistedPullupCapability
 from backend.services.assisted_pullup_capability import (
     AssistedPullupCapabilityDetails,
@@ -29,5 +29,6 @@ def save_assisted_pullup_capability(
         index_elements=[AssistedPullupCapability.user_id], set_={"answer": details.answer},
     )
     with session_scope() as session:
+        lock_profile(session, user_id)
         session.execute(statement)
     return details
