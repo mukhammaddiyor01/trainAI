@@ -1,5 +1,16 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Session Handoff — Resume Next Session
+
+- Weekly draft review, manual editor, session capacity comparison, weekly
+  energy comparison and macronutrient coverage are implemented and pushed
+  to `develop`. The latest full disposable PostgreSQL run passed 353 tests.
+- The configured database was not accessed. Browser interaction for the
+  latest editor changes has not been manually verified.
+- Resume by reading all project-owned Markdown and checking the current
+  branch and handoff. Review catalog composition and nutrition-policy
+  evidence before enabling proposals. Existing blockers remain active.
+
 ## Current Checkpoint — Weekly Macronutrient Coverage
 
 - Added independent weekly protein, fat and carbohydrate totals with
