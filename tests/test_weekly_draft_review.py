@@ -14,6 +14,7 @@ class DraftReviewGuardTests(unittest.TestCase):
         with TestClient(create_app(), base_url="http://127.0.0.1") as client:
             path = "/api/weekly-plans/draft-review"
             origin = {"origin": "http://127.0.0.1"}
+            self.assertEqual(client.get("/weekly-plan/draft", follow_redirects=False).status_code, 303)
             self.assertEqual(client.post(path, json={}).status_code, 403)
             self.assertEqual(client.post(path, json={}, headers=origin).status_code, 401)
 
@@ -23,6 +24,20 @@ class DraftReviewDatabaseTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         api_tests.WeeklyPlanApiTests.setUpClass()
+
+    def test_private_editor_renders_catalog_and_local_assets(self):
+        helpers = api_tests.WeeklyPlanApiTests()
+        with TestClient(create_app(), base_url="http://127.0.0.1") as client:
+            helpers.sign_in(client)
+            response = client.get("/weekly-plan/draft")
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.headers["cache-control"], "no-store")
+            self.assertEqual(response.text.count('class="draft-day auth-panel"'), 7)
+            self.assertIn('id="exercise-template"', response.text)
+            self.assertIn('id="portion-template"', response.text)
+            self.assertIn('/static/js/weekly-draft.js', response.text)
+            self.assertEqual(client.get("/static/js/weekly-draft.js").status_code, 200)
+            self.assertIn('/weekly-plan/draft', client.get("/weekly-plan").text)
 
     def test_review_reports_blockers_without_creating_a_plan(self):
         helpers = api_tests.WeeklyPlanApiTests()

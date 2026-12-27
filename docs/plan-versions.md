@@ -223,3 +223,12 @@ daily energy comparisons. Unknown energy values remain null. Missing saved
 inputs return 409 and invalid drafts return 422. The response does not expose
 source digests or private input snapshots. A successful review does not
 authorize approval or guarantee that later inputs remain unchanged.
+
+## Manual draft editor
+
+Open `/weekly-plan/draft` from weekly plans while signed in. Enter exercises,
+sets, repetitions or hold seconds, rest, meal times and food portions for
+each weekday. The editor uses the bundled catalog and sends the explicit
+schedule to the draft-review endpoint. Match saved availability and meal times.
+The editor does not save drafts or create proposals. Results are cleared when
+the inputs change. Current catalog and policy blockers still apply.

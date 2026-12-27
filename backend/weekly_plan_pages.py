@@ -7,6 +7,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.concurrency import run_in_threadpool
 
+from backend.catalogs import load_exercises, load_foods
 from backend.config import DatabaseConfigurationError
 from backend.guards import optional_account
 from backend.routes import templates
@@ -40,6 +41,19 @@ async def weekly_plan_home(request: Request):
     except (DatabaseConfigurationError, SQLAlchemyError):
         return page(request, "weekly-plan.html", {"unavailable": True}, 503)
     return page(request, "weekly-plan.html", {"versions": versions, "proposals": proposals})
+
+
+@router.get("/weekly-plan/draft", response_class=HTMLResponse)
+async def weekly_plan_draft_page(request: Request):
+    try:
+        identity = await identity_or_redirect(request)
+        if isinstance(identity, RedirectResponse):
+            return identity
+        exercises, foods = await run_in_threadpool(lambda: (load_exercises(), load_foods()))
+    except (DatabaseConfigurationError, SQLAlchemyError, ValueError):
+        return page(request, "weekly-plan-draft.html", {"unavailable": True}, 503)
+    return page(request, "weekly-plan-draft.html",
+                {"weekdays": WEEKDAYS, "exercises": exercises, "foods": foods})
 
 
 @router.get("/weekly-plan/versions/{version_id}", response_class=HTMLResponse)

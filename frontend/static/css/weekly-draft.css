@@ -1,0 +1,10 @@
+.draft-day summary { cursor: pointer; font-size: 1.3rem; font-weight: 600; }
+.draft-day[open] summary { margin-bottom: 1rem; }
+.draft-day h2 { margin-top: 1.25rem; }
+.draft-entry { border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin: 12px 0; min-width: 0; }
+.draft-entry legend { padding-inline: 6px; font-weight: 600; }
+.draft-entry label { display: grid; gap: 5px; margin-bottom: 10px; }
+.draft-entry input, .draft-entry select { min-width: 0; width: 100%; box-sizing: border-box; }
+.draft-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+.draft-entry button, .draft-day > button { margin: 4px 8px 4px 0; }
+@media (max-width: 500px) { .draft-fields { grid-template-columns: 1fr; } }

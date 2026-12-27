@@ -1,5 +1,18 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Manual Weekly Draft Editor
+
+- Added the private weekly draft editor with seven weekday sections,
+  bounded exercise and meal entries, and catalog selections.
+- The editor calls the nonpersistent draft review API and shows issue counts
+  and daily energy differences. Editing clears stale results.
+- All 347 tests passed in disposable PostgreSQL. JavaScript syntax passed.
+  The temporary cluster was removed. The configured database was not accessed.
+- Browser interaction was not manually verified. Drafts are not saved and
+  current catalog and policy blockers still prevent proposal creation.
+- Next: review the outstanding catalog and policy evidence before enabling
+  proposal generation.
+
 ## Current Checkpoint — Nonpersistent Weekly Draft Review
 
 - Added a guarded draft-review endpoint that evaluates explicit days against

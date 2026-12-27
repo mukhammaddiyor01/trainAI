@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review a weekly draft — TrainAI</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css').path }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/auth.css').path }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/profile.css').path }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/calorie-preview.css').path }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/css/weekly-draft.css').path }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap"><a class="wordmark" href="/">Train<span>AI</span><i aria-hidden="true"></i></a><nav aria-label="Plan navigation"><a href="/weekly-plan">Weekly plans</a><a href="/account">Your account</a></nav></header>
+  <main id="main" class="wrap profile-page calorie-page">
+    <h1>Review a weekly draft.</h1>
+    {% if unavailable %}
+    <p role="alert">The draft editor is temporarily unavailable. Try again later.</p>
+    {% else %}
+    <p class="lead">Enter an explicit seven-day schedule to check it against your saved preferences. This review does not save or activate a plan.</p>
+    <p class="field-help">Use two available strength days with a recovery day between them. Match your saved meal times. Catalog entries may still be blocked for planning.</p>
+    <form id="weekly-draft-form">
+      {% for day in weekdays %}
+      <details class="draft-day auth-panel" {% if loop.first %}open{% endif %} data-weekday="{{ loop.index }}">
+        <summary>{{ day }}</summary>
+        <h2>Training</h2>
+        <div class="exercise-list"></div>
+        <button type="button" data-action="add-exercise">Add exercise</button>
+        <h2>Meals</h2>
+        <div class="meal-list"></div>
+        <button type="button" data-action="add-meal">Add meal</button>
+      </details>
+      {% endfor %}
+      <button type="submit">Review draft</button>
+    </form>
+    <p id="draft-message" role="status" aria-live="polite"></p>
+    <section id="draft-result" class="auth-panel" hidden aria-labelledby="result-title">
+      <h2 id="result-title">Review results</h2>
+      <p id="draft-status"></p>
+      <h3>Review issues</h3>
+      <ul id="draft-issues"></ul>
+      <h3>Daily energy comparison</h3>
+      <ul id="draft-energy"></ul>
+    </section>
+    <template id="exercise-template">
+      <fieldset class="draft-entry">
+        <legend>Exercise</legend>
+        <label>Exercise
+          <select data-field="exercise" required>
+            <option value="">Choose an exercise</option>
+            {% for exercise in exercises %}
+            <option value="{{ exercise.id }}" data-static="{{ 'true' if exercise.force == 'static' else 'false' }}">{{ exercise.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <div class="draft-fields">
+          <label>Sets <input data-field="sets" type="number" min="1" max="20" required></label>
+          <label>Repetitions <input data-field="repetitions" type="number" min="1" max="100" required></label>
+          <label>Hold seconds <input data-field="hold" type="number" min="1" max="600" disabled></label>
+          <label>Rest seconds <input data-field="rest" type="number" min="1" max="10800" required></label>
+        </div>
+        <button type="button" data-action="remove">Remove exercise</button>
+      </fieldset>
+    </template>
+    <template id="meal-template">
+      <fieldset class="draft-entry">
+        <legend>Meal</legend>
+        <label>Local time <input data-field="time" type="time" required></label>
+        <div class="portion-list"></div>
+        <button type="button" data-action="add-portion">Add portion</button>
+        <button type="button" data-action="remove">Remove meal</button>
+      </fieldset>
+    </template>
+    <template id="portion-template">
+      <fieldset class="draft-entry">
+        <legend>Portion</legend>
+        <label>Food
+          <select data-field="food" required>
+            <option value="">Choose a food</option>
+            {% for food in foods %}
+            <option value="{{ food.id }}">{{ food.name }} ({{ food.preparation_state }})</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Grams <input data-field="grams" type="number" min="0.01" max="10000" step="any" required></label>
+        <button type="button" data-action="remove">Remove portion</button>
+      </fieldset>
+    </template>
+    <script defer src="{{ url_for('static', path='/js/weekly-draft.js').path }}"></script>
+    {% endif %}
+  </main>
+</body>
+</html>

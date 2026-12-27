@@ -1,0 +1,138 @@
+"use strict";
+
+const form = document.getElementById("weekly-draft-form");
+if (form) {
+  const result = document.getElementById("draft-result");
+  const message = document.getElementById("draft-message");
+  const field = (node, name) => node.querySelector(`[data-field="${name}"]`);
+  const add = (parent, template) => {
+    const fragment = document.getElementById(`${template}-template`).content.cloneNode(true);
+    const node = fragment.firstElementChild;
+    parent.append(fragment);
+    return node;
+  };
+  const addMeal = (day) => {
+    const meal = add(day.querySelector(".meal-list"), "meal");
+    add(meal.querySelector(".portion-list"), "portion");
+  };
+  const invalidate = () => {
+    result.hidden = true;
+    message.textContent = "";
+  };
+  const updateMode = (select) => {
+    const entry = select.closest("fieldset");
+    const isStatic = select.selectedOptions[0]?.dataset.static === "true";
+    const reps = field(entry, "repetitions");
+    const hold = field(entry, "hold");
+    reps.disabled = isStatic;
+    reps.required = !isStatic;
+    hold.disabled = !isStatic;
+    hold.required = isStatic;
+  };
+  form.querySelectorAll(".draft-day").forEach(addMeal);
+  form.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-action]");
+    if (!button) return;
+    const day = button.closest(".draft-day");
+    if (!day) return;
+    const action = button.dataset.action;
+    if (action === "add-exercise") {
+      const list = day.querySelector(".exercise-list");
+      if (list.children.length < 20) add(list, "exercise");
+    }
+    if (action === "add-meal" && day.querySelector(".meal-list").children.length < 8) addMeal(day);
+    if (action === "add-portion") {
+      const list = button.closest("fieldset").querySelector(".portion-list");
+      if (list.children.length < 50) add(list, "portion");
+    }
+    if (action === "remove") button.closest("fieldset").remove();
+    invalidate();
+  });
+  form.addEventListener("change", (event) => {
+    if (event.target.matches('[data-field="exercise"]')) updateMode(event.target);
+    invalidate();
+  });
+  form.addEventListener("input", invalidate);
+  form.addEventListener("invalid", (event) => {
+    const day = event.target.closest("details");
+    if (day) day.open = true;
+  }, true);
+  const collect = () => Array.from(form.querySelectorAll(".draft-day"), (day) => ({
+    weekday: Number(day.dataset.weekday),
+    exercises: Array.from(day.querySelectorAll(".exercise-list > fieldset"), (entry) => {
+      const isStatic = field(entry, "exercise").selectedOptions[0]?.dataset.static === "true";
+      return {
+        exercise_id: field(entry, "exercise").value,
+        sets: Number(field(entry, "sets").value),
+        repetitions: isStatic ? null : Number(field(entry, "repetitions").value),
+        hold_seconds: isStatic ? Number(field(entry, "hold").value) : null,
+        rest_seconds: Number(field(entry, "rest").value),
+        recovery: "non_consecutive_days",
+      };
+    }),
+    meals: Array.from(day.querySelectorAll(".meal-list > fieldset"), (meal) => ({
+      local_time: field(meal, "time").value,
+      portions: Array.from(meal.querySelectorAll(".portion-list > fieldset"), (portion) => ({
+        food_id: field(portion, "food").value,
+        grams: Number(field(portion, "grams").value),
+      })),
+    })),
+  }));
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (form.dataset.busy === "true") return;
+    const days = collect();
+    const button = form.querySelector('button[type="submit"]');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    form.dataset.busy = "true";
+    // Prevent edits while the result is being calculated.
+    form.inert = true;
+    button.disabled = true;
+    result.hidden = true;
+    message.textContent = "Reviewing the draft…";
+    try {
+      const response = await fetch("/api/weekly-plans/draft-review", {
+        method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ days }), signal: controller.signal,
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        message.textContent = response.status === 401 ? "Your session expired. Sign in again."
+          : response.status === 409 ? "Complete your saved plan inputs first."
+          : "Check the schedule, catalog selections and meal times.";
+        return;
+      }
+      document.getElementById("draft-status").textContent = data.ready_for_proposal
+        ? "The draft passed this review. No plan was saved."
+        : "The draft has unresolved review issues. No plan was saved.";
+      const issues = document.getElementById("draft-issues");
+      issues.replaceChildren();
+      data.issues.forEach((issue) => {
+        const item = document.createElement("li");
+        item.textContent = `${issue.code.replaceAll("_", " ")} · ${issue.count}`;
+        issues.append(item);
+      });
+      const energy = document.getElementById("draft-energy");
+      energy.replaceChildren();
+      const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+      data.energy.forEach((day) => {
+        const item = document.createElement("li");
+        const planned = day.planned_kcal === null ? "unknown" : `${Math.round(day.planned_kcal)} kcal`;
+        const delta = day.difference_kcal === null ? "unknown" : `${Math.round(day.difference_kcal)} kcal`;
+        item.textContent = `${weekdays[day.weekday - 1]} · planned ${planned} · difference ${delta}`;
+        energy.append(item);
+      });
+      result.hidden = false;
+      message.textContent = "Review complete.";
+    } catch (error) {
+      message.textContent = "The review could not be completed. Try again.";
+    } finally {
+      clearTimeout(timeout);
+      form.inert = false;
+      button.disabled = false;
+      form.dataset.busy = "false";
+    }
+  });
+}
