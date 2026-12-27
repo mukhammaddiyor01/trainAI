@@ -78,3 +78,24 @@ class WeeklyVersionListResponse(PlanContract):
 class WeeklyPlanDayResponse(PlanContract):
     day: DayEntry
     reasons: list[ChangeReasonEntry] = Field(max_length=29)
+
+
+class WeeklyDraftReviewInput(PlanContract):
+    days: list[DayEntry] = Field(min_length=7, max_length=7)
+
+
+class DraftIssueCount(PlanContract):
+    code: str = Field(min_length=1, max_length=80, pattern=r"^[a-z_]+$")
+    count: int = Field(ge=1, le=10000)
+
+
+class DraftEnergyDay(PlanContract):
+    weekday: int = Field(ge=1, le=7)
+    planned_kcal: float | None
+    difference_kcal: float | None
+
+
+class WeeklyDraftReviewResponse(PlanContract):
+    ready_for_proposal: bool
+    issues: list[DraftIssueCount] = Field(max_length=100)
+    energy: list[DraftEnergyDay] = Field(min_length=7, max_length=7)

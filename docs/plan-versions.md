@@ -209,3 +209,17 @@ A pending proposal requires an explicit checkbox confirmation before the
 browser calls the existing approval endpoint. Approval rechecks readiness
 and the active version. A successful response opens the approved version.
 The page does not generate drafts. Catalog blockers still apply.
+
+## Draft review without persistence
+
+`POST /api/weekly-plans/draft-review` accepts a strict object containing
+seven explicit days. It uses the same 65536-byte limit, session owner and
+exact Origin guard as proposal creation. It reads the current inputs under
+the profile lock and runs the existing readiness review without saving a
+proposal or changing a version.
+
+The response contains readiness, issue counts grouped by code, and seven
+daily energy comparisons. Unknown energy values remain null. Missing saved
+inputs return 409 and invalid drafts return 422. The response does not expose
+source digests or private input snapshots. A successful review does not
+authorize approval or guarantee that later inputs remain unchanged.

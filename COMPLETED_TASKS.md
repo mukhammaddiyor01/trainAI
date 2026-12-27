@@ -1,5 +1,18 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Nonpersistent Weekly Draft Review
+
+- Added a guarded draft-review endpoint that evaluates explicit days against
+  current saved inputs without creating a proposal or changing a version.
+- The response reports issue counts and daily energy differences, preserving
+  unknown values. Existing readiness blockers remain active.
+- Tests cover authentication, Origin, strict input, missing inputs, duplicate
+  weekdays, real readiness blockers and absence of saved versions.
+- All 346 tests passed in disposable PostgreSQL. The cluster was removed.
+  The configured database was not accessed or migrated.
+- Next: connect an explicit draft-entry interface to this review endpoint.
+  Proposal creation remains blocked until catalog and policy review is complete.
+
 ## Current Checkpoint — Private Weekly Plan Review Pages
 
 - Added signed-in weekly plan history and owner-scoped proposal and version

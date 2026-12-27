@@ -256,3 +256,11 @@ def list_weekly_plan_proposals(user_id: UUID) -> tuple[PlanChangeProposal, ...]:
                                .order_by(WeeklyPlanProposal.created_at.desc(), WeeklyPlanProposal.id.desc())
                                .limit(20)).all()
         return tuple(_proposal_reference(row) for row in rows)
+
+
+def review_weekly_plan_draft(user_id: UUID, days: tuple[PlannedDay, ...]):
+    """Review an explicit draft against one consistent snapshot without saving it."""
+    with session_scope() as session:
+        profile = lock_profile(session, user_id)
+        inputs = _plan_inputs(session, user_id, profile)
+        return review_plan_readiness(days=days, **inputs)

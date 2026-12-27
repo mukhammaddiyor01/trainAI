@@ -1,5 +1,6 @@
 """Authenticated weekly plan proposals, approvals, and version reads."""
 
+from collections import Counter
 from dataclasses import asdict
 import json
 from uuid import UUID
@@ -14,11 +15,12 @@ from backend.schemas import CalorieApprovalInput
 from backend.services.plan_versions import PlanApprovalConflict
 from backend.weekly_plan_schemas import (
     ChangeReasonEntry, DayEntry, WeeklyPlanDayResponse, WeeklyProposalInput, WeeklyProposalResponse,
-    WeeklyVersionListResponse, WeeklyVersionResponse,
+    WeeklyVersionListResponse, WeeklyVersionResponse, WeeklyDraftReviewInput, WeeklyDraftReviewResponse,
+    DraftIssueCount, DraftEnergyDay,
 )
 from backend.weekly_plans import (
     WeeklyPlanNotFound, WeeklyPlanNotReady, approve_weekly_plan_proposal, create_weekly_plan_proposal,
-    list_weekly_plan_versions, read_weekly_plan_proposal, read_weekly_plan_version,
+    list_weekly_plan_versions, read_weekly_plan_proposal, read_weekly_plan_version, review_weekly_plan_draft,
 )
 
 
@@ -53,6 +55,29 @@ def day_response(snapshot, weekday, reasons=()):
 def require_weekday(weekday: int):
     if not 1 <= weekday <= 7:
         raise HTTPException(422, "Choose a weekday from 1 to 7.")
+
+
+@router.post("/draft-review", response_model=WeeklyDraftReviewResponse,
+             dependencies=[Depends(require_same_origin)])
+async def review_draft(request: Request, identity: AuthenticatedAccount):
+    values = await read_json(request, MAX_DRAFT_BYTES)
+    try:
+        draft = WeeklyDraftReviewInput.model_validate(values)
+    except ValidationError:
+        raise HTTPException(422, "Check the weekly draft.") from None
+    try:
+        review = await run_in_threadpool(review_weekly_plan_draft, identity.user_id,
+                                         tuple(day.to_day() for day in draft.days))
+    except WeeklyPlanNotReady:
+        raise HTTPException(409, "Complete the saved plan inputs first.") from None
+    except ValueError:
+        raise HTTPException(422, "The draft could not be validated.") from None
+    counts = Counter(issue.code for issue in review.issues)
+    return WeeklyDraftReviewResponse(
+        ready_for_proposal=review.ready_for_proposal,
+        issues=[DraftIssueCount(code=code, count=count) for code, count in sorted(counts.items())],
+        energy=[DraftEnergyDay(**asdict(day)) for day in review.energy_differences],
+    )
 
 
 @router.post("/proposals", response_model=WeeklyProposalResponse, status_code=201,
