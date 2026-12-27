@@ -124,6 +124,19 @@ if (form) {
         item.textContent = `${weekdays[day.weekday - 1]} · planned ${planned} · difference ${delta}`;
         energy.append(item);
       });
+      const timing = document.getElementById("draft-timing");
+      timing.replaceChildren();
+      data.session_timing.forEach((day) => {
+        const item = document.createElement("li");
+        const status = {
+          exceeds: "Known time exceeds capacity",
+          no_time_for_repetitions: "No time remains for repetitions",
+          unresolved: "Repetition time is unknown",
+          known_work_fits: "Known work fits; transitions are unmeasured",
+        }[day.capacity_status];
+        item.textContent = `${weekdays[day.weekday - 1]} · ${day.known_seconds}s known of ${day.available_seconds}s · ${status}`;
+        timing.append(item);
+      });
       result.hidden = false;
       message.textContent = "Review complete.";
     } catch (error) {

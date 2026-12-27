@@ -1,5 +1,18 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Session Capacity Comparison
+
+- Added deterministic comparisons of known hold and rest time against each
+  training day's available seconds. Untimed repetitions remain unresolved.
+- Draft review exposes the comparison in its API and editor. Exhausted
+  capacity with untimed repetitions adds a readiness issue.
+- Boundary and API checks passed in the full 348-test disposable PostgreSQL
+  suite. JavaScript syntax passed. The temporary cluster was removed.
+  The configured database was not accessed; browser interaction was not
+  manually verified.
+- Next: review the remaining duration and nutrition policies and catalog
+  evidence. Automatic proposal creation remains blocked.
+
 ## Current Checkpoint — Manual Weekly Draft Editor
 
 - Added the private weekly draft editor with seven weekday sections,

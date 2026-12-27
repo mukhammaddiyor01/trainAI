@@ -62,5 +62,9 @@ class DraftReviewDatabaseTests(unittest.TestCase):
             self.assertIn("session_duration_policy_unreviewed", codes)
             self.assertIn("nutrition_target_policy_unreviewed", codes)
             self.assertEqual(len(data["energy"]), 7)
+            self.assertEqual(len(data["session_timing"]), 2)
+            for timing in data["session_timing"]:
+                self.assertEqual(timing["remaining_seconds"],
+                                 timing["available_seconds"] - timing["known_seconds"])
             self.assertEqual(client.get("/api/weekly-plans/versions").json(), {"items": []})
             self.assertIn("No saved proposals yet", client.get("/weekly-plan").text)

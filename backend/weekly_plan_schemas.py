@@ -95,7 +95,17 @@ class DraftEnergyDay(PlanContract):
     difference_kcal: float | None
 
 
+class DraftSessionTiming(PlanContract):
+    weekday: int = Field(ge=1, le=7)
+    available_seconds: int = Field(ge=1)
+    known_seconds: int = Field(ge=0)
+    remaining_seconds: int
+    has_untimed_repetitions: bool
+    capacity_status: Literal["exceeds", "no_time_for_repetitions", "unresolved", "known_work_fits"]
+
+
 class WeeklyDraftReviewResponse(PlanContract):
     ready_for_proposal: bool
     issues: list[DraftIssueCount] = Field(max_length=100)
     energy: list[DraftEnergyDay] = Field(min_length=7, max_length=7)
+    session_timing: list[DraftSessionTiming] = Field(max_length=2)

@@ -85,6 +85,10 @@ def review_plan_readiness(
         planned = delta = mean_absolute = None
     weekly_energy = WeeklyEnergyComparison(len(known), weekly_target, planned, delta, mean_absolute)
 
+    for timing in content.session_timing:
+        if timing.capacity_status in ("exceeds", "no_time_for_repetitions"):
+            issues.append(ReadinessIssue("session_capacity_exhausted", timing.weekday))
+
     # The current catalog and policies do not establish full session duration or
     # an acceptable difference from the daily energy target.
     issues.append(ReadinessIssue("session_duration_policy_unreviewed"))

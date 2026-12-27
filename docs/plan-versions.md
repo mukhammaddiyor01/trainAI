@@ -232,3 +232,12 @@ each weekday. The editor uses the bundled catalog and sends the explicit
 schedule to the draft-review endpoint. Match saved availability and meal times.
 The editor does not save drafts or create proposals. Results are cleared when
 the inputs change. Current catalog and policy blockers still apply.
+
+## Session capacity comparison
+
+Draft review returns a timing comparison for each training day. Known seconds
+include static holds and between-set rest. Repetition and transition durations
+are not estimated. If known work leaves no time for untimed repetitions, the
+review reports a session capacity issue. A known-work fit does not establish
+that the complete session fits. The existing duration-policy blocker remains
+until a complete policy is reviewed.

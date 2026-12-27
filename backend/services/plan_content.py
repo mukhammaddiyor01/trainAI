@@ -4,6 +4,7 @@ from dataclasses import asdict, dataclass
 from hashlib import sha256
 import json
 from math import fsum
+from typing import Literal
 
 from backend.services.catalog_use import (
     exercise_by_id, exercise_selection_blockers, food_by_id, food_selection_blockers, nutrition_for_portions,
@@ -76,6 +77,16 @@ class SessionTiming:
     @property
     def seconds_after_known_work(self) -> int:
         return self.available_seconds - self.known_seconds
+
+    @property
+    def capacity_status(self) -> Literal["exceeds", "no_time_for_repetitions", "unresolved", "known_work_fits"]:
+        """Compare only measured work and rest. Transitions remain unmeasured."""
+        remaining = self.seconds_after_known_work
+        if remaining < 0:
+            return "exceeds"
+        if self.has_untimed_repetitions:
+            return "no_time_for_repetitions" if remaining == 0 else "unresolved"
+        return "known_work_fits"
 
 
 @dataclass(frozen=True)
