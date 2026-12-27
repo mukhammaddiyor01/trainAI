@@ -129,6 +129,15 @@ if (form) {
       weeklyText.textContent = weekly.known_days < 7
         ? `Energy is known for ${weekly.known_days} of 7 days. Weekly differences are unknown.`
         : `Planned ${Math.round(weekly.planned_kcal)} kcal · target ${Math.round(weekly.target_kcal)} kcal · net difference ${Math.round(weekly.difference_kcal)} kcal · mean absolute daily difference ${Math.round(weekly.mean_absolute_daily_difference_kcal)} kcal.`;
+      const macros = document.getElementById("draft-macros");
+      macros.replaceChildren();
+      const names = { protein_g: "Protein", fat_g: "Fat", carbohydrate_g: "Carbohydrate" };
+      data.macronutrients.forEach((macro) => {
+        const item = document.createElement("li");
+        const total = macro.weekly_grams === null ? "weekly total unknown" : `${macro.weekly_grams.toFixed(1)} g`;
+        item.textContent = `${names[macro.nutrient]} · ${total} · ${macro.known_days}/7 days known`;
+        macros.append(item);
+      });
       const timing = document.getElementById("draft-timing");
       timing.replaceChildren();
       data.session_timing.forEach((day) => {

@@ -248,3 +248,11 @@ Draft review reports the weekly target, planned total, net difference and mean
 absolute daily difference. Opposing daily differences can cancel in the net
 total. When any day has unknown energy, weekly planned totals and differences
 remain unknown. No acceptable deviation threshold is implied.
+
+## Weekly macronutrient coverage
+
+Draft review totals protein, fat and carbohydrate grams independently. A
+nutrient's weekly total is available only when all seven days are known.
+Zero is a known value. These totals do not determine nutritional adequacy or
+personal targets. The [NIDDK Body Weight Planner](https://www.niddk.nih.gov/health-information/weight-management/body-weight-planner)
+describes a separate personalized calorie planning tool and its scope.

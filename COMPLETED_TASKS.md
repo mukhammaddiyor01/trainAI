@@ -1,5 +1,16 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Weekly Macronutrient Coverage
+
+- Added independent weekly protein, fat and carbohydrate totals with
+  known-day counts. Missing values keep the respective total unknown.
+- Draft review exposes the totals through the API and editor.
+- All 353 disposable PostgreSQL tests passed. JavaScript syntax passed.
+  The temporary cluster was removed. The configured database was not accessed.
+- No nutrient adequacy thresholds or approval rules were added. Existing
+  catalog and policy blockers remain.
+- Next: review catalog composition and nutrition-policy evidence.
+
 ## Current Checkpoint — Weekly Energy Comparison
 
 - Added a validated seven-day energy comparison that preserves unknown days

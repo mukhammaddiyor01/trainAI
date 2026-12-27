@@ -16,7 +16,7 @@ from backend.services.plan_versions import PlanApprovalConflict
 from backend.weekly_plan_schemas import (
     ChangeReasonEntry, DayEntry, WeeklyPlanDayResponse, WeeklyProposalInput, WeeklyProposalResponse,
     WeeklyVersionListResponse, WeeklyVersionResponse, WeeklyDraftReviewInput, WeeklyDraftReviewResponse,
-    DraftIssueCount, DraftEnergyDay, DraftSessionTiming, DraftWeeklyEnergy,
+    DraftIssueCount, DraftEnergyDay, DraftSessionTiming, DraftWeeklyEnergy, DraftNutrientCoverage,
 )
 from backend.weekly_plans import (
     WeeklyPlanNotFound, WeeklyPlanNotReady, approve_weekly_plan_proposal, create_weekly_plan_proposal,
@@ -78,6 +78,7 @@ async def review_draft(request: Request, identity: AuthenticatedAccount):
         issues=[DraftIssueCount(code=code, count=count) for code, count in sorted(counts.items())],
         energy=[DraftEnergyDay(**asdict(day)) for day in review.energy_differences],
         weekly_energy=DraftWeeklyEnergy(**asdict(review.weekly_energy)),
+        macronutrients=[DraftNutrientCoverage(**asdict(item)) for item in review.macronutrients],
         session_timing=[DraftSessionTiming(
             weekday=timing.weekday, available_seconds=timing.available_seconds,
             known_seconds=timing.known_seconds, remaining_seconds=timing.seconds_after_known_work,

@@ -112,9 +112,16 @@ class DraftWeeklyEnergy(PlanContract):
     mean_absolute_daily_difference_kcal: float | None
 
 
+class DraftNutrientCoverage(PlanContract):
+    nutrient: Literal["protein_g", "fat_g", "carbohydrate_g"]
+    known_days: int = Field(ge=0, le=7)
+    weekly_grams: float | None
+
+
 class WeeklyDraftReviewResponse(PlanContract):
     ready_for_proposal: bool
     issues: list[DraftIssueCount] = Field(max_length=100)
     energy: list[DraftEnergyDay] = Field(min_length=7, max_length=7)
     session_timing: list[DraftSessionTiming] = Field(max_length=2)
     weekly_energy: DraftWeeklyEnergy
+    macronutrients: list[DraftNutrientCoverage] = Field(min_length=3, max_length=3)

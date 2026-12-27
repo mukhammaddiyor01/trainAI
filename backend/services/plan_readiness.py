@@ -10,7 +10,7 @@ from backend.services.energy_preferences import EnergyPreferencesDetails
 from backend.services.food_preferences import FoodPreferencesDetails
 from backend.services.goals import GoalDetails
 from backend.services.movement_limitations import MovementLimitationsDetails
-from backend.services.plan_content import PlannedDay, SessionTiming, ShoppingItem, review_weekly_plan_content
+from backend.services.plan_content import DailyPlanNutrition, PlannedDay, SessionTiming, ShoppingItem, review_weekly_plan_content
 from backend.services.plan_sources import PlanTargetReference, plan_source_snapshot
 from backend.services.plank_capability import PlankCapabilityDetails
 from backend.services.profiles import ProfileDetails
@@ -70,12 +70,35 @@ def compare_weekly_energy(
 
 
 @dataclass(frozen=True)
+class NutrientCoverage:
+    nutrient: str
+    known_days: int
+    weekly_grams: float | None
+
+
+def summarize_weekly_macronutrients(days: tuple[DailyPlanNutrition, ...]) -> tuple[NutrientCoverage, ...]:
+    """Sum complete weeks per nutrient, keeping missing values distinct from zero."""
+    if (type(days) is not tuple or len(days) != 7
+            or any(type(day) is not DailyPlanNutrition or type(day.weekday) is not int for day in days)
+            or {day.weekday for day in days} != set(range(1, 8))):
+        raise ValueError("Provide seven distinct nutrition days.")
+    result = []
+    for name in ("protein_g", "fat_g", "carbohydrate_g"):
+        values = [getattr(day, name) for day in days if getattr(day, name) is not None]
+        if any(type(value) not in (int, float) or not isfinite(value) or value < 0 for value in values):
+            raise ValueError("Provide finite nonnegative nutrient values.")
+        result.append(NutrientCoverage(name, len(values), fsum(values) if len(values) == 7 else None))
+    return tuple(result)
+
+
+@dataclass(frozen=True)
 class PlanReadinessReview:
     owner_id: UUID
     source_digest: str
     content_digest: str
     energy_differences: tuple[DailyEnergyDifference, ...]
     weekly_energy: WeeklyEnergyComparison
+    macronutrients: tuple[NutrientCoverage, ...]
     session_timing: tuple[SessionTiming, ...]
     shopping_items: tuple[ShoppingItem, ...]
     issues: tuple[ReadinessIssue, ...]
@@ -115,4 +138,4 @@ def review_plan_readiness(
     issues.append(ReadinessIssue("session_duration_policy_unreviewed"))
     issues.append(ReadinessIssue("nutrition_target_policy_unreviewed"))
     return PlanReadinessReview(owner_id, source.digest, content.digest, tuple(differences), weekly_energy,
-                               content.session_timing, content.shopping_items, tuple(issues))
+                               summarize_weekly_macronutrients(content.daily_nutrition), content.session_timing, content.shopping_items, tuple(issues))
