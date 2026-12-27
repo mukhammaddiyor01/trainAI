@@ -1,5 +1,18 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Private Weekly Plan API
+
+- Added guarded proposal creation, proposal reads, explicit approval, and
+  version history and day reads under /api/weekly-plans.
+- Strict schemas bound drafts, explanations and responses. Writes require
+  the exact Origin. Ownership comes from the session.
+- The full disposable PostgreSQL suite passed 342 tests, including API
+  isolation, input limits and approval retries. Success checks simulate a
+  future passing readiness policy. Current catalog blockers remain active.
+- The temporary cluster was removed. The configured database was not accessed
+  or migrated. No browser interface was added.
+- Next: add a private plan view for the existing version and proposal reads.
+
 ## Current Checkpoint — Weekly Plan Transactions
 
 - Added owner scoped proposal creation and approval transactions. The profile

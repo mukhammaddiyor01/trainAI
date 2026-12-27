@@ -41,6 +41,7 @@ from backend.energy_estimate_routes import router as energy_estimate_router
 from backend.calorie_preview_routes import router as calorie_preview_router
 from backend.calorie_proposal_routes import router as calorie_proposal_router
 from backend.calorie_target_routes import router as calorie_target_router
+from backend.weekly_plan_routes import router as weekly_plan_router
 from backend.food_preference_routes import router as food_preference_router
 from backend.training_preference_routes import router as training_preference_router
 from backend.movement_limitation_routes import router as movement_limitation_router
@@ -167,6 +168,7 @@ def create_app() -> FastAPI:
     app.include_router(calorie_preview_router)
     app.include_router(calorie_proposal_router)
     app.include_router(calorie_target_router)
+    app.include_router(weekly_plan_router)
     return app
 
 

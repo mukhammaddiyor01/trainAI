@@ -213,3 +213,37 @@ def approve_weekly_plan_proposal(user_id: UUID, proposal_id: UUID, *, confirmed:
         row.approved_at = now
         session.flush()
         return _version_reference(version)
+
+
+def read_weekly_plan_proposal(user_id: UUID, proposal_id: UUID):
+    """Read a verified proposal snapshot for its owner."""
+    with session_scope() as session:
+        row = session.scalar(select(WeeklyPlanProposal).where(
+            WeeklyPlanProposal.user_id == user_id, WeeklyPlanProposal.id == proposal_id,
+        ))
+        if row is None:
+            return None
+        snapshot = decode_plan_snapshot(row.content, row.plan_digest)
+        reasons = () if row.reasons is None else _stored_reasons(row.reasons)
+        return _proposal_reference(row), snapshot, reasons
+
+
+def read_weekly_plan_version(user_id: UUID, version_id: UUID | None = None):
+    """Read an owner version or the active version."""
+    with session_scope() as session:
+        statement = select(WeeklyPlanVersion).where(WeeklyPlanVersion.user_id == user_id)
+        if version_id is None:
+            statement = statement.where(WeeklyPlanVersion.status == "active")
+        else:
+            statement = statement.where(WeeklyPlanVersion.id == version_id)
+        row = session.scalar(statement)
+        if row is None:
+            return None
+        return _version_reference(row), decode_plan_snapshot(row.content, row.plan_digest)
+
+
+def list_weekly_plan_versions(user_id: UUID) -> tuple[PlanVersionReference, ...]:
+    with session_scope() as session:
+        rows = session.scalars(select(WeeklyPlanVersion).where(WeeklyPlanVersion.user_id == user_id)
+                               .order_by(WeeklyPlanVersion.version.desc()).limit(20)).all()
+        return tuple(_version_reference(row) for row in rows)

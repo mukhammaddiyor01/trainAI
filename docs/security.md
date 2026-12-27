@@ -348,3 +348,12 @@ synthetic browser flow exercised both repetitions and hold seconds, saved and
 corrected a record, and confirmed the private history. Focused isolation tests
 ran only against the temporary Unix-socket PostgreSQL cluster. The configured
 database was not accessed or migrated.
+
+## Weekly plan API
+
+Weekly plan routes derive ownership from the authenticated session and reject
+query parameters. Proposal writes require the exact Origin, strict JSON with
+unique fields, and a 65536 byte body limit. Approval requires explicit
+confirmation in at most 2048 bytes. Responses use explicit schemas and return
+one plan day at a time. Version history is limited to 20 summaries. Existing
+request rate and 64 KiB response limits apply.

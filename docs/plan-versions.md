@@ -175,3 +175,25 @@ Historical content is decoded against its stored digest for comparison.
 Current suitability is evaluated for the proposed content using current inputs.
 The existing catalog and policy blockers prevent real proposal creation and
 approval. The service has no HTTP endpoint yet.
+
+## Private API
+
+All routes under `/api/weekly-plans` require the signed-in account and reject
+query parameters. The owner is taken from the session.
+
+- `POST /proposals` accepts seven explicit days and a list of reasons.
+  Initial plans use an empty reasons list. The JSON body is limited to 65536
+  bytes. Each day accepts up to 20 exercises and eight meals, each with up to
+  50 portions. The service reviews the draft against current saved inputs.
+- `GET /proposals/{id}` returns proposal metadata.
+  `GET /proposals/{id}/days/{weekday}` returns one day and its reasons.
+- `POST /proposals/{id}/approve` requires `{"confirm":true}` in at most
+  2048 bytes. It rechecks the proposal and returns the resulting version.
+- `GET /versions` returns the latest 20 version summaries.
+  `GET /versions/active` and `GET /versions/{id}` return version metadata.
+  `GET /versions/{id}/days/{weekday}` returns one day of a version.
+
+Writes require the exact Origin. Weekdays use Monday 1 through Sunday 7.
+A missing or foreign record returns 404. A draft blocked by current catalog
+or readiness rules returns 409. Invalid input returns 422. Current catalog
+blockers prevent live proposal creation. No plan is generated automatically.
