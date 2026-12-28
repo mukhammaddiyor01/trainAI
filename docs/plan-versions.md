@@ -256,3 +256,10 @@ nutrient's weekly total is available only when all seven days are known.
 Zero is a known value. These totals do not determine nutritional adequacy or
 personal targets. The [NIDDK Body Weight Planner](https://www.niddk.nih.gov/health-information/weight-management/body-weight-planner)
 describes a separate personalized calorie planning tool and its scope.
+
+## Weekly food quantities
+
+Draft review exposes the existing shopping totals by food ID and preparation
+state. The editor shows the combined grams across the seven entered days.
+Raw and cooked records remain separate. Quantities reflect the draft and do
+not establish food suitability.

@@ -118,6 +118,12 @@ class DraftNutrientCoverage(PlanContract):
     weekly_grams: float | None
 
 
+class DraftShoppingItem(PlanContract):
+    food_id: str = Field(min_length=1, max_length=80, pattern=r"^food-fdc-[0-9]+$")
+    preparation_state: str = Field(min_length=1, max_length=40)
+    grams: float = Field(gt=0, allow_inf_nan=False)
+
+
 class WeeklyDraftReviewResponse(PlanContract):
     ready_for_proposal: bool
     issues: list[DraftIssueCount] = Field(max_length=100)
@@ -125,3 +131,4 @@ class WeeklyDraftReviewResponse(PlanContract):
     session_timing: list[DraftSessionTiming] = Field(max_length=2)
     weekly_energy: DraftWeeklyEnergy
     macronutrients: list[DraftNutrientCoverage] = Field(min_length=3, max_length=3)
+    shopping_items: list[DraftShoppingItem] = Field(max_length=100)

@@ -138,6 +138,16 @@ if (form) {
         item.textContent = `${names[macro.nutrient]} · ${total} · ${macro.known_days}/7 days known`;
         macros.append(item);
       });
+      const shopping = document.getElementById("draft-shopping");
+      shopping.replaceChildren();
+      const foodOptions = document.getElementById("portion-template").content
+        .querySelector('[data-field="food"]').options;
+      const foodNames = new Map(Array.from(foodOptions, (option) => [option.value, option.textContent.trim()]));
+      data.shopping_items.forEach((food) => {
+        const item = document.createElement("li");
+        item.textContent = `${foodNames.get(food.food_id) || food.food_id} · ${food.preparation_state} · ${food.grams.toLocaleString("en-US", { maximumFractionDigits: 2 })} g`;
+        shopping.append(item);
+      });
       const timing = document.getElementById("draft-timing");
       timing.replaceChildren();
       data.session_timing.forEach((day) => {

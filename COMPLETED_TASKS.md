@@ -1,5 +1,14 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Weekly Food Quantities
+
+- Exposed grouped food quantities in the draft review API and editor.
+  Preparation states remain separate.
+- Reviewed the code diff. Automated tests and browser interaction were not
+  run for this increment.
+- Next: review catalog composition and nutrition policy evidence. Existing
+  proposal blockers remain active.
+
 ## Session Handoff — Resume Next Session
 
 - Weekly draft review, manual editor, session capacity comparison, weekly
