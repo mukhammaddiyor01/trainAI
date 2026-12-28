@@ -263,3 +263,11 @@ Draft review exposes the existing shopping totals by food ID and preparation
 state. The editor shows the combined grams across the seven entered days.
 Raw and cooked records remain separate. Quantities reflect the draft and do
 not establish food suitability.
+
+## Revision preview
+
+The draft editor can load the owner's active version into the form.
+Draft review compares normalized content with the active version and returns
+its ID and the change keys requiring explanations. An initial draft has no
+base version. An unchanged draft has no required keys. The proposal
+transaction still checks the active version and the explanations when saving.

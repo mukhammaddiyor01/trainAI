@@ -21,6 +21,7 @@
     <p class="lead">Enter an explicit seven-day schedule to check it against your saved preferences. This review does not save or activate a plan.</p>
     <p class="field-help">Use two available strength days with a recovery day between them. Match your saved meal times. Catalog entries may still be blocked for planning.</p>
     <form id="weekly-draft-form">
+      <button id="load-active-plan" type="button">Load active plan (replaces entries)</button>
       {% for day in weekdays %}
       <details class="draft-day auth-panel" {% if loop.first %}open{% endif %} data-weekday="{{ loop.index }}">
         <summary>{{ day }}</summary>
@@ -49,6 +50,9 @@
       <h3>Weekly food quantities</h3>
       <p>Totals reflect the entered portions and preparation states. Catalog restrictions still apply.</p>
       <ul id="draft-shopping"></ul>
+      <h3>Changes from the active plan</h3>
+      <p id="draft-revision-status"></p>
+      <ul id="draft-reasons"></ul>
       <h3>Session time</h3>
       <p>Known time includes timed holds and between-set rest. Repetition and transition time may be unknown.</p>
       <ul id="draft-timing"></ul>

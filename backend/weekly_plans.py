@@ -1,6 +1,6 @@
 """Store and approve weekly plans in transactions scoped to the profile owner."""
 
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from uuid import UUID, uuid4
 
@@ -17,11 +17,12 @@ from backend.services.energy_preferences import validate_energy_preferences
 from backend.services.food_preferences import validate_food_preferences
 from backend.services.goals import validate_goal
 from backend.services.movement_limitations import validate_movement_limitations
+from backend.services.plan_changes import compare_plan_content
 from backend.services.plan_content import PlannedDay, review_weekly_plan_content
-from backend.services.plan_readiness import review_plan_readiness
+from backend.services.plan_readiness import PlanReadinessReview, review_plan_readiness
 from backend.services.plan_revision_approval import decide_revision_approval
 from backend.services.plan_revision_reasons import (
-    PlanChangeKey, PlanChangeReason, explain_plan_revision,
+    PlanChangeKey, PlanChangeReason, explain_plan_revision, plan_change_keys,
 )
 from backend.services.plan_snapshots import decode_plan_snapshot, encode_plan_content
 from backend.services.plan_sources import PlanTargetReference, TargetCalculationInputs
@@ -258,9 +259,23 @@ def list_weekly_plan_proposals(user_id: UUID) -> tuple[PlanChangeProposal, ...]:
         return tuple(_proposal_reference(row) for row in rows)
 
 
-def review_weekly_plan_draft(user_id: UUID, days: tuple[PlannedDay, ...]):
-    """Review an explicit draft against one consistent snapshot without saving it."""
+@dataclass(frozen=True)
+class WeeklyDraftReview:
+    readiness: PlanReadinessReview
+    base_version_id: UUID | None
+    required_reasons: tuple[PlanChangeKey, ...]
+
+
+def review_weekly_plan_draft(user_id: UUID, days: tuple[PlannedDay, ...]) -> WeeklyDraftReview:
+    """Review a draft and identify changes to the owner's current active version."""
     with session_scope() as session:
         profile = lock_profile(session, user_id)
         inputs = _plan_inputs(session, user_id, profile)
-        return review_plan_readiness(days=days, **inputs)
+        readiness = review_plan_readiness(days=days, **inputs)
+        active = _active_version(session, user_id)
+        if active is None:
+            return WeeklyDraftReview(readiness, None, ())
+        previous = decode_plan_snapshot(active.content, active.plan_digest)
+        proposed = _content_review(days, inputs)
+        keys = plan_change_keys(compare_plan_content(previous, proposed))
+        return WeeklyDraftReview(readiness, active.id, keys)

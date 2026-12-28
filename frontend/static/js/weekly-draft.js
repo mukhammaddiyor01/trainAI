@@ -30,6 +30,64 @@ if (form) {
     hold.required = isStatic;
   };
   form.querySelectorAll(".draft-day").forEach(addMeal);
+  const loadActive = document.getElementById("load-active-plan");
+  loadActive.addEventListener("click", async () => {
+    if (form.dataset.busy === "true") return;
+    form.dataset.busy = "true";
+    form.inert = true;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    const get = (path) => fetch(path, { credentials: "same-origin", signal: controller.signal });
+    message.textContent = "Loading your active plan…";
+    try {
+      const response = await get("/api/weekly-plans/versions/active");
+      if (response.status === 404) {
+        message.textContent = "There is no active plan to load.";
+        return;
+      }
+      if (!response.ok) throw new Error("Active plan unavailable");
+      const version = await response.json();
+      const days = await Promise.all(Array.from({ length: 7 }, async (_, index) => {
+        const dayResponse = await get(`/api/weekly-plans/versions/${encodeURIComponent(version.version_id)}/days/${index + 1}`);
+        if (!dayResponse.ok) throw new Error("Plan day unavailable");
+        return (await dayResponse.json()).day;
+      }));
+      const sections = Array.from(form.querySelectorAll(".draft-day"));
+      days.forEach((day, index) => {
+        const section = sections[index];
+        const exercises = section.querySelector(".exercise-list");
+        const meals = section.querySelector(".meal-list");
+        exercises.replaceChildren();
+        meals.replaceChildren();
+        day.exercises.forEach((exercise) => {
+          const entry = add(exercises, "exercise");
+          field(entry, "exercise").value = exercise.exercise_id;
+          updateMode(field(entry, "exercise"));
+          field(entry, "sets").value = exercise.sets;
+          field(entry, "repetitions").value = exercise.repetitions ?? "";
+          field(entry, "hold").value = exercise.hold_seconds ?? "";
+          field(entry, "rest").value = exercise.rest_seconds;
+        });
+        day.meals.forEach((meal) => {
+          const entry = add(meals, "meal");
+          field(entry, "time").value = meal.local_time;
+          meal.portions.forEach((portion) => {
+            const row = add(entry.querySelector(".portion-list"), "portion");
+            field(row, "food").value = portion.food_id;
+            field(row, "grams").value = portion.grams;
+          });
+        });
+      });
+      invalidate();
+      message.textContent = `Version ${version.version} loaded for editing.`;
+    } catch (error) {
+      message.textContent = "The active plan could not be loaded. Try again.";
+    } finally {
+      clearTimeout(timeout);
+      form.inert = false;
+      form.dataset.busy = "false";
+    }
+  });
   form.addEventListener("click", (event) => {
     const button = event.target.closest("[data-action]");
     if (!button) return;
@@ -147,6 +205,20 @@ if (form) {
         const item = document.createElement("li");
         item.textContent = `${foodNames.get(food.food_id) || food.food_id} · ${food.preparation_state} · ${food.grams.toLocaleString("en-US", { maximumFractionDigits: 2 })} g`;
         shopping.append(item);
+      });
+      const revisionStatus = document.getElementById("draft-revision-status");
+      revisionStatus.textContent = !data.base_version_id
+        ? "There is no active plan to compare."
+        : data.required_reasons.length === 0
+          ? "The draft matches the active plan."
+          : "These changes require an explanation when submitting a revision.";
+      const reasons = document.getElementById("draft-reasons");
+      reasons.replaceChildren();
+      data.required_reasons.forEach((reason) => {
+        const item = document.createElement("li");
+        const subject = reason.item_id || "exercise order";
+        item.textContent = `${weekdays[reason.weekday - 1]} · ${reason.kind.replaceAll("_", " ")} · ${subject}`;
+        reasons.append(item);
       });
       const timing = document.getElementById("draft-timing");
       timing.replaceChildren();

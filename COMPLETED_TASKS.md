@@ -1,5 +1,18 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Weekly Revision Preview
+
+- Added comparison of a draft against the owner's active plan, including
+  the change keys that require explanations.
+- The editor can load the active version and display the required keys.
+- The full disposable PostgreSQL suite passed 354 tests. JavaScript syntax
+  passed. Revision preview tests simulate readiness only when creating the
+  initial version. The configured database was not accessed.
+- Browser interaction was not manually verified. Proposal creation remains
+  subject to catalog and policy blockers.
+- Next: connect explicit revision explanations to the editor when proposal
+  readiness permits saving.
+
 ## Current Checkpoint — Weekly Food Quantities
 
 - Exposed grouped food quantities in the draft review API and editor.

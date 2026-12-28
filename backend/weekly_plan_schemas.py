@@ -55,7 +55,7 @@ class ChangeReasonEntry(PlanContract):
 
 class WeeklyProposalInput(PlanContract):
     days: list[DayEntry] = Field(min_length=7, max_length=7)
-    reasons: list[ChangeReasonEntry] = Field(max_length=203)
+    reasons: list[ChangeReasonEntry] = Field(max_length=399)
 
 
 class WeeklyProposalResponse(PlanContract):
@@ -124,6 +124,12 @@ class DraftShoppingItem(PlanContract):
     grams: float = Field(gt=0, allow_inf_nan=False)
 
 
+class DraftReasonKey(PlanContract):
+    weekday: int = Field(ge=1, le=7)
+    kind: Literal["exercise", "exercise_order", "meal"]
+    item_id: str = Field(max_length=100)
+
+
 class WeeklyDraftReviewResponse(PlanContract):
     ready_for_proposal: bool
     issues: list[DraftIssueCount] = Field(max_length=100)
@@ -132,3 +138,5 @@ class WeeklyDraftReviewResponse(PlanContract):
     weekly_energy: DraftWeeklyEnergy
     macronutrients: list[DraftNutrientCoverage] = Field(min_length=3, max_length=3)
     shopping_items: list[DraftShoppingItem] = Field(max_length=100)
+    base_version_id: UUID | None
+    required_reasons: list[DraftReasonKey] = Field(max_length=399)

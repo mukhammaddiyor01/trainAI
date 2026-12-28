@@ -16,7 +16,7 @@ from backend.services.plan_versions import PlanApprovalConflict
 from backend.weekly_plan_schemas import (
     ChangeReasonEntry, DayEntry, WeeklyPlanDayResponse, WeeklyProposalInput, WeeklyProposalResponse,
     WeeklyVersionListResponse, WeeklyVersionResponse, WeeklyDraftReviewInput, WeeklyDraftReviewResponse,
-    DraftIssueCount, DraftEnergyDay, DraftSessionTiming, DraftWeeklyEnergy, DraftNutrientCoverage, DraftShoppingItem,
+    DraftIssueCount, DraftEnergyDay, DraftSessionTiming, DraftWeeklyEnergy, DraftNutrientCoverage, DraftShoppingItem, DraftReasonKey,
 )
 from backend.weekly_plans import (
     WeeklyPlanNotFound, WeeklyPlanNotReady, approve_weekly_plan_proposal, create_weekly_plan_proposal,
@@ -66,15 +66,18 @@ async def review_draft(request: Request, identity: AuthenticatedAccount):
     except ValidationError:
         raise HTTPException(422, "Check the weekly draft.") from None
     try:
-        review = await run_in_threadpool(review_weekly_plan_draft, identity.user_id,
+        draft_review = await run_in_threadpool(review_weekly_plan_draft, identity.user_id,
                                          tuple(day.to_day() for day in draft.days))
     except WeeklyPlanNotReady:
         raise HTTPException(409, "Complete the saved plan inputs first.") from None
     except ValueError:
         raise HTTPException(422, "The draft could not be validated.") from None
+    review = draft_review.readiness
     counts = Counter(issue.code for issue in review.issues)
     return WeeklyDraftReviewResponse(
         ready_for_proposal=review.ready_for_proposal,
+        base_version_id=draft_review.base_version_id,
+        required_reasons=[DraftReasonKey(**asdict(key)) for key in draft_review.required_reasons],
         issues=[DraftIssueCount(code=code, count=count) for code, count in sorted(counts.items())],
         energy=[DraftEnergyDay(**asdict(day)) for day in review.energy_differences],
         weekly_energy=DraftWeeklyEnergy(**asdict(review.weekly_energy)),

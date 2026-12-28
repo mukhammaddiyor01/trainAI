@@ -2,11 +2,13 @@
 
 import os
 import unittest
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
 from backend.main import create_app
 import test_weekly_plan_api as api_tests
+import test_weekly_plan_storage as storage_tests
 
 
 class DraftReviewGuardTests(unittest.TestCase):
@@ -38,6 +40,39 @@ class DraftReviewDatabaseTests(unittest.TestCase):
             self.assertIn('/static/js/weekly-draft.js', response.text)
             self.assertEqual(client.get("/static/js/weekly-draft.js").status_code, 200)
             self.assertIn('/weekly-plan/draft', client.get("/weekly-plan").text)
+
+    def test_revision_preview_compares_only_the_owner_active_version(self):
+        helpers = api_tests.WeeklyPlanApiTests()
+        with TestClient(create_app(), base_url="http://127.0.0.1") as client, TestClient(
+                create_app(), base_url="http://127.0.0.1") as other:
+            owner, headers = helpers.sign_in(client)
+            other_owner, other_headers = helpers.sign_in(other)
+            helpers.seed(owner)
+            helpers.seed(other_owner)
+            days = helpers.draft()["days"]
+            with patch("backend.weekly_plans.review_plan_readiness", side_effect=storage_tests.simulated_ready):
+                created = client.post("/api/weekly-plans/proposals", json={"days": days, "reasons": []},
+                                      headers=headers)
+                self.assertEqual(created.status_code, 201, created.text)
+                proposal_id = created.json()["proposal_id"]
+                approved = client.post(f"/api/weekly-plans/proposals/{proposal_id}/approve",
+                                       json={"confirm": True}, headers=headers)
+                self.assertEqual(approved.status_code, 200, approved.text)
+                version_id = approved.json()["version_id"]
+            path = "/api/weekly-plans/draft-review"
+            same = client.post(path, json={"days": days}, headers=headers)
+            self.assertEqual(same.status_code, 200, same.text)
+            self.assertEqual(same.json()["base_version_id"], version_id)
+            self.assertEqual(same.json()["required_reasons"], [])
+            days[0]["meals"][0]["portions"][0]["grams"] = 120.0
+            changed = client.post(path, json={"days": days}, headers=headers)
+            self.assertEqual(changed.status_code, 200, changed.text)
+            self.assertEqual(changed.json()["required_reasons"],
+                             [{"weekday": 1, "kind": "meal", "item_id": "08:00"}])
+            foreign = other.post(path, json={"days": days}, headers=other_headers)
+            self.assertEqual(foreign.status_code, 200, foreign.text)
+            self.assertIsNone(foreign.json()["base_version_id"])
+            self.assertEqual(foreign.json()["required_reasons"], [])
 
     def test_review_reports_blockers_without_creating_a_plan(self):
         helpers = api_tests.WeeklyPlanApiTests()
