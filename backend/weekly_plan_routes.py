@@ -102,7 +102,10 @@ async def create_proposal(request: Request, identity: AuthenticatedAccount):
     try:
         proposal = await run_in_threadpool(create_weekly_plan_proposal, identity.user_id,
                                           tuple(day.to_day() for day in draft.days),
-                                          tuple(reason.to_reason() for reason in draft.reasons))
+                                          tuple(reason.to_reason() for reason in draft.reasons),
+                                          expected_base_version_id=(UUID(draft.expected_base_version_id)
+                                                                    if draft.expected_base_version_id else None),
+                                          check_base="expected_base_version_id" in draft.model_fields_set)
     except WeeklyPlanNotReady:
         raise HTTPException(409, "The plan inputs or catalog need review.") from None
     except PlanApprovalConflict:

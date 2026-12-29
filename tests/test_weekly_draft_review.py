@@ -2,6 +2,7 @@
 
 import os
 import unittest
+from uuid import uuid4
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
@@ -73,6 +74,32 @@ class DraftReviewDatabaseTests(unittest.TestCase):
             self.assertEqual(foreign.status_code, 200, foreign.text)
             self.assertIsNone(foreign.json()["base_version_id"])
             self.assertEqual(foreign.json()["required_reasons"], [])
+
+    def test_proposal_checks_the_reviewed_base_before_saving(self):
+        helpers = api_tests.WeeklyPlanApiTests()
+        with TestClient(create_app(), base_url="http://127.0.0.1") as client:
+            owner, headers = helpers.sign_in(client)
+            helpers.seed(owner)
+            days = helpers.draft()["days"]
+            path = "/api/weekly-plans/proposals"
+            with patch("backend.weekly_plans.review_plan_readiness", side_effect=storage_tests.simulated_ready):
+                initial = client.post(path, json={"days": days, "reasons": [],
+                                                 "expected_base_version_id": None}, headers=headers)
+                self.assertEqual(initial.status_code, 201, initial.text)
+                approved = client.post(path + "/" + initial.json()["proposal_id"] + "/approve",
+                                       json={"confirm": True}, headers=headers)
+                self.assertEqual(approved.status_code, 200, approved.text)
+                version_id = approved.json()["version_id"]
+                days[0]["meals"][0]["portions"][0]["grams"] = 120.0
+                reasons = [{"weekday": 1, "kind": "meal", "item_id": "08:00",
+                            "explanation": "Adjusted the entered portion."}]
+                payload = {"days": days, "reasons": reasons}
+                for stale in (None, str(uuid4())):
+                    response = client.post(path, json=payload | {"expected_base_version_id": stale}, headers=headers)
+                    self.assertEqual(response.status_code, 409, response.text)
+                saved = client.post(path, json=payload | {"expected_base_version_id": version_id}, headers=headers)
+                self.assertEqual(saved.status_code, 201, saved.text)
+                self.assertEqual(saved.json()["base_version_id"], version_id)
 
     def test_review_reports_blockers_without_creating_a_plan(self):
         helpers = api_tests.WeeklyPlanApiTests()

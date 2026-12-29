@@ -271,3 +271,14 @@ Draft review compares normalized content with the active version and returns
 its ID and the change keys requiring explanations. An initial draft has no
 base version. An unchanged draft has no required keys. The proposal
 transaction still checks the active version and the explanations when saving.
+
+## Revision explanations and saving
+
+The editor asks for one explanation per change key. When a draft passes
+readiness, the user can save it as a pending proposal. The request includes
+the reviewed base version ID, or null for an initial plan. The transaction
+checks that base against the current active version. A changed base requires
+another review. Approval remains a separate action.
+
+API clients may include `expected_base_version_id` to request the same
+concurrency check. Omitting the field retains the existing API behavior.

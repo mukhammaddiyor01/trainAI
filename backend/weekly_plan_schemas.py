@@ -56,6 +56,9 @@ class ChangeReasonEntry(PlanContract):
 class WeeklyProposalInput(PlanContract):
     days: list[DayEntry] = Field(min_length=7, max_length=7)
     reasons: list[ChangeReasonEntry] = Field(max_length=399)
+    expected_base_version_id: str | None = Field(
+        default=None, pattern=r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+    )
 
 
 class WeeklyProposalResponse(PlanContract):

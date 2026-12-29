@@ -1,5 +1,17 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Revision Explanations
+
+- The draft editor collects explanations for the change keys returned by
+  review and can save a pending proposal after readiness passes.
+- The proposal API accepts an expected base version and checks it inside
+  the transaction. Approval remains separate.
+- All 355 disposable PostgreSQL tests passed, including stale base checks.
+  JavaScript syntax passed before a final input control adjustment.
+- The configured database was not accessed. Browser interaction was not
+  manually verified. Existing catalog and policy blockers remain active.
+- Next: review the remaining catalog and nutrition policy evidence.
+
 ## Current Checkpoint — Weekly Revision Preview
 
 - Added comparison of a draft against the owner's active plan, including

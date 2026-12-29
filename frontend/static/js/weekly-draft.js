@@ -4,6 +4,11 @@ const form = document.getElementById("weekly-draft-form");
 if (form) {
   const result = document.getElementById("draft-result");
   const message = document.getElementById("draft-message");
+  const revisionForm = document.getElementById("revision-form");
+  const saveProposal = document.getElementById("save-draft-proposal");
+  const proposalMessage = document.getElementById("proposal-message");
+  let reviewedDraft = null;
+  let saving = false;
   const field = (node, name) => node.querySelector(`[data-field="${name}"]`);
   const add = (parent, template) => {
     const fragment = document.getElementById(`${template}-template`).content.cloneNode(true);
@@ -17,6 +22,9 @@ if (form) {
   };
   const invalidate = () => {
     result.hidden = true;
+    reviewedDraft = null;
+    saveProposal.disabled = true;
+    proposalMessage.textContent = "";
     message.textContent = "";
   };
   const updateMode = (select) => {
@@ -136,6 +144,51 @@ if (form) {
       })),
     })),
   }));
+  revisionForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!reviewedDraft?.ready || saving) return;
+    const draft = reviewedDraft;
+    const inputs = Array.from(document.querySelectorAll("#draft-reasons input"));
+    const reasons = draft.keys.map((key, index) => ({ ...key, explanation: inputs[index].value.trim() }));
+    if (reasons.some((reason) => !reason.explanation)) {
+      proposalMessage.textContent = "Enter an explanation for every change.";
+      return;
+    }
+    saving = true;
+    form.inert = true;
+    revisionForm.inert = true;
+    saveProposal.disabled = true;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    proposalMessage.textContent = "Saving the pending proposal…";
+    try {
+      const response = await fetch("/api/weekly-plans/proposals", {
+        method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ days: draft.days, reasons, expected_base_version_id: draft.baseVersionId }),
+        signal: controller.signal,
+      });
+      if (!response.ok) {
+        proposalMessage.textContent = response.status === 409
+          ? "The active plan or review inputs changed. Review the draft again."
+          : response.status === 401 ? "Your session expired. Sign in again."
+            : "The proposal could not be saved. Review the draft again.";
+        reviewedDraft = null;
+        return;
+      }
+      const proposal = await response.json();
+      window.location.assign(`/weekly-plan/proposals/${encodeURIComponent(proposal.proposal_id)}`);
+    } catch (error) {
+      reviewedDraft = null;
+      proposalMessage.textContent = "The save status is uncertain. Check weekly plans before retrying.";
+    } finally {
+      clearTimeout(timeout);
+      form.inert = false;
+      revisionForm.inert = false;
+      saving = false;
+      saveProposal.disabled = !reviewedDraft?.ready;
+    }
+  });
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (form.dataset.busy === "true") return;
@@ -216,10 +269,22 @@ if (form) {
       reasons.replaceChildren();
       data.required_reasons.forEach((reason) => {
         const item = document.createElement("li");
+        const label = document.createElement("label");
         const subject = reason.item_id || "exercise order";
-        item.textContent = `${weekdays[reason.weekday - 1]} · ${reason.kind.replaceAll("_", " ")} · ${subject}`;
+        label.textContent = `${weekdays[reason.weekday - 1]} · ${reason.kind.replaceAll("_", " ")} · ${subject}`;
+        const input = document.createElement("input");
+        input.type = "text";
+        input.required = true;
+        input.maxLength = 240;
+        label.append(input);
+        item.append(label);
         reasons.append(item);
       });
+      reviewedDraft = { days, baseVersionId: data.base_version_id, keys: data.required_reasons,
+        ready: data.ready_for_proposal };
+      saveProposal.disabled = !reviewedDraft.ready ||
+        (reviewedDraft.baseVersionId !== null && reviewedDraft.keys.length === 0);
+      proposalMessage.textContent = reviewedDraft.ready ? "" : "Resolve the review issues before saving.";
       const timing = document.getElementById("draft-timing");
       timing.replaceChildren();
       data.session_timing.forEach((day) => {

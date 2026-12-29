@@ -128,6 +128,7 @@ def _stored_reasons(value):
 
 def create_weekly_plan_proposal(
     user_id: UUID, days: tuple[PlannedDay, ...], reasons: tuple[PlanChangeReason, ...] = (),
+    *, expected_base_version_id: UUID | None = None, check_base: bool = False,
 ) -> PlanChangeProposal:
     with session_scope() as session:
         profile = lock_profile(session, user_id)
@@ -137,6 +138,8 @@ def create_weekly_plan_proposal(
             raise WeeklyPlanNotReady("The plan has unresolved review issues.")
         content = _content_review(days, inputs)
         active = _active_version(session, user_id)
+        if check_base and expected_base_version_id != (None if active is None else active.id):
+            raise PlanApprovalConflict("The active plan changed. Review the draft again.")
         row = WeeklyPlanProposal(
             id=uuid4(), user_id=user_id, base_version_id=None if active is None else active.id,
             status="pending", source_digest=readiness.source_digest, plan_digest=content.digest,
