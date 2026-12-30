@@ -17,7 +17,7 @@ from backend.services.energy_preferences import validate_energy_preferences
 from backend.services.food_preferences import validate_food_preferences
 from backend.services.goals import validate_goal
 from backend.services.movement_limitations import validate_movement_limitations
-from backend.services.plan_changes import compare_plan_content
+from backend.services.plan_changes import PlanChangeDetail, compare_plan_content, describe_plan_changes
 from backend.services.plan_content import PlannedDay, review_weekly_plan_content
 from backend.services.plan_readiness import PlanReadinessReview, review_plan_readiness
 from backend.services.plan_revision_approval import decide_revision_approval
@@ -267,6 +267,7 @@ class WeeklyDraftReview:
     readiness: PlanReadinessReview
     base_version_id: UUID | None
     required_reasons: tuple[PlanChangeKey, ...]
+    change_details: tuple[PlanChangeDetail, ...]
 
 
 def review_weekly_plan_draft(user_id: UUID, days: tuple[PlannedDay, ...]) -> WeeklyDraftReview:
@@ -277,8 +278,10 @@ def review_weekly_plan_draft(user_id: UUID, days: tuple[PlannedDay, ...]) -> Wee
         readiness = review_plan_readiness(days=days, **inputs)
         active = _active_version(session, user_id)
         if active is None:
-            return WeeklyDraftReview(readiness, None, ())
+            return WeeklyDraftReview(readiness, None, (), ())
         previous = decode_plan_snapshot(active.content, active.plan_digest)
         proposed = _content_review(days, inputs)
-        keys = plan_change_keys(compare_plan_content(previous, proposed))
-        return WeeklyDraftReview(readiness, active.id, keys)
+        changes = compare_plan_content(previous, proposed)
+        keys = plan_change_keys(changes)
+        details = describe_plan_changes(previous, proposed, changes)
+        return WeeklyDraftReview(readiness, active.id, keys, details)

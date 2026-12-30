@@ -133,6 +133,12 @@ class DraftReasonKey(PlanContract):
     item_id: str = Field(max_length=100)
 
 
+class DraftChangeDetail(DraftReasonKey):
+    change_type: Literal["added", "removed", "updated"]
+    before: str | None = Field(max_length=150)
+    after: str | None = Field(max_length=150)
+
+
 class WeeklyDraftReviewResponse(PlanContract):
     ready_for_proposal: bool
     issues: list[DraftIssueCount] = Field(max_length=100)
@@ -143,3 +149,5 @@ class WeeklyDraftReviewResponse(PlanContract):
     shopping_items: list[DraftShoppingItem] = Field(max_length=100)
     base_version_id: UUID | None
     required_reasons: list[DraftReasonKey] = Field(max_length=399)
+    change_details: list[DraftChangeDetail] = Field(max_length=50)
+    details_truncated: bool

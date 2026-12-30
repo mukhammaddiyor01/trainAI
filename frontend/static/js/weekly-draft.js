@@ -267,6 +267,11 @@ if (form) {
           : "These changes require an explanation when submitting a revision.";
       const reasons = document.getElementById("draft-reasons");
       reasons.replaceChildren();
+      const detailKey = (key) => JSON.stringify([key.weekday, key.kind, key.item_id]);
+      const details = new Map(data.change_details.map((detail) => [detailKey(detail), detail]));
+      if (data.details_truncated) {
+        revisionStatus.textContent += " Detailed summaries are shown for the first 50 changes.";
+      }
       data.required_reasons.forEach((reason) => {
         const item = document.createElement("li");
         const label = document.createElement("label");
@@ -276,6 +281,12 @@ if (form) {
         input.type = "text";
         input.required = true;
         input.maxLength = 240;
+        const detail = details.get(detailKey(reason));
+        if (detail) {
+          const summary = document.createElement("p");
+          summary.textContent = `${detail.change_type}: ${detail.before ?? "None"} → ${detail.after ?? "None"}`;
+          item.append(summary);
+        }
         label.append(input);
         item.append(label);
         reasons.append(item);

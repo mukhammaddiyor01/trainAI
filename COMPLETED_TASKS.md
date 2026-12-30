@@ -1,5 +1,17 @@
 # TrainAI — Completed Tasks and Session Handoff
 
+## Current Checkpoint — Revision Change Summaries
+
+- Added before and after summaries for exercise, order and meal changes.
+  The editor shows them beside the explanation fields.
+- The API returns up to 50 summaries and indicates truncation.
+  All explanation keys remain available.
+- The full disposable PostgreSQL suite passed 355 tests, including
+  changed and unchanged draft responses. JavaScript syntax passed.
+- Browser interaction was not manually verified. The configured database
+  was not accessed.
+- Next: review the remaining catalog and nutrition policy evidence.
+
 ## Current Checkpoint — Revision Explanations
 
 - The draft editor collects explanations for the change keys returned by

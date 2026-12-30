@@ -59,3 +59,54 @@ def compare_plan_content(
         if exercises or old_order != new_order or meals:
             changes.append(DayPlanChange(old.weekday, exercises, old_order != new_order, meals))
     return tuple(changes)
+
+
+@dataclass(frozen=True)
+class PlanChangeDetail:
+    weekday: int
+    kind: str
+    item_id: str
+    change_type: str
+    before: str | None
+    after: str | None
+
+
+def _exercise_summary(exercise: PlannedExercise | None) -> str | None:
+    if exercise is None:
+        return None
+    dose = f"{exercise.repetitions} reps" if exercise.repetitions is not None else f"{exercise.hold_seconds}s hold"
+    return f"{exercise.sets} sets, {dose}, {exercise.rest_seconds}s rest"
+
+
+def _meal_summary(meal: PlannedMeal | None) -> str | None:
+    if meal is None:
+        return None
+    from math import fsum
+
+    return f"{len(meal.portions)} portions, {fsum(p.grams for p in meal.portions):.2f} g total"
+
+
+def describe_plan_changes(
+    previous: PlanContentReview | PlanContentSnapshot, proposed: PlanContentReview | PlanContentSnapshot,
+    changes: tuple[DayPlanChange, ...],
+) -> tuple[PlanChangeDetail, ...]:
+    """Summarize normalized changes for display alongside their explanation keys."""
+    details = []
+    for day in changes:
+        for entry in day.exercises:
+            kind = "added" if entry.before is None else "removed" if entry.after is None else "updated"
+            details.append(PlanChangeDetail(day.weekday, "exercise", entry.exercise_id, kind,
+                                            _exercise_summary(entry.before), _exercise_summary(entry.after)))
+        if day.exercise_order_changed:
+            old = previous.days[day.weekday - 1].exercises
+            new = proposed.days[day.weekday - 1].exercises
+            common = {entry.exercise_id for entry in old} & {entry.exercise_id for entry in new}
+            old_order = ", ".join(entry.exercise_id for entry in old if entry.exercise_id in common)
+            new_order = ", ".join(entry.exercise_id for entry in new if entry.exercise_id in common)
+            details.append(PlanChangeDetail(day.weekday, "exercise_order", "", "updated",
+                                            old_order[:150], new_order[:150]))
+        for meal in day.meals:
+            kind = "added" if meal.before is None else "removed" if meal.after is None else "updated"
+            details.append(PlanChangeDetail(day.weekday, "meal", meal.local_time, kind,
+                                            _meal_summary(meal.before), _meal_summary(meal.after)))
+    return tuple(sorted(details, key=lambda detail: (detail.weekday, detail.kind, detail.item_id)))

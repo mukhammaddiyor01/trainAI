@@ -282,3 +282,11 @@ another review. Approval remains a separate action.
 
 API clients may include `expected_base_version_id` to request the same
 concurrency check. Omitting the field retains the existing API behavior.
+
+## Change summaries
+
+Draft review includes summaries for up to 50 changes, alongside the complete
+list of explanation keys. Exercise summaries show sets, duration or reps,
+and rest. Meal summaries show portion counts and total grams. Exercise order
+summaries show the relative order of shared exercises. Long order summaries
+are limited to 150 characters. The response indicates when details are truncated.

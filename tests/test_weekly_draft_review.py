@@ -65,11 +65,17 @@ class DraftReviewDatabaseTests(unittest.TestCase):
             self.assertEqual(same.status_code, 200, same.text)
             self.assertEqual(same.json()["base_version_id"], version_id)
             self.assertEqual(same.json()["required_reasons"], [])
+            self.assertEqual(same.json()["change_details"], [])
+            self.assertFalse(same.json()["details_truncated"])
             days[0]["meals"][0]["portions"][0]["grams"] = 120.0
             changed = client.post(path, json={"days": days}, headers=headers)
             self.assertEqual(changed.status_code, 200, changed.text)
             self.assertEqual(changed.json()["required_reasons"],
                              [{"weekday": 1, "kind": "meal", "item_id": "08:00"}])
+            self.assertEqual(changed.json()["change_details"], [{
+                "weekday": 1, "kind": "meal", "item_id": "08:00", "change_type": "updated",
+                "before": "1 portions, 100.00 g total", "after": "1 portions, 120.00 g total",
+            }])
             foreign = other.post(path, json={"days": days}, headers=other_headers)
             self.assertEqual(foreign.status_code, 200, foreign.text)
             self.assertIsNone(foreign.json()["base_version_id"])
